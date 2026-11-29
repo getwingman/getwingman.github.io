@@ -2023,7 +2023,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 <body>
 <header>
   <div class="brand"><b class="appn" title="Wingman | Never fantasy alone."><img class="hlogo hl-d" src="wingman-header-lockup.svg?v=3" alt="Wingman" width="136" height="24"><img class="hlogo hl-l" src="wingman-header-lockup-for-light-bg.svg?v=3" alt="Wingman" width="136" height="24"></b>
-    <div class="tabs" role="tablist"><button class="tb on" data-t="m" role="tab"><span class="tbi">🏈</span> <span class="tbl">Matchups</span></button><button class="tb" data-t="f" role="tab" title="Replay is in beta: the plays behind your fantasy points"><span class="tbi">🎬</span> <span class="tbl">Replay</span><i class="betaf">BETA</i></button><button class="tb" data-t="t" role="tab"><span class="tbi">🧪</span> <span class="tbl">Lab</span></button><button class="tb" data-t="e" role="tab" style="display:none"><span class="tbi"><svg class="chest" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5V11H3z" fill="#8a5a2b"/><rect x="3" y="11" width="18" height="9" rx="1.6" fill="#6d4420"/><rect x="3" y="10" width="18" height="2.4" fill="#f5c542"/><rect x="10" y="9.2" width="4" height="5.6" rx="1" fill="#f5c542"/><circle cx="12" cy="12.4" r="1" fill="#6d4420"/><path d="M5.5 4.8 7 6.9M18.5 4.8 17 6.9" stroke="#f5c542" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span> <span class="tbl">Edge</span></button><button class="tb" data-t="s" role="tab" style="display:none"><span class="tbi">🛟</span> <span class="tbl">Survivor</span></button><button class="tb" data-t="p" role="tab" style="display:none"><span class="tbi">🎯</span> <span class="tbl">Pick'em</span></button></div>
+    <div class="tabs" role="tablist"><button class="tb on" data-t="m" role="tab"><span class="tbi">🏈</span> <span class="tbl">Matchups</span></button><button class="tb" data-t="t" role="tab"><span class="tbi">🧪</span> <span class="tbl">League</span></button><button class="tb" data-t="e" role="tab" style="display:none"><span class="tbi"><svg class="chest" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5V11H3z" fill="#8a5a2b"/><rect x="3" y="11" width="18" height="9" rx="1.6" fill="#6d4420"/><rect x="3" y="10" width="18" height="2.4" fill="#f5c542"/><rect x="10" y="9.2" width="4" height="5.6" rx="1" fill="#f5c542"/><circle cx="12" cy="12.4" r="1" fill="#6d4420"/><path d="M5.5 4.8 7 6.9M18.5 4.8 17 6.9" stroke="#f5c542" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span> <span class="tbl">Edge</span></button><button class="tb" data-t="s" role="tab" style="display:none"><span class="tbi">🛟</span> <span class="tbl">Survivor</span></button></div>
     <span class="upd" id="upd"></span></div>
   <div class="ctl">
     <span class="lgs mctl" id="lgs"></span>
@@ -2064,9 +2064,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
   <div id="status" style="display:none"></div>
   <div class="split n2" id="view"></div>
   <div id="surv" style="display:none"></div>
-  <div id="pick" style="display:none"></div>
   <div id="moves" style="display:none"></div>
-  <div id="field" style="display:none"></div>
 </main>
 <div id="toasts"></div>
 <script>
@@ -3002,7 +3000,6 @@ async function refresh(){
     if(S.dirty||badges){V.forEach(lg=>{try{render(lg)}catch(e){console.error(e)}});renderChips();S.dirty=false}
     else V.forEach(lg=>{const wk=lg.el&&lg.el.querySelector(".wk");if(wk&&lg.sargs)wk.innerHTML=spark(lg,...lg.sargs)+'<i class="skx"></i><i class="skd"></i>'});   /* nothing new: only the chart moves */
     try{renderSweat()}catch(e){}
-    if(S.tab==="f")rpTick();
     S.updated=now;S.err=false;tickStatus();
   }catch(e){console.warn("Wingman refresh",e);status(friendlyErr(e).txt,true)}
   S.busy=false;
@@ -3271,7 +3268,7 @@ function labInit(){themeInit();soundSwitch(S.sound);
   $("layr").onclick=e=>{e.stopPropagation();layReset(false);toast("good","↺ Layout reset for this page",2200)};
   const nt=$("nicks");if(nt){nt.value=Object.keys(NICK).sort().map(k=>`${k} = ${NICK[k]}`).join("\n");nt.onclick=e=>e.stopPropagation()}
   $("nicksave").onclick=e=>{e.stopPropagation();const o={};String(nt.value).split(/\n/).forEach(l=>{const m=l.match(/^\s*([^=:]+?)\s*[=:]\s*(.*?)\s*$/);if(m)o[m[1].toLowerCase()]=m[2].slice(0,40)});saveNicks(o);
-    vis().forEach(l=>{try{render(l)}catch(x){}});if(S.tab==="t"||S.tab==="e")mvRender();else if(S.tab==="p")pkRender();toast("good",`✓ ${Object.keys(o).length} nicknames saved on this device`,2400)};
+    vis().forEach(l=>{try{render(l)}catch(x){}});if(S.tab==="t"||S.tab==="e")mvRender();toast("good",`✓ ${Object.keys(o).length} nicknames saved on this device`,2400)};
   $("layra").onclick=e=>{e.stopPropagation();layReset(true);toast("good","↺ Layout reset on every page",2200)};
   const V=vis().length?vis():S.L,sigs=new Set(V.map(l=>JSON.stringify(l.sc||{})));const sc=$("labsc");
   if(sc)sc.innerHTML=sigs.size>1?`Preview scoring: <select id="labscs">${V.map(l=>`<option value="${l.id}" ${l.id===(labLg()||{}).id?"selected":""}>${esc(shortName(l.league.name))}</option>`).join("")}</select>`:V.length?`Scoring: ${esc(shortName(V[0].league.name))}`:"";
@@ -3733,7 +3730,7 @@ const PCARDS=[
   {p:"espn",name:"ESPN Fantasy",cta:"Connect ESPN",dom:"fantasy.espn.com",sig:["β","Bridge (beta): public leagues direct, private through your proxy"],col:"#e4002b"},
   {p:"yahoo",name:"Yahoo Fantasy",cta:"Connect Yahoo",dom:"football.fantasysports.yahoo.com",sig:["🔒","Secure OAuth sign-in"],col:"#6001d2"},
   {p:"survivor",name:"Survivor Pool",cta:"Link Google Sheet",sig:["📄","Your pool's Google Sheet"],emoji:"🛟",sheet:true},
-  {p:"pickem",name:"Pick'em",cta:"Link Google Sheet",sig:["📄","Your pick'em Google Sheet"],emoji:"🎯",sheet:true},
+  {p:"pickem",name:"Pick'em",cta:"Link Google Sheet",sig:["📄","Google Sheet for Wingman Pulse"],emoji:"🎯",sheet:true},
   {p:"manual",name:"Custom Import",cta:"Import League",sig:["⚙","JSON, screenshot or screen capture"],custom:true}];
 const CUSTOM_ICON=`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ciG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="11" fill="none" stroke="url(#ciG)" stroke-width="2.5" stroke-dasharray="5 4"/><ellipse cx="24" cy="20" rx="11" ry="7" transform="rotate(-30 24 20)" fill="none" stroke="url(#ciG)" stroke-width="2.6"/><path d="M19.5 21.5l9-3M21 18.4l1 2.6M24.4 17.3l1 2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M13 35h22M13 40h22" stroke="#3a3a48" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="35" r="3" fill="#8B5CF6"/><circle cx="30" cy="40" r="3" fill="#22D3EE"/></svg>`;
 function provLogo(c){if(c.custom)return`<span class="plogo ci">${CUSTOM_ICON}</span>`;if(c.emoji)return`<span class="plogo em" aria-label="${esc(c.name)}">${c.emoji}</span>`;
@@ -3755,16 +3752,16 @@ function totalConnectedDashboards(){
     const n=((S.connStat||{})[c.key]||{}).n||0;
     for(let i=0;i<n;i++)fantasy.add(c.key+":"+i);
   });
-  return fantasy.size+Number(conns.some(c=>c.p==="survivor"))+Number(conns.some(c=>c.p==="pickem"));
+  return fantasy.size+Number(conns.some(c=>c.p==="survivor"));
 }
 function updateConnectionBadge(){
   const b=$("who");if(!b)return;const n=totalConnectedDashboards();
-  b.innerHTML=`🔗 <b>${n}</b>`;b.title=`${n} connected dashboard${n===1?"":"s"} · imported fantasy leagues + Survivor + Pick'em`;
+  b.innerHTML=`🔗 <b>${n}</b>`;b.title=`${n} connected dashboard${n===1?"":"s"} · imported fantasy leagues + Survivor`;
   b.setAttribute("aria-label",b.title);
 }
 function renderConns(){
   const box=$("pcards");if(!box)return;const cs=S.conns||getConns();
-  const enter=$("go");if(enter){enter.disabled=!cs.length;enter.title=cs.length?"Open your connected dashboards":"Connect a provider above to get started";}
+  const enter=$("go"),canOpen=cs.some(c=>c.p!=="pickem");if(enter){enter.disabled=!canOpen;enter.title=canOpen?"Open your connected dashboards":"Connect a fantasy league or Survivor pool to open a dashboard"}
   box.innerHTML=PCARDS.map(c=>{const mine=cs.filter(x=>x.p===c.p),st=mine.map(x=>(S.connStat||{})[x.key]||{}),n=st.reduce((s,x)=>s+(x.n||0),0),err=st.find(x=>x.st==="err"),ok=mine.length&&!err;
     const acct=c.p==="manual"&&mine.length?"Snapshot · doesn't auto-sync":c.p==='pickem'&&mine.some(x=>x.source==='sleeper')?(mine.some(x=>x.sheet)?'Sleeper reader + sheet linked':'Sleeper reader linked'):c.sheet&&mine.length?"Sheet linked":mine.map(x=>x.username||x.name||(x.leagueId?"League "+x.leagueId:"")).filter(Boolean).slice(0,2).join(", ");
     return`<div class="pcard ${mine.length?"on":""}" data-p="${c.p}"><div class="pch">${provLogo(c)}<span class="psig" title="${esc(c.sig[1])}">${c.sig[0]}</span>${mine.length?`<i class="pdot ${err?"err":ok?"ok":"sync"}" title="${esc(err?err.err:ok?"Connected":"Connecting")}"></i>`:""}</div>
@@ -3775,21 +3772,17 @@ function renderConns(){
 }
 /* phones: a provider opens a focused full-screen step (Back, one input, one action) instead of a form further down the page */
 /* Survivor & Pick'em are optional dashboards backed by a Google Sheet (shared "anyone with the link can view") */
-const SHEETMODES={survivor:{tab:"s",name:"Survivor",icon:"🛟",probe:"🏊 Swimlanes",alt:"Swimlanes"},pickem:{tab:"p",name:"Pick'em",icon:"🎯",probe:"Picks"}};
+const SHEETMODES={survivor:{name:"Survivor",icon:"🛟",probe:"🏊 Swimlanes",alt:"Swimlanes"},pickem:{name:"Pick'em",icon:"🎯",probe:"Picks"}};
 const hasMode=p=>(S.conns||getConns()).some(c=>c.p===p);
 const sheetIdOf=v=>{v=String(v||"").trim();const m=v.match(/\/d\/([a-zA-Z0-9_-]{20,})/);return m?m[1]:/^[a-zA-Z0-9_-]{20,}$/.test(v)?v:null};
 function sheetForm(p,f,mine){const M=SHEETMODES[p],c=mine.find(x=>x.sheet)||mine[0],direct=mine.find(x=>x.source==='sleeper');
   if(p==='pickem'&&direct){
     f.innerHTML=`<div class="pmng"><div class="crow"><i class="pdot ok"></i><span class="cnm">🎯 Sleeper Pick'em · direct reader (beta)</span><button class="cx" id="pkSleeperUnlink" title="Unlink reader">✕</button></div>${mine.some(x=>x.sheet)?`<div class="crow"><i class="pdot ok"></i><span class="cnm">Google Sheets · grading fallback</span><button class="cx" id="pkSheetUnlink" title="Unlink sheet">✕</button></div>`:''}<small>Completed-game picks only. Verify Sleeper API access before relying on the reader.</small></div>`;
-    const btn=f.querySelector('#pkSleeperUnlink');if(btn)btn.onclick=()=>{S.conns=(S.conns||getConns()).filter(x=>x.key!==direct.key);saveConns();try{sessionStorage.removeItem('wm_pk_view_key')}catch(e){}PKS.data=null;PKS.error='';applySheetModes(false);renderConns();updateNav();pvForm('pickem');if(S.tab==='p')pkRender()};
-    const unlinkSheet=f.querySelector('#pkSheetUnlink');if(unlinkSheet)unlinkSheet.onclick=()=>{const sh=mine.find(x=>x.sheet);if(!sh)return;S.conns=(S.conns||getConns()).filter(x=>x.key!==sh.key);saveConns();resetPool('pickem');applySheetModes(false);renderConns();updateNav();pvForm('pickem');if(S.tab==='p')pkRender()};return;
+    const btn=f.querySelector('#pkSleeperUnlink');if(btn)btn.onclick=()=>{S.conns=(S.conns||getConns()).filter(x=>x.key!==direct.key);saveConns();try{sessionStorage.removeItem('wm_pk_view_key')}catch(e){}PKS.data=null;PKS.error='';applySheetModes(false);renderConns();updateNav();pvForm('pickem')};
+    const unlinkSheet=f.querySelector('#pkSheetUnlink');if(unlinkSheet)unlinkSheet.onclick=()=>{const sh=mine.find(x=>x.sheet);if(!sh)return;S.conns=(S.conns||getConns()).filter(x=>x.key!==sh.key);saveConns();resetPool('pickem');applySheetModes(false);renderConns();updateNav();pvForm('pickem')};return;
   }
   f.innerHTML=c?`<div class="pmng"><div class="crow"><i class="pdot ok"></i><span class="cnm">${esc(M.icon+" "+M.name)} · <a href="https://docs.google.com/spreadsheets/d/${esc(c.sheet)}" target="_blank" rel="noopener">open sheet ↗</a></span><button class="cx" data-k="${esc(c.key)}" title="Unlink">✕</button></div></div>`
     :`<div class="wrow"><input id="shurl" placeholder="Paste the Google Sheet link" spellcheck="false" autocapitalize="none" inputmode="url"><button class="pcta" id="shgo">Link sheet</button></div><small class="shnote">In Google Sheets: Share → General access → <b>Anyone with the link</b> (Viewer).</small>`;
-  if(p==='pickem'&&!direct){
-    const b=document.createElement('div');b.className='cna';b.innerHTML=`<b>Or connect Sleeper directly (beta)</b><div style="margin:5px 0 8px">Automatically reads managers' picks once each game becomes final. Verified locked spreads are still required for ATS grading.</div><button class="pcta sm" id="pkSleeperAdd">Use Sleeper pool</button>`;f.appendChild(b);
-    b.querySelector('#pkSleeperAdd').onclick=()=>{S.conns=(S.conns||getConns()).filter(x=>x.source!=='sleeper'||x.p!=='pickem').concat({p:'pickem',key:'pickem:sleeper:1392587441361129472',source:'sleeper'});saveConns();applySheetModes(false);PKS.data=null;PKS.at=0;PKS.error='';renderConns();updateNav();pvForm('pickem');setTab('p')};
-  }
   f.querySelectorAll(".cx").forEach(b=>b.onclick=()=>{S.conns=(S.conns||getConns()).filter(x=>x.key!==b.dataset.k);saveConns();resetPool(p);renderConns();updateNav();pvForm(p)});
   const go=$("shgo");if(!go)return;const inp=$("shurl");inp.onkeydown=e=>{if(e.key==="Enter")go.click()};
   go.onclick=async()=>{const id=sheetIdOf(inp.value);$("werr").textContent="";if(!id){$("werr").textContent="That doesn't look like a Google Sheets link.";return}
@@ -3811,14 +3804,17 @@ function applySheetModes(start){const sv=(S.conns||getConns()).find(c=>c.p==="su
   if(direct&&!pk)PK.cfg=PK.cfg||poolCfg('pickem');
   if(start&&sv&&!SV.lanes)svInit().then(()=>{if(S.tab==="s")setTab("s")});
   if(start&&((pk&&!PK.rows)||direct))pkTick();}
-function updateNav(){{const eb=document.querySelector('header .tb[data-t="e"]');if(eb)eb.style.display=edgeOK()?"":"none"}for(const k in SHEETMODES){const b=document.querySelector(`header .tb[data-t="${SHEETMODES[k].tab}"]`);if(b)b.style.display=hasMode(k)?"":"none"}
-  if((S.tab==="s"&&!hasMode("survivor"))||(S.tab==="p"&&!hasMode("pickem")))setTab("m")}
+function updateNav(){
+  document.querySelector('header .tb[data-t="e"]').style.display=edgeOK()?"":"none";
+  document.querySelector('header .tb[data-t="s"]').style.display=hasMode("survivor")?"":"none";
+  if(S.tab==="s"&&!hasMode("survivor"))setTab("m")
+}
 const PVHINT={sleeper:"Your Sleeper username. No password needed.",espn:"Your league ID is in the ESPN league web address (leagueId=…).",yahoo:"You'll sign in on Yahoo and come straight back.",mfl:"Your league ID is in the MFL league web address.",fleaflicker:"Your league ID is in the Fleaflicker league web address.",manual:""};
 function pvSheet(p,f){
   if(!isPhone()){pvSheetClose(true);return}
   const c=PCARDS.find(x=>x.p===p)||{name:p},had=document.body.classList.contains("pvsheet");
   f.insertAdjacentHTML("afterbegin",`<div class="pvhead"><button class="pvback" type="button">‹ Back</button><span class="pvtitle">${provLogo(c)}<b>${esc(c.name)}</b></span></div>${PVHINT[p]?`<p class="pvhint">${esc(PVHINT[p])}</p>`:""}`);
-  if((S.conns||getConns()).length&&p!=="manual")f.insertAdjacentHTML("beforeend",`<button class="pcta pvgo" type="button">Open my leagues</button>`);
+  if((S.conns||getConns()).some(c=>c.p!=="pickem")&&p!=="manual")f.insertAdjacentHTML("beforeend",`<button class="pcta pvgo" type="button">Open my leagues</button>`);
   document.body.classList.add("pvsheet");if(!had){try{history.pushState({pv:1},"")}catch(e){}}
   f.querySelector(".pvback").onclick=()=>{if(history.state&&history.state.pv)history.back();else pvSheetClose()};
   const go=f.querySelector(".pvgo");if(go)go.onclick=()=>{pvSheetClose();openApp()};
@@ -4120,7 +4116,7 @@ function modWrap(h,sc){sc=sc||"m";
 /* redraw a page after its order changed (no provider refetch: pages re-render from what they already hold) */
 function modRedraw(sc){const b=modBase(sc);
   if(b==="m"){S.L.forEach(l=>{l.lastHtml=""});S.dirty=true;vis().forEach(l=>{try{render(l)}catch(x){}})}
-  else if(b==="t"||b==="e"){MV.lastHtml="";mvRender()}else if(b==="s"){SV.lastHtml="";svRender()}else if(b==="p"){PK.lastHtml="";pkRender()}else if(b==="f"){RP.lastHtml="";rpRender()}}
+  else if(b==="t"||b==="e"){MV.lastHtml="";mvRender()}else if(b==="s"){SV.lastHtml="";svRender()}}
 function modMove(sc,src,target,after){const el=document.querySelector(`.mod[data-sc="${sc}"][data-m="${src}"]`);const vis0=[...new Set([...document.querySelectorAll(`.mod[data-sc="${sc}"]`)].map(m=>m.dataset.m))];
   const full=layOrder(sc,vis0),o=full.filter(k=>k!==src);let i=o.indexOf(target);if(i<0)return;o.splice(after?i+1:i,0,src);laySave(sc,o);modRedraw(sc);void el}
 function modStep(sc,src,dir){const vis0=[...new Set([...document.querySelectorAll(`.mod[data-sc="${sc}"]`)].map(m=>m.dataset.m))],i=vis0.indexOf(src),j=i+dir;if(i<0||j<0||j>=vis0.length)return false;modMove(sc,src,vis0[j],dir>0);return true}
@@ -4154,16 +4150,16 @@ function modMenu(mod,sc,src){document.querySelectorAll(".gmenu").forEach(x=>x.re
   m.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=+b.dataset.d;m.remove();if(modStep(sc,src,d))setTimeout(()=>{const n=document.querySelector(`.mod[data-sc="${sc}"][data-m="${src}"]`);if(n){n.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});modMenu(n,sc,src)}},0)});
   setTimeout(()=>document.addEventListener("pointerdown",function f(e){if(!m.contains(e.target)){m.remove();document.removeEventListener("pointerdown",f,true)}},true),0)}
 /* Settings → Layout: reset the current page's order, or every page */
-const TABSC=()=>{const t=S.tab;return t==="s"?"s:"+hash32(SV.d.sheet||"").toString(36):t==="p"?"p:"+hash32(PK.d.sheet||"").toString(36):t==="t"||t==="e"||t==="f"?t:"m"};
+const TABSC=()=>{const t=S.tab;return t==="s"?"s:"+hash32(SV.d.sheet||"").toString(36):t==="t"||t==="e"?t:"m"};
 function layReset(all){const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));
   if(all){ks.forEach(k=>{if(/^lm_(lay_|order$)/.test(k))localStorage.removeItem(k)})}else{try{localStorage.removeItem("lm_"+layKey(TABSC()))}catch(e){}}
-  S.order=layOrder("m",MODDEF.m);["m","t","s","p","f"].forEach(b=>{try{modRedraw(b)}catch(e){}})}
+  S.order=layOrder("m",MODDEF.m);["m","t","s"].forEach(b=>{try{modRedraw(b)}catch(e){}})}
 /* ---------- phones: swipe left/right to flip leagues (Matchups) and tabs ---------- */
 (()=>{let x0=0,y0=0,t0=0,ok=false;
   addEventListener("touchstart",e=>{if(!isPhone()||e.touches.length!==1){ok=false;return}const t=e.target;
     ok=!(t.closest&&t.closest(".oth,.tw.sws,.svtab,.funs,.setp,.swp,input,textarea,select,.grip,.ffield,.lvf,.pkw,.ctl,.welcome,#fxlayer"));const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
   addEventListener("touchend",e=>{if(!ok)return;ok=false;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-t0>700)return;
-    const dir=dx<0?1:-1,V=vis(),seq=[...V.map(l=>({t:"m",lg:l.id})),{t:"f"},{t:"t"},...(edgeOK()?[{t:"e"}]:[]),...(hasMode("survivor")?[{t:"s"}]:[]),...(hasMode("pickem")?[{t:"p"}]:[])];
+    const dir=dx<0?1:-1,V=vis(),seq=[...V.map(l=>({t:"m",lg:l.id})),{t:"t"},...(edgeOK()?[{t:"e"}]:[]),...(hasMode("survivor")?[{t:"s"}]:[])];
     let i=seq.findIndex(x=>S.tab==="m"?x.t==="m"&&x.lg===mobId():x.t===S.tab);if(i<0)i=0;const n=seq[Math.max(0,Math.min(seq.length-1,i+dir))];if(!n||n===seq[i])return;
     if(n.t==="m"){S.mob=n.lg;save("mob",n.lg);S.chipHtml="";if(S.tab!=="m")setTab("m");applyVis();refresh()}else setTab(n.t);
     document.body.classList.remove("swl","swr");void document.body.offsetWidth;document.body.classList.add(dir>0?"swl":"swr");setTimeout(()=>document.body.classList.remove("swl","swr"),300)},{passive:true});
@@ -5562,7 +5558,7 @@ function mvRender(){
   if(!MV.lg||!L.find(l=>l.id===MV.lg))MV.lg=L[0].id;const lg=S.L.find(l=>l.id===MV.lg),R=MV.res[lg.id];
   const sel=`<div class="mvsel">${S.L.map(l=>`<button class="mvb ${l.id===MV.lg?"on":""}" data-l="${l.id}">${esc(shortName(l.league.name))}</button>`).join("")}</div>`;
   const EV=MV.view==="edge",multi=EV&&edgeLeagues().length>1;
-  let h=`<div class="card hero svhero"><div class="svtop"><button class="mvb" id="mvback" title="Back to matchups">←</button><div class="svti"><b class="svt">${EV?CHEST_SVG+" Edge":"🧪 Roster Lab"}</b><span class="hu">${multi?`${edgeLeagues().length} leagues`:`${esc(lg.league.name)} · ${lg.fmt}`}${EV?" · computed on this device":""}</span></div>${multi?"":sel}${MV.view==="edge"?`<button class="mvb" id="edgelk" type="button" data-tip="Lock Edge on this device">🔒</button>`:`<button class="mvedge" id="mvedge" type="button" aria-label="Edge">${CHEST_SVG}</button>`}</div></div>`;
+  let h=`<div class="card hero svhero"><div class="svtop"><button class="mvb" id="mvback" title="Back to matchups">←</button><div class="svti"><b class="svt">${EV?CHEST_SVG+" Edge":"🧪 League"}</b><span class="hu">${multi?`${edgeLeagues().length} leagues`:`${esc(lg.league.name)} · ${lg.fmt}`}${EV?" · computed on this device":""}</span></div>${multi?"":sel}${MV.view==="edge"?`<button class="mvb" id="edgelk" type="button" data-tip="Lock Edge on this device">🔒</button>`:`<button class="mvedge" id="mvedge" type="button" aria-label="Edge">${CHEST_SVG}</button>`}</div></div>`;
   if(EV){const LS=edgeLeagues();h+=twHTML(lg,R);h+=`<div class="edcols" style="--n:${LS.length}">${LS.map(l=>{const r=MV.res[l.id];return`<section class="edcol">${LS.length>1?`<div class="edlh"><b>${esc(l.league.name)}</b><span class="fmt">${l.fmt}</span></div>`:""}${!r?`<div class="card none">⏳ Crunching rosters, projections and lineups…</div>`:r.err?`<div class="card none">${esc(r.err)}</div>`:r.state?`<div class="svgrid edgegrid">${idealHtml(l)}</div>`:edgeHtml(l,r)}</section>`}).join("")}</div>`;
     if(h!==MV.lastHtml){MV.lastHtml=h;el.innerHTML=h;mvBind(el)}return}
   if(!R){h+=`<div class="card none">${MV.busy?"⏳ Crunching rosters, projections and trade combinations…":"Loading…"}</div>`;if(h!==MV.lastHtml){MV.lastHtml=h;el.innerHTML=h;mvBind(el)}return}
@@ -6000,7 +5996,7 @@ async function mvTick(force){
       try{const r=await mvBuild(l);r.at=Date.now();MV.res[l.id]=r}catch(e){console.warn("Edge",e);MV.res[l.id]={err:"Couldn't load this league right now. It retries automatically.",at:Date.now()-540000}}MV.lastHtml="";if(S.tab==="e")mvRender()}}finally{MV.busy=false}return}const L=vis().length?vis():S.L;if(!MV.lg||!L.find(l=>l.id===MV.lg))MV.lg=L[0].id;
   const lg=S.L.find(l=>l.id===MV.lg);if(!force&&MV.res[lg.id]&&Date.now()-MV.res[lg.id].at<600000)return;
   MV.busy=true;mvRender();
-  try{if(!S.sstats)await loadSeasonStats();const r=await mvBuild(lg);r.at=Date.now();MV.res[lg.id]=r}catch(e){console.warn("Roster Lab",e);MV.res[lg.id]={err:"Roster Lab couldn't load this league right now. It retries automatically.",at:Date.now()-540000}}
+  try{if(!S.sstats)await loadSeasonStats();const r=await mvBuild(lg);r.at=Date.now();MV.res[lg.id]=r}catch(e){console.warn("League",e);MV.res[lg.id]={err:"League couldn't load this league right now. It retries automatically.",at:Date.now()-540000}}
   MV.busy=false;MV.lastHtml="";if(S.tab==="t")mvRender();
   MV.cal=MV.cal||{};if(!MV.cal[lg.id])wpBacktest(lg).then(r=>{MV.cal[lg.id]=r||{n:0};MV.lastHtml="";if(S.tab==="t")mvRender()}).catch(()=>{MV.cal[lg.id]={n:0}});
   MV.iq=MV.iq||{};if(!MV.iq[lg.id]||force){try{MV.iq[lg.id]=await mvIQ(lg)||{ws:[],rows:[]}}catch(e){MV.iq[lg.id]={ws:[],rows:[]}}MV.lastHtml="";if(S.tab==="t")mvRender()}
@@ -6282,7 +6278,8 @@ async function rpTick(){
   if(jobs.length)await Promise.all(jobs);
   if(S.tab==="f")rpRender()}
 /* ---------- tabs ---------- */
-S.tab=load("tab")||"m";
+const appTab=t=>["m","t","e","s"].includes(t)?t:"m";
+S.tab=appTab(load("tab"));
 /* Edge is unlocked per device. Wingman has no server and no accounts: every recommendation is computed in this browser
    from leagues you connected here, so nothing personal is published with the site. The password keeps Edge out of sight
    on shared screens / for people using Wingman on their own device; it is not server-side security. */
@@ -6299,29 +6296,31 @@ function edgePrompt(then){let m=$("edgelock");if(!m){m=document.createElement("d
   m.querySelector("#elkf").onsubmit=async e=>{e.preventDefault();const ok=(await sha256hex(inp.value.trim().toLowerCase()))===EDGE_H;
     if(ok){save("edge_ok",EDGE_TOKEN());close();updateNav();then&&then()}else{m.querySelector("#elke").textContent="That's not it.";inp.select()}}}
 function setTab(t){
+  t=appTab(t);
   if(t==="e"&&!edgeOK()){edgePrompt(()=>setTab("e"));return}
-  if(S.tab==="f"&&t!=="f"){RP.lastSeen=Date.now();save("rp_seen",String(RP.lastSeen));RP.since=false}
   S.tab=t;save("tab",t);document.body.classList.toggle("tab-s",t==="s");document.body.classList.toggle("tab-x",t!=="m");
   document.querySelectorAll("header .tb[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
 
-  const loggedIn=S.L.length>0,onWelcome=$("welcome").style.display!=="none";
-  $("surv").style.display=t==="s"?"":"none";$("pick").style.display=t==="p"?"":"none";$("moves").style.display=t==="t"||t==="e"?"":"none";$("field").style.display=t==="f"?"":"none";
+  const loggedIn=S.L.length>0;
+  $("surv").style.display=t==="s"?"":"none";$("moves").style.display=t==="t"||t==="e"?"":"none";
   if(t!=="m"){$("view").style.display="none";$("welcome").style.display="none";$("status").style.display="none"}
   if(t==="s"){SV.lastHtml="";svRender();svTick()}
-  else if(t==="p"){PK.lastHtml="";pkRender();pkTick()}
   else if(t==="t"){MV.view="lab";MV.lastHtml="";mvRender();mvTick()}
   else if(t==="e"){MV.view="edge";MV.lastHtml="";mvRender();mvTick();edgeLeagues().forEach(l=>idealBuild(l))}
-  else if(t==="f"){RP.sig=null;RP.manual=false;RP.sel=null;rpRender();rpTick()}
   else{if(loggedIn){$("view").style.display="";$("welcome").style.display="none";applyVis()}else{$("welcome").style.display=""}}
 }
 document.querySelectorAll("header .tb[data-t]").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 
-SV.lastTick=0;setInterval(async()=>{if(document.hidden)return;const n=Date.now(),secs=+$("every").value;if(!secs)return;const every=secs*1000;if(n-SV.lastTick>=(S.tab==="s"||S.tab==="p"?every:60000)){SV.lastTick=n;if(hasMode("survivor"))await svTick();if(hasMode("pickem")){if(S.tab==="p")await pkTick();else if(PK.weeks){const w=pkCurrentWeek();await Promise.all(Array.from({length:Math.min(18,w+1)},(_,i)=>i+1).map(x=>pkLoadNext(x,x===w?30000:3600000)))}}try{renderSweat()}catch(e){}}},1000);
+SV.lastTick=0;setInterval(async()=>{if(document.hidden)return;const n=Date.now(),secs=+$("every").value;if(!secs)return;const every=secs*1000;if(n-SV.lastTick>=(S.tab==="s"?every:60000)){SV.lastTick=n;if(hasMode("survivor"))await svTick();if(hasMode("pickem"))await pkTick();try{renderSweat()}catch(e){}}},1000);
 setInterval(()=>{if((S.tab==="t"||S.tab==="e")&&!document.hidden)mvTick()},30000);
 pkLoad();applySheetModes(false);updateNav();
-if(hasMode("survivor"))svInit().then(()=>{if(S.tab!=="m")setTab(S.tab)});else if(S.tab!=="m"&&S.tab!=="s"&&S.tab!=="p")setTab(S.tab);
+if(hasMode("survivor"))svInit().then(()=>{if(S.tab!=="m")setTab(S.tab)});else if(S.tab!=="m"&&S.tab!=="s")setTab(S.tab);
 /* only pools linked (no fantasy league yet): open the pool instead of an empty Matchups */
-function openApp(){const cs=S.conns||getConns();if(cs.length&&cs.every(c=>SHEETMODES[c.p])){document.body.classList.remove("nolg");updateNav();setTab(SHEETMODES[cs[0].p].tab);return}connectAll()}
+function openApp(){const cs=S.conns||getConns();
+  if(cs.some(c=>!SHEETMODES[c.p])){connectAll();return}
+  if(hasMode("survivor")){document.body.classList.remove("nolg");updateNav();setTab("s");return}
+  setTab("m");showWelcome()
+}
 $("go").onclick=openApp;
 if(S.nickToast)setTimeout(()=>{try{toast("good",`✓ ${S.nickToast} nicknames saved on this device`,3000)}catch(e){}},2500);
 $("wshare").onclick=async()=>{const ok=await copyText(setupLink());const b=$("wshare");b.textContent=ok?"✓ Link copied":"Couldn't copy";setTimeout(()=>{b.textContent="⧉ Copy setup link"},2200)};
@@ -6343,7 +6342,7 @@ $("who").onclick=()=>{showWelcome();$("werr").textContent=""};
 $("wback").onclick=()=>{$("welcome").style.display="none";$("view").style.display=""};
 let urlUser="";try{urlUser=new URLSearchParams(location.search).get("user")||""}catch(e){}
 if(urlUser&&!getConns().some(c=>c.p==="sleeper"&&c.username.toLowerCase()===urlUser.toLowerCase())){const c=getConns().concat({key:"sleeper:"+urlUser.toLowerCase(),p:"sleeper",username:urlUser});save("conns",JSON.stringify(c))}
-if(getConns().length){$("welcome").style.display="none";connectAll()}else{showWelcome()}
+if(getConns().length){$("welcome").style.display="none";openApp()}else{showWelcome()}
 </script>
 </body>
 </html>
