@@ -1997,6 +1997,27 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 
 .sv-scope{display:flex;gap:6px;flex-wrap:wrap}.sv-scope .rep.on{border-color:var(--b);color:var(--ink);background:rgba(61,214,230,.1)}.sv-more{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;font-size:11px;color:var(--mute)}.svc .lh.svh:focus-visible{outline:2px solid var(--b);outline-offset:2px}@media(max-width:760px){.sv-scope .rep{font-size:11px}}
 .sv16-weeknotice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;border:1px solid rgba(245,158,11,.35);border-radius:9px;background:rgba(245,158,11,.055);font-size:11px;color:var(--mute)}.sv16-weeknotice button{white-space:nowrap}@media(max-width:760px){.sv16-weeknotice{align-items:flex-start}}
+
+/* Wingman v1.31 — prominent game-day notifications. Utility toasts retain their compact size. */
+#toasts{width:min(560px,calc(100vw - 24px));gap:10px}
+#toasts .toast:not(.game-toast){max-width:340px}
+#toasts .toast.game-toast{width:100%;max-width:100%;padding:16px 20px;gap:15px;min-height:82px;border-radius:14px;background:#11131d!important;color:#f6f5fa!important;border:1px solid var(--tc);box-shadow:inset 5px 0 0 var(--tc),0 12px 38px rgba(0,0,0,.65)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+#toasts .game-toast .ti{width:44px;height:44px;font-size:26px;border-radius:10px;background:color-mix(in srgb,var(--tc) 18%,transparent)}
+#toasts .game-toast .tt{gap:12px;align-items:baseline}
+#toasts .game-toast .tt b{font-size:23px;line-height:1.18;font-weight:850;color:#f6f5fa!important;overflow-wrap:anywhere}
+#toasts .game-toast .tt em{font-size:28px;line-height:1.1;color:var(--tc)!important}
+#toasts .game-toast .ts{margin-top:5px;font-size:17px;line-height:1.32;color:#dce0eb!important;overflow-wrap:anywhere}
+#toasts .game-toast.toast-touchdown .tt b{color:#ffda65!important;font-size:23px;letter-spacing:.025em}
+#toasts .game-toast.toast-touchdown .ts{color:#f6f5fa!important;font-size:17px}
+@media(max-width:760px){
+ #toasts{width:min(560px,calc(100vw - 20px))}
+ #toasts .toast.game-toast{padding:12px 13px;gap:10px;min-height:72px}
+ #toasts .game-toast .ti{width:36px;height:36px;font-size:22px}
+ #toasts .game-toast .tt{gap:8px}
+ #toasts .game-toast .tt b,#toasts .game-toast.toast-touchdown .tt b{font-size:19px}
+ #toasts .game-toast .tt em{font-size:23px}
+ #toasts .game-toast .ts,#toasts .game-toast.toast-touchdown .ts{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -2026,7 +2047,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v1.30</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v1.31</span></div>
   </div>
 </header>
 <main>
@@ -2050,7 +2071,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 <div id="toasts"></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="1.30";
+const WM_VERSION="1.31";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2151,7 +2172,7 @@ function toast(kind,html,ms=4500,o){
   const box=$("toasts");let raw=String(html),icon="";const m=raw.match(/^\s*((?:\p{Extended_Pictographic}|\p{Emoji_Presentation})(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u);if(m){icon=m[1];raw=raw.slice(m[0].length)}
   const parts=splitDot(raw);let title=parts.shift()||"",sub=parts.join(" · "),val="";
   const vm=title.match(/^(.*?)\s+([+−-]\d+(?:\.\d+)?)(\s.*|<.*)?$/);if(vm&&!/<[^>]*$/.test(vm[1])){title=vm[1];val=vm[2];if(vm[3])sub=(vm[3]+(sub?" · "+sub:"")).trim()}
-  const d=document.createElement("div");d.className=`toast t-${TACC[kind]||"cyan"}`;d.dataset.pri=TPRI[kind]||0;d.setAttribute("role","status");
+  const d=document.createElement("div");d.className=`toast t-${TACC[kind]||"cyan"}`;d.dataset.pri=TPRI[kind]||0;d.setAttribute("role","status");if(o&&o.game)d.classList.add("game-toast");if(o&&o.preview)d.classList.add("game-preview");
   /* Touchdown: one football, one visible, high-contrast action label.
      Do not repeat the same icon in a long, truncated message. */
   const tdData=kind==="td"&&/^(.+?)\s+TD(?:\s+([+−-]\d+(?:\.\d+)?))?(.*)$/i.exec(title+(val?" "+val:"")+(sub?" · "+sub:""));
@@ -2162,14 +2183,32 @@ function toast(kind,html,ms=4500,o){
   }else{
     d.innerHTML=`<i class="ti" aria-hidden="true">${icon||"●"}</i><div class="tb"><div class="tt"><b>${title}</b>${val?`<em>${val}</em>`:""}</div>${sub?`<div class="ts">${sub}</div>`:""}</div>`;
   }
-  box.prepend(d);const kids=[...box.children];if(kids.length>3){const v=kids.slice(1).sort((a,b)=>(+a.dataset.pri)-(+b.dataset.pri)||kids.indexOf(b)-kids.indexOf(a))[0];if(v)v.remove()}
-  setTimeout(()=>{d.classList.add("out");setTimeout(()=>{if(d.remove)d.remove()},260)},ms);(sounds[kind]||sounds.info)();
+  box.prepend(d);const kids=[...box.children].filter(x=>!x.classList.contains("game-toast"));if(kids.length>3){const v=kids.slice(1).sort((a,b)=>(+a.dataset.pri)-(+b.dataset.pri)||kids.indexOf(b)-kids.indexOf(a))[0];if(v)v.remove()}
+  setTimeout(()=>{d.classList.add("out");setTimeout(()=>{if(d.remove)d.remove();if(o&&o.done)o.done()},260)},ms);(sounds[kind]||sounds.info)();return d;
+}
+/* Game alerts get a full five seconds after the entrance animation.
+   Never evict a live scoring card. Overflow waits for a free slot; audio plays when its card appears. */
+const GAME_TOAST_MIN_MS=5300,gameToastQueue=[];
+let gameToastActive=0;
+function pumpGameToasts(){
+  const slots=typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches?1:2;
+  while(gameToastActive<slots&&gameToastQueue.length){
+    const q=gameToastQueue.shift();if(quiet())continue;
+    gameToastActive++;
+    const done=()=>{gameToastActive=Math.max(0,gameToastActive-1);pumpGameToasts()};
+    try{if(!toast(q.kind,q.html,q.ms,{game:true,done}))done()}catch(e){done();console.warn("Wingman game notification failed",e)}
+  }
+}
+function gameToast(kind,html,ms=4500){
+  if(quiet())return;
+  gameToastQueue.push({kind,html,ms:Math.max(GAME_TOAST_MIN_MS,ms)});
+  pumpGameToasts();
 }
 function celebrate(pid,name,d,wpt){
   if(quiet())return;
   if(S.cel[pid]&&Date.now()-S.cel[pid]<60000)return;S.cel[pid]=Date.now();
   const locked=S.sound&&!(AC&&AC.state==="running");
-  toast("td",`🏈 ${esc(name)} TD${d!=null?" "+(d>=0?"+":"")+(+d).toFixed(1):""}${wpt||""}${locked?" · 🔇 tap to enable sound":""}`,locked?7000:5000);
+  gameToast("td",`🏈 ${esc(name)} TD${d!=null?" "+(d>=0?"+":"")+(+d).toFixed(1):""}${wpt||""}${locked?" · 🔇 tap to enable sound":""}`,locked?7000:5000);
   if(Date.now()-(S.lastConf||0)>8000)setTimeout(()=>{if(!document.hidden)confetti()},FX_DELAY);S.lastConf=Date.now();
 }
 (()=>{const b=$("swb"),p=$("swp");b.onclick=e=>{e.stopPropagation();$("setp").classList.remove("open");renderSweat();p.classList.toggle("open")};document.addEventListener("click",e=>{if(p.classList.contains("open")&&!p.contains(e.target)&&e.target!==b&&!b.contains(e.target))p.classList.remove("open")})})();
@@ -2208,7 +2247,7 @@ async function loadGames(){
     const gs=JSON.stringify(Object.keys(g).map(k=>[k,g[k].sig,g[k].state,g[k].clock,g[k].detail]));if(gs!==S.gsig){S.gsig=gs;S.dirty=true}
     const prevG=S.games,now0=Date.now(),flip=[];if(prevG&&Object.keys(prevG).length)for(const t in g){const o=prevG[t];if(!o)continue;if(o.state==="pre"&&g[t].state==="in")flip.push([t,"live"]);else if(!o.rz&&g[t].rz)flip.push([t,"rz"])}
     S.games=g;S.okGames=true;
-    if(flip.length&&!quiet()){const mine=new Set();vis().forEach(lg=>(lg.matchups||[]).filter(m=>m.roster_id===lg.mineRid).forEach(m=>(m.starters||[]).forEach(id=>{if(flip.some(f=>f[1]==="live"&&f[0]===pinfo(id).team))mine.add(id)})));if(mine.size)toast("info",`🟢 Kickoff · ${mine.size} of your starter${mine.size>1?"s":""} live`,4000)}
+    if(flip.length&&!quiet()){const mine=new Set();vis().forEach(lg=>(lg.matchups||[]).filter(m=>m.roster_id===lg.mineRid).forEach(m=>(m.starters||[]).forEach(id=>{if(flip.some(f=>f[1]==="live"&&f[0]===pinfo(id).team))mine.add(id)})));if(mine.size)gameToast("info",`🟢 Kickoff · ${mine.size} of your starter${mine.size>1?"s":""} live`,4000)}
     if(flip.length&&!quiet())vis().forEach(lg=>(lg.matchups||[]).forEach(m=>(m.starters||[]).forEach(id=>{const player=pinfo(id),g=S.games[player.team];const f=flip.find(x=>x[1]==="live"&&x[0]===player.team||(x[1]==="rz"&&(player.pos==="DEF"?g&&g.oppT===x[0]:x[0]===player.team)));if(f&&!(S.fx[id]&&now0-S.fx[id].t<3000)){S.fx[id]={k:f[1],t:now0};S.dirty=true}})));
   }catch(e){S.okGames=false}
 }
@@ -2856,30 +2895,30 @@ function alerts(now){
     if(k)S.fx[id]={k:k==="fg"&&f.boom?"fg50":k,t:now,pts:best[id]};}
   for(const id in S.desc){const ds=S.desc[id];if(ds.t!==now)continue;const f=ds.f,p=mine.get(id),q=!p&&opp.get(id);
     if(f.td){if(p)tdM.push(p);else if(q)tdO.push(q);continue}
-    if(q&&f.big&&f.big.y>=40&&once("obig"+q.team+f.big.y,8000))toast("warn",`😬 Opponent ${f.big.k==="run"?"breakaway":"deep shot"} · ${esc(q.name)} ${f.big.y} yds (${esc(q.who)})`,4000);
+    if(q&&f.big&&f.big.y>=40&&once("obig"+q.team+f.big.y,8000))gameToast("warn",`😬 Opponent ${f.big.k==="run"?"breakaway":"deep shot"} · ${esc(q.name)} ${f.big.y} yds (${esc(q.who)})`,4000);
     /* Opponent scoring matters, too; threshold/cooldown keep routine snaps from being noisy. */
     if(!p){if(q&&!f.big&&best[id]>=3&&["PASS","RUN","XP"].includes(ds.kind)&&
       S.games[q.team]&&S.games[q.team].state==="in"&&once("opp-score:"+id,18000))
-      toast("warn",`😬 Opponent ${esc(q.name)} ${sg(best[id])} · ${esc(ds.txt)}`,3200);
+      gameToast("warn",`😬 Opponent ${esc(q.name)} ${sg(best[id])} · ${esc(ds.txt)}`,3200);
       continue}
     const nm=esc(p.name);
-    if(f.int)toast("bad",`🛑 Interception thrown · ${nm}`);
-    if(f.fum)toast("bad",`🔻 Fumble lost · ${nm}`);
-    if(f.dint)toast("good",`🛡️ Interception! · ${nm}`);
-    if(f.dfr)toast("good",`🛡️ Fumble recovery · ${nm}`);
-    if(f.safe)toast("good",`🛡️ Safety! · ${nm}`);
-    if(f.dsack&&!f.dint&&!f.dfr)toast("info",`💥 Sack · ${nm}`,3000);
-    if(f.boom)toast("boom",`🦵 Boomer! ${esc(String(f.boom))}${/\+$/.test(String(f.boom))?" yd":"-yd"} field goal · ${nm}${best[id]!=null?" "+sg(best[id]):""}`);
-    else if(f.fg)toast("good",`ⵖ ${esc(ds.txt)} · ${nm}${best[id]!=null?" "+sg(best[id]):""}`);
-    if(f.big&&once("big"+p.team+f.big.y,8000)){const L={run:["💨 Breakaway!","run"],catch:["🎯 Deep shot!","catch"],pass:["🚀 Bomb!","completion"]}[f.big.k];toast("big",`${L[0]} ${nm} · ${f.big.y}-yd ${L[1]}${best[id]!=null?" "+sg(best[id]):""}`)}
-    else if(!f.fg&&!f.big&&best[id]>=5)toast("good",`⚡ Big play · ${nm} ${sg(best[id])} · ${esc(ds.txt)}`);
+    if(f.int)gameToast("bad",`🛑 Interception thrown · ${nm}`);
+    if(f.fum)gameToast("bad",`🔻 Fumble lost · ${nm}`);
+    if(f.dint)gameToast("good",`🛡️ Interception! · ${nm}`);
+    if(f.dfr)gameToast("good",`🛡️ Fumble recovery · ${nm}`);
+    if(f.safe)gameToast("good",`🛡️ Safety! · ${nm}`);
+    if(f.dsack&&!f.dint&&!f.dfr)gameToast("info",`💥 Sack · ${nm}`,3000);
+    if(f.boom)gameToast("boom",`🦵 Boomer! ${esc(String(f.boom))}${/\+$/.test(String(f.boom))?" yd":"-yd"} field goal · ${nm}${best[id]!=null?" "+sg(best[id]):""}`);
+    else if(f.fg)gameToast("good",`ⵖ ${esc(ds.txt)} · ${nm}${best[id]!=null?" "+sg(best[id]):""}`);
+    if(f.big&&once("big"+p.team+f.big.y,8000)){const L={run:["💨 Breakaway!","run"],catch:["🎯 Deep shot!","catch"],pass:["🚀 Bomb!","completion"]}[f.big.k];gameToast("big",`${L[0]} ${nm} · ${f.big.y}-yd ${L[1]}${best[id]!=null?" "+sg(best[id]):""}`)}
+    else if(!f.fg&&!f.big&&best[id]>=5)gameToast("good",`⚡ Big play · ${nm} ${sg(best[id])} · ${esc(ds.txt)}`);
     else if(!f.fg&&!f.big&&["PASS","RUN","XP"].includes(ds.kind)&&best[id]>=1&&
       S.games[p.team]&&S.games[p.team].state==="in"&&once("score:"+id,12000))
-      toast("score",`🏈 ${nm} ${sg(best[id])} · ${esc(ds.txt)}`,2700);
-    if(ds.ms)ds.ms.forEach(m=>toast("ms",`💯 ${nm} hits ${esc(m)}`,5000));
+      gameToast("score",`🏈 ${nm} ${sg(best[id])} · ${esc(ds.txt)}`,2700);
+    if(ds.ms)ds.ms.forEach(m=>gameToast("ms",`💯 ${nm} hits ${esc(m)}`,5000));
   }
   if(tdM.length)celebrate(tdM[0].id,tdM.map(p=>p.name).join(" + "),best[tdM[0].id],wpTag(tdM[0].id));
-  if(tdO.length)toast("warn",`😬 ${esc(tdO.map(p=>p.name).join(" + "))} TD (${esc(tdO[0].who)})${wpTag(tdO[0].id)}`,5000);
+  if(tdO.length)gameToast("warn",`😬 ${esc(tdO.map(p=>p.name).join(" + "))} TD (${esc(tdO[0].who)})${wpTag(tdO[0].id)}`,5000);
 }
 function injCheck(){
   if(!S.players)return;const V=vis();if(!V.length||!V.every(l=>l.matchups))return;
@@ -2893,7 +2932,7 @@ function injCheck(){
       ann[annK(id,st)]=now;const k=!st?"inj":/^(Out|IR|Suspended)$/i.test(st)?"out":/^(Questionable|Doubtful)$/i.test(st)?"q":"inj";S.fx[id]={k,t:now};S.dirty=true;if(!S.injQ)S.injQ=[];if(!S.injQ.some(x=>x.id===id))S.injQ.push({id,st,mine:m.roster_id===lg.mineRid})}})));
   /* status changes are found while the page warms up; announce them right after (once) */
   if(S.injQ&&S.injQ.length){const q=S.injQ.slice(0,6);S.injQ=[];setTimeout(()=>{q.forEach((x,i)=>setTimeout(()=>{const p=pinfo(x.id),out=/^(Out|IR|Suspended)$/i.test(x.st);
-      const returned=!!(S.liveInj[x.id]&&S.liveInj[x.id].returned);toast(out?"bad":"status",`${out?"⛔":returned?"↩":"🩺"} ${esc(p.name)} · ${x.st?esc(x.st):returned?"back in the game (new play confirmed)":"cleared"}${x.mine?"":" · opponent"}`,5000);
+      const returned=!!(S.liveInj[x.id]&&S.liveInj[x.id].returned);gameToast(out?"bad":"status",`${out?"⛔":returned?"↩":"🩺"} ${esc(p.name)} · ${x.st?esc(x.st):returned?"back in the game (new play confirmed)":"cleared"}${x.mine?"":" · opponent"}`,5000);
       const lg=vis()[0];if(lg&&lg.el){const td=lg.el.querySelector(`td[data-pos][data-pid="${x.id}"]`);if(td)playEventAnimation(out?"out":/^(Questionable|Doubtful)$/i.test(x.st)?"q":"inj",td,{age:FX_DELAY,side:td.classList.contains("r")?"L":"R"})}},i*900))},Math.max(0,(S.quietUntil||0)-Date.now())+800)}
   S.injSnap=next;save("injsnap",JSON.stringify(next));
   for(const k in ann)if(now-ann[k]>ANN_MS)delete ann[k];save("injann",JSON.stringify(ann));
@@ -2905,17 +2944,17 @@ function leadChange(){
     const diff=(A.points||0)-(B.points||0),sign=Math.abs(diff)<.01?0:diff>0?1:-1;
     if(lg.leadSign&&sign&&sign!==lg.leadSign&&once("lead"+lg.id,20000)){
       const tb=team(lg,B.roster_id);
-      toast(sign>0?"good":"bad",sign>0?`🔄 You took the lead · ${esc(lg.league.name)}`:`🔄 ${esc(tb.owner||tb.name)} took the lead · ${esc(lg.league.name)}`);modFx(lg,sign>0?"comeback":"lead",".hero");
+      gameToast(sign>0?"good":"bad",sign>0?`🔄 You took the lead · ${esc(lg.league.name)}`:`🔄 ${esc(tb.owner||tb.name)} took the lead · ${esc(lg.league.name)}`);modFx(lg,sign>0?"comeback":"lead",".hero");
     }
     if(sign)lg.leadSign=sign;
     if(S.week!==S.nflWeek||!S.okGames)return;
     const a=side(lg,A),b=side(lg,B),fin=a.left===0&&b.left===0,tb=team(lg,B.roster_id),who=esc(tb.owner||tb.name),L=esc(shortName(lg.league.name));
     if(lg.finSeen===undefined)lg.finSeen=fin;
     const wpBase=wpPair(a,b,0,0,true),wpNow=wpPair(a,b);
-    if(lg.finSeen===undefined){}else if(fin&&!lg.finSeen){lg.finSeen=true;toast(diff>0?"win":"loss",diff>0?`🏆 Final · You beat ${who} by ${f2(diff)} · ${L}`:diff<0?`Final · ${who} won by ${f2(-diff)} · ${L}`:`Final · Tied with ${who} · ${L}`,8000);if(diff>0)confetti();modFx(lg,diff>0?"win":"loss",".hero")}
+    if(lg.finSeen===undefined){}else if(fin&&!lg.finSeen){lg.finSeen=true;gameToast(diff>0?"win":"loss",diff>0?`🏆 Final · You beat ${who} by ${f2(diff)} · ${L}`:diff<0?`Final · ${who} won by ${f2(-diff)} · ${L}`:`Final · Tied with ${who} · ${L}`,8000);if(diff>0)confetti();modFx(lg,diff>0?"win":"loss",".hero")}
     if(!fin&&S.okProj&&!lg.upSeen&&wpBase>=.6&&wpNow<.35&&a.left+b.left>0){lg.upSeen=true;lg.upsetAt=Date.now()}
     const close=!fin&&a.left<=2&&b.left<=2&&Math.abs(diff)<5;
-    if(lg.nbSeen===undefined)lg.nbSeen=close;else if(close&&!lg.nbSeen){lg.nbSeen=true;toast("rz",`🧊 Nail-biter · ${diff>=0?"up":"down"} ${f2(Math.abs(diff))} with ${a.left} vs ${b.left} left · ${L}`,6000)}
+    if(lg.nbSeen===undefined)lg.nbSeen=close;else if(close&&!lg.nbSeen){lg.nbSeen=true;gameToast("rz",`🧊 Nail-biter · ${diff>=0?"up":"down"} ${f2(Math.abs(diff))} with ${a.left} vs ${b.left} left · ${L}`,6000)}
   });
 }
 function checkRZ(now){
@@ -2925,7 +2964,7 @@ function checkRZ(now){
   keys.forEach(key=>{const ps=groups[key]||[],on=ps.length>0,was=!!S.rz[key];
     if(on&&!was&&now-(S.rzAt[key]||0)>90000){S.rzAt[key]=now;
       const defense=key.startsWith("DEF:"),team=defense?S.games[ps[0].team].oppT:ps[0].team;
-      toast("rz",defense?`🚨 ${esc(team)} in the red zone · ${esc(ps[0].team)} D/ST at risk`:`🚨 ${esc(team)} in the red zone · ${esc([...new Set(ps.map(p=>lastName(p.name)))].join(", "))}`,5000)}
+      gameToast("rz",defense?`🚨 ${esc(team)} in the red zone · ${esc(ps[0].team)} D/ST at risk`:`🚨 ${esc(team)} in the red zone · ${esc([...new Set(ps.map(p=>lastName(p.name)))].join(", "))}`,5000)}
     S.rz[key]=on;
   });
 }
@@ -3063,9 +3102,9 @@ function recordAlerts(){
   if(S.week!==S.nflWeek)return;
   vis().forEach(lg=>{if(!lg.shi||!lg.matchups)return;lg.rf=lg.rf||{};
     lg.matchups.forEach(m=>{const p=m.points||0,rid=m.roster_id,t=team(lg,rid),nm=esc(t.owner||t.name),ot=team(lg,lg.shi[0]),lt=team(lg,lg.slo[0]);
-      if(p>lg.shi[1]&&!lg.rf["h"+rid]){lg.rf["h"+rid]=1;toast("td",`🔥 New season high · ${nm} ${f2(p)} <small>(beats ${esc(ot.owner||ot.name)} ${f2(lg.shi[1])}, W${lg.shi[2]})</small>`,6000);modFx(lg,"hi",`.mini[data-rids~="${rid}"]`)}
+      if(p>lg.shi[1]&&!lg.rf["h"+rid]){lg.rf["h"+rid]=1;gameToast("td",`🔥 New season high · ${nm} ${f2(p)} <small>(beats ${esc(ot.owner||ot.name)} ${f2(lg.shi[1])}, W${lg.shi[2]})</small>`,6000);modFx(lg,"hi",`.mini[data-rids~="${rid}"]`)}
       const x=side(lg,m);
-      if(p>0&&p<lg.slo[1]&&S.okGames&&x.left===0&&!lg.rf["l"+rid]){lg.rf["l"+rid]=1;toast("warn",`💀 New season low · ${nm} ${f2(p)} <small>(below ${esc(lt.owner||lt.name)} ${f2(lg.slo[1])}, W${lg.slo[2]})</small>`,6000);modFx(lg,"lo",`.mini[data-rids~="${rid}"]`)}
+      if(p>0&&p<lg.slo[1]&&S.okGames&&x.left===0&&!lg.rf["l"+rid]){lg.rf["l"+rid]=1;gameToast("warn",`💀 New season low · ${nm} ${f2(p)} <small>(below ${esc(lt.owner||lt.name)} ${f2(lg.slo[1])}, W${lg.slo[2]})</small>`,6000);modFx(lg,"lo",`.mini[data-rids~="${rid}"]`)}
     })});
 }
 /* ---------- weekly LOW → HIGH report (copied to the clipboard in the WhatsApp format) ---------- */
@@ -3207,7 +3246,7 @@ function labMsg(k){const lg=labLg(),sc=lg?lg.sc:{},P=x=>{const v=calcPts(x,sc);r
 function labRun(k,withSound){
   const ev=LABEV.flatMap(c=>c[1]).find(e=>e[0]===k);if(!ev)return;const tg=labTargets(k);
   clearTimeout(LAB.fxTimer);LAB.fxTimer=setTimeout(()=>{tg.forEach(t=>{if(!t.isConnected)return;let kk=k;if((k==="td"||k==="otd")&&t.tagName==="TD")kk=t.classList.contains("r")?"otd":"td";playEventAnimation(kk,t,{age:FX_DELAY,side:t.classList.contains("r")?"L":"R",rm:LAB.motion==="reduced"})})},FX_DELAY);
-  const m=labMsg(k);if(m){const prev=S.sound;S.sound=LAB.sound==="on"&&withSound!==false;if(S.sound)unlock();toast(m[0],m[1],2600,{force:true});S.sound=prev}
+  const m=labMsg(k);if(m){const prev=S.sound;S.sound=LAB.sound==="on"&&withSound!==false;if(S.sound)unlock();$("toasts").querySelectorAll(".game-preview").forEach(x=>x.remove());toast(m[0],m[1],GAME_TOAST_MIN_MS,{force:true,game:true,preview:true});S.sound=prev}
   if((k==="td"||k==="dtd"||k==="win"||k==="upwin")&&LAB.motion!=="reduced")confetti();
   document.querySelectorAll("#labev .lbe").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
   const nowEl=$("labnow");if(nowEl){const all=LABEV.flatMap(c=>c[1]),i=all.findIndex(e=>e[0]===k);nowEl.textContent=(LAB.playing?`${i+1} of ${all.length}`:"PREVIEW")+" · "+ev[1].toUpperCase()+(tg.length?"":" · nothing on screen")}
@@ -4768,9 +4807,9 @@ function svAlerts(V){
   if(!SV.cfg||!SV.cfg.me||SV.cfg.me==="__none")return;const R=SV.res[V]||{};svEval(V,false);
   const byT={};SV.lanes.filter(l=>isOurs(l)&&(!l.out||l.out>=V)).forEach(l=>{const t=svPick(l,V);if(t)(byT[t]=byT[t]||[]).push(l.let)});
   for(const t in byT){const r=R[t];if(!r)continue;const k=V+"|"+t;
-    if(r.r){if(SV.known[k]==="")toast(r.r==="W"?"good":"bad",r.r==="W"?`🛟 ${esc(t)} won · lives ${byT[t].join(", ")} survive`:`💀 ${esc(t)} ${r.r==="T"?"tied":"lost"} · lives ${byT[t].join(", ")} out`,6000);SV.known[k]=r.r}
+    if(r.r){if(SV.known[k]==="")gameToast(r.r==="W"?"good":"bad",r.r==="W"?`🛟 ${esc(t)} won · lives ${byT[t].join(", ")} survive`:`💀 ${esc(t)} ${r.r==="T"?"tied":"lost"} · lives ${byT[t].join(", ")} out`,6000);SV.known[k]=r.r}
     else{if(SV.known[k]===undefined)SV.known[k]="";
-      if(r.st==="in"&&r.period>=4&&r.me<r.op&&!SV.late[k]){SV.late[k]=1;toast("warn",`⚠️ ${esc(t)} trail ${r.me}–${r.op} · ${esc((r.detail||"").replace(/\s*-\s*/," "))} · lives ${byT[t].join(", ")} at risk`,6000)}}}
+      if(r.st==="in"&&r.period>=4&&r.me<r.op&&!SV.late[k]){SV.late[k]=1;gameToast("warn",`⚠️ ${esc(t)} trail ${r.me}–${r.op} · ${esc((r.detail||"").replace(/\s*-\s*/," "))} · lives ${byT[t].join(", ")} at risk`,6000)}}}
 }
 async function svTick(force){
   if(!SV.d.sheet)return;if(!SV.lanes){await svSync();if(SV.lanes)await svInit(true);else if(S.tab==="s")svRender();return}
