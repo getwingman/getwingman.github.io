@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.1">
+<meta name="wingman-release" content="2.2">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2096,18 +2096,77 @@ html[data-theme=light] .pm .pg.pg-touchdown {
   .active-side + .active-side{border-left:0;border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){.prob-edge i{transition:none}.prob-edge i.sw{animation:none}}
+
+/* Matchups and navigation */
+header .tabs{gap:1px;padding:0;border:0;border-radius:0;background:transparent}
+header .tabs .tb{position:relative;border-radius:0;padding:9px 10px;box-shadow:none}
+header .tabs .tb.on,html[data-theme=light] header .tabs .tb.on{background:transparent!important;box-shadow:none}
+header .tabs .tb.on::after,header .ctl .lgt.on::after,.lineup-filter button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 10px 0;height:2px;background:var(--a);border-radius:2px}
+header .ctl .lgt{position:relative;border:0;border-radius:0;opacity:1;background:transparent;box-shadow:none;color:var(--mute);font-weight:650;padding:7px 9px}
+header .ctl .lgt.on{color:var(--ink)}
+header .ctl .lgt.on::after{inset-inline:9px}
+header .ctl #who,header .ctl #setb,header .ctl #week{background:transparent;border-color:transparent}
+header .ctl #who:hover,header .ctl #setb:hover,header .ctl #week:hover{background:var(--s2)}
+header .ctl #layoutb{display:inline-grid;place-items:center;background:transparent;border:0;color:var(--mute)}
+header .ctl #layoutb:hover,header .ctl #layoutb[aria-pressed=true]{color:var(--a)}
+body.nolg #layoutb,body:has(#welcome:not([style*="none"])):not(.tab-x) #layoutb{display:none}
+body:not(.layout-editing) .grip{display:none}
+body.layout-editing .grip{opacity:.85}
+.match-hero{position:relative;padding-bottom:5px}
+.match-hero .score-context{border:0;background:none;padding:0 5px}
+.score-context-count{align-items:center;width:max-content;max-width:100%;margin-inline:auto}
+.score-context-count small{font-size:16px;font-weight:400}
+.score-play,.score-alert-summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.score-play-players{font-size:13px}
+.score-play-icon{color:var(--mute);font-size:13px;flex:none}
+.match-hero .score-alert{inset:8px 0;color:var(--ink);background:var(--s1);box-shadow:none;border-top:2px solid var(--a);border-radius:6px;overflow:hidden}
+.match-hero .score-alert.t-gold{border-color:var(--gold)}
+.match-hero .score-alert.t-red{border-color:var(--neg)}
+.match-hero .score-alert.t-amber{border-color:var(--up)}
+.score-alert-summary{font-size:13px;font-weight:700;white-space:nowrap}
+.score-alert-summary:focus-visible{outline-offset:-2px}
+.match-hero .hp{gap:8px}
+.match-hero .pjh{font-size:12px;font-weight:650}
+.match-hero .score-prob{flex:none;border:0;background:none;padding:2px 3px;color:var(--mute);font:inherit;font-size:11px;font-weight:700;cursor:help}
+.score-prob .tip{display:none}
+.match-hero .prob-edge{height:3px}
+.score-win{margin-inline-start:7px;font-size:17px;color:var(--pos);vertical-align:middle;cursor:help}
+
+.lg .tw td[data-pid].g-final,.lg .tw td[data-pid].g-bye{--game-rail:transparent}
+
+.lineup-filter{align-self:stretch;gap:3px;border:0;border-radius:0;background:none;padding:0}
+.lineup-filter button{position:relative;border-radius:0}
+.lineup-filter button[aria-pressed=true]{background:none;color:var(--ink)}
+.lineup-filter button[aria-pressed=true]::after{inset-inline:7px;bottom:-5px}
+#view .oth{gap:4px;border-block:1px solid var(--line);padding-block:4px}
+#view .oth .mini{background:transparent;border:1px solid transparent;border-radius:6px;box-shadow:none;opacity:1}
+#view .oth .mini:hover{background:var(--s2)}
+#view .oth .mini.on{border-color:var(--a)}
+#view .oth .mini .mr:not(.ld2) .w{color:var(--mute);font-weight:600}
+#view .oth .mini .mr.ld2 .w{color:var(--ink);font-weight:800}
+#view .oth .mini .tbg{position:static;font-size:11px;filter:none}
+#view .oth .mini .tbgs{position:absolute;inset:1px 5px auto auto;display:flex;gap:2px;opacity:.72}
+.tile-win{color:var(--pos);font-size:10px}
+@media(max-width:760px){
+  header .tabs,html[data-theme=light] header .tabs{border-top:1px solid var(--line);background:var(--bg)}
+  header .tabs .tb{padding:6px 4px}
+  header .tabs .tb.on::after{inset:0 28% auto}
+  .match-hero .score-context{min-height:32px}
+  .match-hero .hp{gap:5px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><b class="appn" title="Wingman | Never fantasy alone."><img class="hlogo hl-d" src="wingman-header-lockup.svg?v=3" alt="Wingman" width="136" height="24"><img class="hlogo hl-l" src="wingman-header-lockup-for-light-bg.svg?v=3" alt="Wingman" width="136" height="24"></b>
-    <div class="tabs" role="tablist"><button class="tb on" data-t="m" role="tab"><span class="tbi">🏈</span> <span class="tbl">Matchups</span></button><button class="tb" data-t="t" role="tab"><span class="tbi">🏆</span> <span class="tbl">League</span></button><button class="tb" data-t="e" role="tab" style="display:none"><span class="tbi"><svg class="chest" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5V11H3z" fill="#8a5a2b"/><rect x="3" y="11" width="18" height="9" rx="1.6" fill="#6d4420"/><rect x="3" y="10" width="18" height="2.4" fill="#f5c542"/><rect x="10" y="9.2" width="4" height="5.6" rx="1" fill="#f5c542"/><circle cx="12" cy="12.4" r="1" fill="#6d4420"/><path d="M5.5 4.8 7 6.9M18.5 4.8 17 6.9" stroke="#f5c542" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span> <span class="tbl">Edge</span></button><button class="tb" data-t="s" role="tab" style="display:none"><span class="tbi">🛟</span> <span class="tbl">Survivor</span></button></div>
+    <div class="tabs" role="tablist"><button class="tb on" data-t="m" role="tab" aria-selected="true"><span class="tbi">🏈</span> <span class="tbl">Matchups</span></button><button class="tb" data-t="t" role="tab" aria-selected="false"><span class="tbi">🏆</span> <span class="tbl">League</span></button><button class="tb" data-t="e" role="tab" aria-selected="false" style="display:none"><span class="tbi"><svg class="chest" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5V11H3z" fill="#8a5a2b"/><rect x="3" y="11" width="18" height="9" rx="1.6" fill="#6d4420"/><rect x="3" y="10" width="18" height="2.4" fill="#f5c542"/><rect x="10" y="9.2" width="4" height="5.6" rx="1" fill="#f5c542"/><circle cx="12" cy="12.4" r="1" fill="#6d4420"/><path d="M5.5 4.8 7 6.9M18.5 4.8 17 6.9" stroke="#f5c542" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span> <span class="tbl">Edge</span></button><button class="tb" data-t="s" role="tab" aria-selected="false" style="display:none"><span class="tbi">🛟</span> <span class="tbl">Survivor</span></button></div>
     <span class="upd" id="upd"></span></div>
   <div class="ctl">
     <span class="lgs mctl" id="lgs"></span>
     <button id="who" title="Connections">🔗</button>
     <select id="week" class="mctl" aria-label="Week"></select>
     <button id="swb" class="swb" title="Wingman Pulse · what matters right now" style="display:none"><svg class="spk2" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBF24" d="M12 1.5c.9 3.3 2.3 4.7 5.6 5.6-3.3.9-4.7 2.3-5.6 5.6-.9-3.3-2.3-4.7-5.6-5.6 3.3-.9 4.7-2.3 5.6-5.6z" transform="translate(0 4)"/></svg></button>
+    <button id="layoutb" type="button" title="Reorder sections" aria-label="Reorder sections" aria-pressed="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M2.5 3.5h15v4h-15zM2.5 11.5h6v5h-6zM12 11.5h5.5v5H12z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
     <button id="setb" title="Settings" aria-haspopup="true" aria-expanded="false">⚙</button>
   </div>
   <div id="mobile-score" class="mobile-score" hidden aria-label="Current matchup">
@@ -2128,7 +2187,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.1</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.2</span></div>
   </div>
 </header>
 <main>
@@ -2150,7 +2209,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 <div id="toasts"></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.1";
+const WM_VERSION="2.2";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2705,7 +2764,7 @@ function avatarHtml(p){const t=String(p.team||"").toLowerCase(),ini=esc(String(p
   const head=hs?`<img class="av${espn?" es":""}" src="${hs}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.classList.remove('es');this.src='https://sleepercdn.com/content/nfl/players/${p.id}.jpg'}">`:"";
   const xp=xpInfo(p.id),tip=[p.rook?"Rookie":"",xp?xp.tip:""].filter(Boolean).join(" · ");
   return`<span class="avw${xp?" xp xp-"+xp.kind:""}" data-i="${ini}"${xp?` style="--xk:${xp.k.toFixed(2)}"`:""}${tip?` data-tip="${esc(tip)}"`:""}>${head}${t&&t!=="fa"?`<img class="tlg" src="${teamLogo(T)}" alt="${esc(p.team)}" title="${esc(p.team)}" loading="lazy" decoding="async" onerror="this.outerHTML='<b class=&quot;tla&quot;>${esc(p.team)}</b>'">`:""}</span>`}
-function pcell(r,right,irRow){
+function pcell(r,right,irRow,slot){
   if(!r)return`<td class="${right?"r":""}"><span class="pm">—</span></td>`;
   if(r.empty)return`<td class="${right?"r ":""}g-warn"><span class="pm" style="color:var(--neg)">⚠ Empty slot</span></td>`;
   const p=r.p,sp=statParts(p),st=sp.join(", "),inj0=p.inj||(irRow?"IR":""),ij=inj0?INJ[inj0]||[String(inj0).slice(0,3).toUpperCase(),"o"]:null;
@@ -2717,7 +2776,8 @@ function pcell(r,right,irRow){
   const inner=right?stR+tags+nm:nm+tags+stt;
   const img=avatarHtml(p);
   const fb=fieldBar(p,right),fx=S.fx[p.id],fxOn=fx&&Date.now()-fx.t<FX_DELAY+(FXDUR[fx.k]||2310);
-  return`<td class="${right?"r ":""}${gcls(p)}${isRZ(p)?" g-rz":""}${r.warn?" g-warn":""}${fxOn?" fxc":""}" data-pos="${esc(p.pos)}" data-pid="${esc(p.id)}"${fxOn?` data-fx="${p.id}"`:""}${fb?` style="${fb.style}" title="${esc(fb.tip)}"`:""}><div class="pc ${right?"rv":""}">${img}<div class="px"><div class="pn" title="${esc((r.warn?"⚠ "+r.warn+" | ":"")+(right?(st?st+" | ":"")+p.name:p.name+(st?" | "+st:"")))}">${inner}</div><div class="pm" title="${esc(gtextPlain(p))}"><span class="pos ${esc(p.pos)}">${esc(p.pos)}</span>${ballOnOffense(p)?`<span class="posball" role="img" aria-label="${esc(p.team)} has possession" title="${esc(p.team)} on offense">🏈</span>`:""}${progLine(p,r)||`<span>${esc(p.team)}</span><span>${gtext(p)}</span>`}</div></div></div></td>`;
+  const position=(!slot||slot!==p.pos)?`<span class="pos ${esc(p.pos)}">${esc(p.pos)}</span>`:"";
+  return`<td class="${right?"r ":""}${gcls(p)}${isRZ(p)?" g-rz":""}${r.warn?" g-warn":""}${fxOn?" fxc":""}" data-pos="${esc(p.pos)}" data-pid="${esc(p.id)}"${fxOn?` data-fx="${p.id}"`:""}${fb?` style="${fb.style}" title="${esc(fb.tip)}"`:""}><div class="pc ${right?"rv":""}">${img}<div class="px"><div class="pn" title="${esc((r.warn?"⚠ "+r.warn+" | ":"")+(right?(st?st+" | ":"")+p.name:p.name+(st?" | "+st:"")))}">${inner}</div><div class="pm" title="${esc(gtextPlain(p))}">${position}${ballOnOffense(p)?`<span class="posball" role="img" aria-label="${esc(p.team)} has possession" title="${esc(p.team)} on offense">🏈</span>`:""}${progLine(p,r)||`<span>${esc(p.team)}</span><span>${gtext(p)}</span>`}</div></div></div></td>`;
 }
 function ncell(lg,r,right){
   const c0=right?"n nl":"n";
@@ -2794,23 +2854,24 @@ function latestStarterPlay(lg,A,B,now){
 }
 function scoreboardCenter(lg,A,B,a,b,ta,tb,fin){
   const recent=latestStarterPlay(lg,A,B,Date.now());
+  const remaining=`Starters left · ${ta.name}: ${a.left}${b?` · ${tb.name}: ${b.left}`:""}`;
   const fallback=S.okGames
-    ?`<span class="score-context-label">${fin?"Matchup final":"Starters left"}</span>${fin?"":`<strong class="score-context-count" aria-label="${a.left} for ${esc(ta.name)}${b?`, ${b.left} for ${esc(tb.name)}`:""}"><span class="side-a">${a.left}</span>${b?`<small>vs</small><span class="side-b">${b.left}</span>`:""}</strong>`}`
-    :`<span class="score-context-label">Game status unavailable</span>`;
+    ?fin?"":`<strong class="score-context-count" tabindex="0" aria-label="${esc(remaining)}" data-tip="${esc(remaining)}"><span class="side-a">${a.left}</span><small aria-hidden="true">◷</small>${b?`<span class="side-b">${b.left}</span>`:""}</strong>`
+    :`<span tabindex="0" aria-label="Game status unavailable" data-tip="Game status unavailable">–</span>`;
   let card="";
   if(recent){
     const {play,until,featured,starters}=recent;
     const players=[...featured].sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).map(([id,pts])=>{
       const sides=starters.get(id),cls=sides.size===2?"":sides.has(0)?"side-a":"side-b";
       const who=[...sides].map(side=>side===0?ta.name:tb.name).join(" and ");
-      return `<span class="${cls}" title="${esc(who)}">${esc(pinfo(id).name)}${pts?` ${sg(r2(pts))}`:""}</span>`
+      return `<span class="${cls}" title="${esc(who)}">${esc(lastName(pinfo(id).name))}${pts?` ${sg(r2(pts))}`:""}</span>`
     }).join(" <span aria-hidden=\"true\">·</span> ");
-    const text=play.text.split(/(?:\s+\[|\s+Tackled by)/i)[0];
-    card=`<div class="score-play" data-play-until="${until}"><span class="score-context-label">Last play <time datetime="${new Date(play.t).toISOString()}">${hm(new Date(play.t))}</time></span><strong class="score-play-text" title="${esc(play.text)}">${esc(text)}</strong><span class="score-play-players">${players}</span></div>`
+    const tip=`${play.text} · ${hm(new Date(play.t))}`,icon=play.td?"🏈":play.kind==="fg"?"⌖":play.int||play.fumLost?"↷":"↗";
+    card=`<div class="score-play" tabindex="0" data-play-until="${until}" aria-label="${esc(tip)}" data-tip="${esc(tip)}"><span class="score-play-icon" aria-hidden="true">${icon}</span><span class="score-play-players">${players}</span></div>`;
   }
   const alert=lg.scoreAlerts?.get(A.matchup_id);
   const notice=!isPhone()&&alert?.week===S.week&&alert.until>Date.now()
-    ?`<div class="score-alert t-${TACC[alert.kind]||"cyan"}" role="status" data-alert-until="${alert.until}">${alert.html}</div>`:"";
+    ?`<div class="score-alert t-${TACC[alert.kind]||"cyan"}" role="status" data-alert-until="${alert.until}"><div class="score-alert-copy">${alert.html}</div></div>`:"";
   return `<div class="score-context">${card}<div class="score-context-fallback"${recent?" hidden":""}>${fallback}</div>${notice}</div>`
 
 }
@@ -2840,8 +2901,8 @@ function render(lg){
   const ico=rid=>hotRids.has(String(rid))?`<span class="hl" title="Highest projected finish · ${f2(pHigh)} pts">🔥</span>`:coldRids.has(String(rid))?`<span class="hl" title="Lowest projected finish · ${f2(pLow)} pts">🧊</span>`:"";
   const cg=b?'<colgroup><col><col class="cn"><col class="cp"><col class="cn"><col></colgroup>':'<colgroup><col><col class="cn"><col class="cp"></colgroup>';
   const fin=!!b&&S.okGames&&a.left===0&&b.left===0;
-  const dc=r=>{const c=gcls(r.p);return c==="g-live"?"l":c==="g-up"?"u":"f"};
-  let wa=null;if(b)wa=wpPair(a,b);
+  const odds=!!b&&!fin&&S.okProj&&S.okGames,winPct=odds?Math.round(wpPair(a,b)*100):null;
+  const winner=fin?Math.sign(a.total-b.total):0;
   const nT=lg.rosters.length,PT=(lg.league.settings||{}).playoff_teams||6;
   const meta=rid=>{const pw=lg.power&&lg.power[rid],od=lg.odds&&lg.odds[rid];return(pw?`<span class="mt" title="Season rank #${pw.rank} of ${nT}: all-play ${pw.ap}, ${pw.avg.toFixed(1)} pts/wk, record (completed weeks)">#${pw.rank}</span>`:"")+(od!=null?`<span class="mt" title="Playoff odds: ${Math.round(od*100)}% (top ${PT} make it; 2,000 simulations of the rest of the regular season)${stakesTitle(lg,+rid)}">🏆${od>0&&od<.01?"<1":Math.round(od*100)}%${stakeArrow(lg,+rid)}</span>`:"")};
   const nm=(t,x,r,rid)=>`<div class="hn ${r?"r hnB":"hnA"}"><b title="${esc(t.name)}"><span class="tnm">${esc(t.name)}</span><span class="onm">${esc(t.owner||t.name)}</span></b><span class="hu"><span><span class="tnm">${esc(t.owner)} · </span>${esc(t.rec)}</span>${meta(rid)}${ico(rid)}${x.issues&&x.issues.length?`<span class="iss" title="Lineup issues: ${esc(x.issues.join(" · "))}">⚠ ${x.issues.length}</span>`:""}</span></div>`;
@@ -2849,27 +2910,33 @@ function render(lg){
   const kick=x=>{const ds=x.rows.filter(r=>r&&!r.empty).map(r=>S.games[r.p.team]).filter(g=>g&&g.date&&g.state==="pre").map(g=>new Date(g.date)).sort((p,q)=>p-q)[0];return ds?`first kickoff ${ds.toLocaleDateString([],{weekday:"short"})} ${hm(ds)}`:""};
   /* pregame: the projection is the headline; no oversized 0.00 */
   const ptx=(x,r)=>pre&&S.okProj?(r?`<small class="ptl">proj</small><span class="ptp" title="Projected final · no points yet">${f2(x.proj)}</span>`:`<span class="ptp" title="Projected final · no points yet">${f2(x.proj)}</span><small class="ptl">proj</small>`):f2(x.total);
-  const pj=(x,r)=>pre?`<div class="hp ${r?"r pjB":"pjA"}"><span title="Kickoff">${kick(x)}</span></div>`:fin?`<div class="hp ${r?"r pjB":"pjA"}"><span class="pjf" title="Final score vs the pre-game projection">${x.total-x.bs>=0?"+":"−"}${f2(Math.abs(x.total-x.bs))} vs proj ${f2(x.bs)}</span></div>`:`<div class="hp ${r?"r pjB":"pjA"}">${S.okProj?`<span class="pjh ${ou(x.proj,x.bs,.01)}" title="Projected final">${ar(ou(x.proj,x.bs,.01))} ${f2(x.proj)}</span><span title="Projection at the start of the week">was ${f2(x.bs)}</span>`:""}</div>`;
-  let bar="";
-  if(b&&fin){
-    const d=a.total-b.total,me=A.roster_id===lg.mineRid;
-    const lab=d===0?"Final · Tied":me?(d>0?`Final · You won by ${f2(d)}`:`Final · You lost by ${f2(-d)}`):`Final · ${esc(d>0?ta.name:tb.name)} won by ${f2(Math.abs(d))}`;
-    bar=`<div class="score-footer result" data-winner="${Math.sign(d)}"><span>${lab}</span></div>`;
-  }else if(b){
-    const ok=S.okProj&&S.okGames,p=Math.round(wa*100);
-    const sw=ok&&lg.swing&&Date.now()-lg.swing.t<1600&&A.roster_id===lg.mineRid?lg.swing:null;
-    const anim=sw?`--w0:${Math.round(sw.from*100)}%;animation-delay:-${Date.now()-sw.t}ms`:"";
-    bar=`<div class="score-footer">${ok?`<b class="prob-a">${p}%</b>`:""}<span class="prob-label" tabindex="0" data-flt="${lg.id}">${ok?"Win probability":"Win probability unavailable"}<span class="tip">${needLine(lg,A,B,a,b,ta,tb)}</span></span>${ok?`<b class="prob-b">${100-p}%</b><span class="prob-edge" aria-hidden="true"><i class="${sw?"sw":""}" style="width:${p}%;${anim}"></i></span>`:""}</div>`
-  }
+  const probability=(right)=>{
+    if(!odds)return "";
+    const pct=right?100-winPct:winPct,name=right?tb.name:ta.name;
+    return `<button type="button" class="score-prob ${right?"prob-b":"prob-a"}" data-flt="${esc(lg.id)}-${right?"b":"a"}" aria-label="${esc(name)}: ${pct}% win probability">${pct}%<span class="tip"><b>${esc(name)} · ${pct}% win probability</b><br>${needLine(lg,A,B,a,b,ta,tb)}</span></button>`;
+  };
+  const pj=(x,right)=>{
+    let value="";
+    if(pre){const kickoff=kick(x);if(kickoff)value=`<span title="First kickoff">◷ ${kickoff.replace(/^first kickoff /,"")}</span>`}
+    else if(!fin&&S.okProj){
+      const change=ou(x.proj,x.bs,.01),label=`Projected finish: ${f2(x.proj)} · Original projection: ${f2(x.bs)}`;
+      value=`<span class="pjh ${change}" tabindex="0" aria-label="${label}" data-tip="${label}"><span aria-hidden="true">${change==="o"?"↑":change==="u"?"↓":"≈"}</span> ${f2(x.proj)}</span>`
+    }
+    return `<div class="hp ${right?"r pjB":"pjA"}">${value}${probability(right)}</div>`
+  };
+  const result=(right)=>fin&&winner===(right?-1:1)?`<span class="score-win" tabindex="0" data-tip="Final · ${esc(right?tb.name:ta.name)} won" aria-label="Final · ${esc(right?tb.name:ta.name)} won">✓</span>`:"";
+  const swing=odds&&lg.swing&&Date.now()-lg.swing.t<1600&&A.roster_id===lg.mineRid?lg.swing:null;
+  const anim=swing?`--w0:${Math.round(swing.from*100)}%;animation-delay:-${Date.now()-swing.t}ms`:"";
+  const bar=odds?`<span class="prob-edge" aria-hidden="true"><i class="${swing?"sw":""}" style="width:${winPct}%;${anim}"></i></span>`:"";
   const liveM=[...a.rows,...(b?b.rows:[])].some(r=>r&&!r.empty&&gcls(r.p)==="g-live"),hs=fin?"hs-final":liveM?"hs-live":pre?"hs-up hs-pre":"hs-up";if(lg.el){lg.el.classList.toggle("st-pre",!!pre);lg.el.classList.toggle("st-live",!!liveM);lg.el.classList.toggle("st-final",!!fin)}
   const hbA=lg.hb&&Date.now()-lg.hb.t<4200&&A.roster_id===lg.mineRid?lg.hb:null;
   let h=`<!--M:hero--><div class="card hero match-hero ${hs}${hbA?" hb":""}"${hbA?` style="--hbk:${Math.min(1,Math.abs(hbA.d)/.15).toFixed(2)};--hbc:${hbA.d>=0?"#a785ff":"#ff6b6b"};--hbd:-${Date.now()-hbA.t}ms"`:""}><div class="hg">
     ${nm(ta,a,0,A.roster_id)}<a class="lgn" ${lg.adapter.leagueUrl(lg)?`href="${esc(lg.adapter.leagueUrl(lg))}" target="_blank" rel="noopener"`:""} title="Open ${esc(lg.league.name)} in ${esc(lg.adapter.name)} · ${lg.fmt} scoring"><span class="lgt2">${esc(lg.league.name)}</span><span class="fmt">${lg.fmt}${lg.estScoring?"?":""}</span>${lg.provider==="manual"?`<span class="estc" role="button" tabindex="0" data-upd="${esc(lg.conn.key)}" title="Roster snapshot from your screenshots (${agoS(lg.importedAt)}). Points are Wingman estimates from live NFL stats${lg.estScoring?" with an assumed scoring format":" with your "+esc(lg.fmt)+" scoring"}, not your app's official score. Tap to update the roster.">📸 ${agoS(lg.importedAt)||"snapshot"} · est.</span>`:""}</a>${b?nm(tb,b,1,B.roster_id):""}
-    <div class="pt a">${ptx(a,0)}</div>${scoreboardCenter(lg,A,B,a,b,ta,tb,fin)}${b?`<div class="pt b">${ptx(b,1)}</div>`:""}
-    ${pj(a,0)}${b?pj(b,1):""}
+    <div class="pt a">${ptx(a,0)}${result(false)}</div>${scoreboardCenter(lg,A,B,a,b,ta,tb,fin)}${b?`<div class="pt b">${ptx(b,1)}${result(true)}</div>`:""}
+    ${pj(a,false)}${b?pj(b,true):""}
   </div>${bar}</div>`;
   const detail=r=>!r||r.empty?"":`${esc(gtextPlain(r.p))}${statText(r.p)?" · "+esc(statText(r.p)):""}${r.e!=null&&!settled(r.p)?` · proj ${f2(r.e)}`:""}${r.p.inj?` · ${esc(r.p.inj)}`:""}`;
-  const line=(ra,rb,pos,k,ir)=>{const op=lg.openRows&&lg.openRows[k];return`<tr class="pr ${op?"open":""}${/^(QB|RB|WR|TE|K|DEF)$/.test(pos)?"":" sfx"}" data-k="${k}">${pcell(ra,false,ir)}${ncell(lg,ra,false)}<td class="pos sp-${/^(QB|RB|WR|TE|K|DEF|BN|IR)$/.test(pos)?pos:"FLX"}">${slotPill(pos)}</td>${b?ncell(lg,rb,true)+pcell(rb,true,ir):""}</tr><tr class="det"><td colspan="${b?5:3}"><div class="dt"><span>${detail(ra)}</span>${b?`<span class="r">${detail(rb)}</span>`:""}</div></td></tr>`};
+  const line=(ra,rb,pos,k,ir)=>{const op=lg.openRows&&lg.openRows[k];return`<tr class="pr ${op?"open":""}${/^(QB|RB|WR|TE|K|DEF)$/.test(pos)?"":" sfx"}" data-k="${k}">${pcell(ra,false,ir,pos)}${ncell(lg,ra,false)}<td class="pos sp-${/^(QB|RB|WR|TE|K|DEF|BN|IR)$/.test(pos)?pos:"FLX"}">${slotPill(pos)}</td>${b?ncell(lg,rb,true)+pcell(rb,true,ir,pos):""}</tr><tr class="det"><td colspan="${b?5:3}"><div class="dt"><span>${detail(ra)}</span>${b?`<span class="r">${detail(rb)}</span>`:""}</div></td></tr>`};
   const activeOnly=load("lineup_filter")==="active";
   const n=Math.max(a.rows.length,b?b.rows.length:0);
   let lineup="";
@@ -2920,18 +2987,13 @@ function render(lg){
     const pr=M.filter(m=>m.matchup_id===id).sort((x,y)=>(y.roster_id===lg.mineRid)-(x.roster_id===lg.mineRid));
     const xs=pr.map(sideOf),rids=pr.map(x=>x.roster_id),top=Math.max(...pr.map(x=>x.points||0));
     const done=S.okGames&&pr.length===2&&xs.every(x=>x.left===0);
-    let w=50;
-    if(pr.length===2){const d=xs[0].total-xs[1].total;
-      if(done)w=d>0?100:d<0?0:50;
-      else if(S.okProj&&S.okGames){w=Math.round(wpPair(xs[0],xs[1])*100)}
-      else{const s=xs[0].total+xs[1].total;w=s>0?Math.round(xs[0].total/s*100):50}}
-    const last=lg.log.find(e=>rids.includes(e.rid));
-    let ml="";
-    if(done){const d=xs[0].total-xs[1].total,wn=team(lg,(d>=0?pr[0]:pr[1]).roster_id);ml=d===0?"✓ Tied":`✓ ${esc(wn.owner||wn.name)} +${f2(Math.abs(d))}`}
-    else if(last)ml=`${(KCHIP[last.kind]||"·").split(" ")[0]} ${esc(lastName(last.name))} <b style="color:var(${last.d<0?"--neg":"--pos"})">${sg(last.d)}</b> · ${esc(last.ptext||"")}`;
-    const myT=rids.includes(lg.mineRid);h+=`<button class="mini ${rids.includes(A.roster_id)?"on":""} ${myT?"mine":""} ${done?"done":""}" data-r="${pr[0].roster_id}" data-rids="${rids.join(" ")}" title="${done?"Final":`Win probability ${w}% – ${100-w}%`}">`+pr.map(m=>{const tm=team(lg,m.roster_id),q=m.points||0;
-      return`<div class="mr ${q===top&&top>0?"ld2":""} ${tm.mine?"me":""} ${hotRids.has(String(m.roster_id))?"hi":coldRids.has(String(m.roster_id))?"lo":""}"><span class="mn" title="${esc(tm.owner||tm.name)}${lg.power&&lg.power[m.roster_id]?" · power rank #"+lg.power[m.roster_id].rank:""}">${tm.mine?`<span class="you">YOU</span>`:esc(tm.owner||tm.name)}</span><span class="w">${f2(q)}</span></div>`}).join("")+((hl&&pr.some(m=>hotRids.has(String(m.roster_id))))||(hl&&pr.some(m=>coldRids.has(String(m.roster_id))))?`<span class="tbgs">${pr.some(m=>hotRids.has(String(m.roster_id)))?`<span class="tbg" title="Highest projected finish this week: ${f2(pHigh)} pts">🔥</span>`:""}${pr.some(m=>coldRids.has(String(m.roster_id)))?`<span class="tbg" title="Lowest projected finish this week: ${f2(pLow)} pts">🧊</span>`:""}</span>`:"")+
-      `<div class="sb"><i style="width:${w}%"></i></div>${ml?`<div class="ml">${ml}</div>`:""}</button>`});
+    const live=!done&&pr.length===2&&xs.some(x=>x.rows.some(r=>r&&!r.empty&&gcls(r.p)==="g-live"));
+    const w=live&&S.okProj&&S.okGames?Math.round(wpPair(xs[0],xs[1])*100):null;
+    const last=live&&lg.log.find(e=>rids.includes(e.rid));
+    const ml=last?`${(KCHIP[last.kind]||"·").split(" ")[0]} ${esc(lastName(last.name))} <b style="color:var(${last.d<0?"--neg":"--pos"})">${sg(last.d)}</b> · ${esc(last.ptext||"")}`:"";
+    const myT=rids.includes(lg.mineRid);h+=`<button class="mini ${rids.includes(A.roster_id)?"on":""} ${myT?"mine":""} ${done?"done":""}" data-r="${pr[0].roster_id}" data-rids="${rids.join(" ")}" aria-pressed="${rids.includes(A.roster_id)}" title="${done?"Final":w==null?"View matchup":`Win probability ${w}% – ${100-w}%`}">`+pr.map(m=>{const tm=team(lg,m.roster_id),q=m.points||0;
+      return`<div class="mr ${q===top&&top>0?"ld2":""} ${tm.mine?"me":""} ${hotRids.has(String(m.roster_id))?"hi":coldRids.has(String(m.roster_id))?"lo":""}"><span class="mn" title="${esc(tm.owner||tm.name)}${lg.power&&lg.power[m.roster_id]?" · power rank #"+lg.power[m.roster_id].rank:""}">${tm.mine?`<span class="you">YOU</span>`:esc(tm.owner||tm.name)}</span><span class="w">${done&&q===top&&xs[0].total!==xs[1].total?`<span class="tile-win" aria-label="Winner">✓</span> `:""}${f2(q)}</span></div>`}).join("")+((hl&&pr.some(m=>hotRids.has(String(m.roster_id))))||(hl&&pr.some(m=>coldRids.has(String(m.roster_id))))?`<span class="tbgs">${pr.some(m=>hotRids.has(String(m.roster_id)))?`<span class="tbg" title="Highest projected finish this week: ${f2(pHigh)} pts">🔥</span>`:""}${pr.some(m=>coldRids.has(String(m.roster_id)))?`<span class="tbg" title="Lowest projected finish this week: ${f2(pLow)} pts">🧊</span>`:""}</span>`:"")+
+      `${w==null?"":`<div class="sb"><i style="width:${w}%"></i></div>`}${ml?`<div class="ml">${ml}</div>`:""}</button>`});
   h+=`</div>`;
   h+=`<!--M:bench-->`;
   const bn=Math.max(a.bench.length,b?b.bench.length:0),irn=Math.max(a.ir.length,b?b.ir.length:0),open=lg.benchOpen!==false;
@@ -3079,7 +3141,9 @@ function desktopStarterAlerts(now){
     const e=candidates[0];
     if(!e)return;
     const pts=e.points?` <b class="score-alert-points">${sg(e.points)}</b>`:"";
-    const html=`<strong>${e.title}</strong><span>${esc(pinfo(e.id).name)}${pts}</span><small>${esc(e.detail)}</small>`;
+    const icon=e.kind==="td"?"🏈":e.kind==="boom"?"⌖":e.kind==="bad"?"↷":"⚡";
+    const detail=`${e.title} · ${pinfo(e.id).name} · ${e.detail}`;
+    const html=`<span class="score-alert-summary" tabindex="0" aria-label="${esc(detail)}" data-tip="${esc(detail)}"><span aria-hidden="true">${icon}</span> ${esc(lastName(pinfo(e.id).name))}${pts}</span>`;
     if(showScoreAlert(lg,A.matchup_id,e.kind,html))shown.push(e)
   });
   const sound=shown.sort((a,b)=>b.priority-a.priority)[0];
@@ -3567,7 +3631,7 @@ function cellCards(el){
     const txt=t.dataset.tip;if(!txt)return;window._tipAt=Date.now();fltShowHTML(`<div class="tip1">${esc(txt)}</div>`,t.getBoundingClientRect());clearTimeout(tm);tm=setTimeout(fltHide,4000)},true);
 })();
 /* ---------- Esc closes open panels ---------- */
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const sp=$("setp"),sw=$("swp");if(sp&&sp.classList.contains("open"))$("setb").click();if(sw&&sw.classList.contains("open"))sw.classList.remove("open");fltHide()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;layoutEditing(false);const sp=$("setp"),sw=$("swp");if(sp&&sp.classList.contains("open"))$("setb").click();if(sw&&sw.classList.contains("open"))sw.classList.remove("open");fltHide()});
 /* ---------- storage hygiene: drop stale per-week caches so phones never hit the storage quota ---------- */
 function pruneStore(){try{const cur=`_${S.season}_${S.week}`,ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));
   ks.forEach(k=>{if(((/^lm_base_/.test(k)||/^wph_/.test(k))&&!k.endsWith(cur))||/^lm_(iq3|wk)_/.test(k))localStorage.removeItem(k)});
@@ -4287,6 +4351,20 @@ function modRedraw(sc){const b=modBase(sc);
 function modMove(sc,src,target,after){const el=document.querySelector(`.mod[data-sc="${sc}"][data-m="${src}"]`);const vis0=[...new Set([...document.querySelectorAll(`.mod[data-sc="${sc}"]`)].map(m=>m.dataset.m))];
   const full=layOrder(sc,vis0),o=full.filter(k=>k!==src);let i=o.indexOf(target);if(i<0)return;o.splice(after?i+1:i,0,src);laySave(sc,o);modRedraw(sc);void el}
 function modStep(sc,src,dir){const vis0=[...new Set([...document.querySelectorAll(`.mod[data-sc="${sc}"]`)].map(m=>m.dataset.m))],i=vis0.indexOf(src),j=i+dir;if(i<0||j<0||j>=vis0.length)return false;modMove(sc,src,vis0[j],dir>0);return true}
+document.addEventListener("focusin",e=>{
+  const t=e.target.closest?.(".match-hero [data-tip][tabindex]");
+  if(t)fltShowHTML(`<div class="tip1">${esc(t.dataset.tip)}</div>`,t.getBoundingClientRect())
+});
+document.addEventListener("focusout",e=>{if(e.target.closest?.(".match-hero [data-tip][tabindex]"))fltHide()});
+function layoutEditing(on){
+  const button=$("layoutb");
+  document.body.classList.toggle("layout-editing",on);
+  button.setAttribute("aria-pressed",String(on));
+  button.title=on?"Done reordering":"Reorder sections";
+  button.setAttribute("aria-label",button.title);
+  if(!on)document.querySelectorAll(".gmenu").forEach(menu=>menu.remove())
+}
+$("layoutb").onclick=()=>layoutEditing(!document.body.classList.contains("layout-editing"));
 function bindMods(el){
   el.querySelectorAll(".grip").forEach(g=>{
     const mod=g.parentElement,src=mod.dataset.m,sc=mod.dataset.sc||"m";
@@ -4347,10 +4425,10 @@ function benchSig(lg){try{const M=lg.matchups||[],fid=lg.focus??lg.mineRid,A=M.f
   return side(lg,A).bench.map(r=>r.p.id).join()+"|"+(B?side(lg,B).bench.map(r=>r.p.id).join():"")}catch(e){return""}}
 function renderChips(){
   renderMobileScore();const box=$("lgs");if(S.L.length<2){box.innerHTML="";S.chipHtml="";return}
-  const h=S.L.map((lg,i)=>{const M=lg.matchups||[],A=M.find(m=>m.roster_id===lg.mineRid),B=A&&M.find(m=>m.matchup_id===A.matchup_id&&m.roster_id!==A.roster_id);
-    let sc="",cls="";if(A&&B){const x=A.points||0,y=B.points||0;cls=x>y?"lead":x<y?"trail":"";sc=`<span class="sc">${x.toFixed(1)} <em>${x>y?"›":x<y?"‹":"="}</em> ${y.toFixed(1)}</span>`}
-    const on=isPhone()?(lg.id===mobId()):!lg.hidden;
-    const mixed=new Set(S.L.map(l=>l.provider)).size>1;return`<button class="lgt ${on?"on":""} ${cls}" data-i="${i}" title="${isPhone()?"Show":lg.hidden?"Show":"Hide"} ${esc(lg.league.name)}${mixed?" · "+esc(lg.adapter.name):""}"><i></i>${mixed?`<span class="pvg">${PROV_GLYPH[lg.provider]}</span>`:""}${esc(shortName(lg.league.name))}${sc}</button>`}).join("");
+  const h=S.L.map((lg,i)=>{
+    const on=isPhone()?lg.id===mobId():!lg.hidden;
+    return `<button class="lgt${on?" on":""}" type="button" data-i="${i}" aria-pressed="${on}" title="${isPhone()||lg.hidden?"Show":"Hide"} ${esc(lg.league.name)}">${esc(shortName(lg.league.name))}</button>`
+  }).join("");
   if(h===S.chipHtml){lgsOvf();return}S.chipHtml=h;box.innerHTML=h;lgsOvf();
   if(box.querySelectorAll)box.querySelectorAll(".lgt").forEach(b=>b.onclick=()=>{
     const lg=S.L[+b.dataset.i];
@@ -6493,8 +6571,9 @@ function edgePrompt(then){let m=$("edgelock");if(!m){m=document.createElement("d
 function setTab(t){
   t=appTab(t);
   if(t==="e"&&!edgeOK()){edgePrompt(()=>setTab("e"));return}
+  if(S.tab!==t)layoutEditing(false);
   S.tab=t;save("tab",t);document.body.classList.toggle("tab-s",t==="s");document.body.classList.toggle("tab-x",t!=="m");
-  document.querySelectorAll("header .tb[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll("header .tb[data-t]").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
 
   const loggedIn=S.L.length>0;
   $("surv").style.display=t==="s"?"":"none";$("moves").style.display=t==="t"||t==="e"?"":"none";
