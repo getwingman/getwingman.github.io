@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.0">
+<meta name="wingman-release" content="2.1">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2039,7 +2039,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 .lg .tw td[data-pid]{position:relative;padding-left:12px}
 .lg .tw td.r[data-pid]{padding-left:5px;padding-right:12px}
 .lg .tw td[data-pid].g-live,.lg .tw td[data-pid].g-up,.lg .tw td[data-pid].g-final,.lg .tw td[data-pid].g-bye{box-shadow:none}
-.lg .tw td[data-pid]::after{content:"";position:absolute;inset:2px auto 2px 0;width:6px;border-radius:2px;background:var(--game-rail,transparent);pointer-events:none}
+.lg .tw td[data-pid]::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--game-rail,transparent);pointer-events:none}
 .lg .tw td.r[data-pid]::after{left:auto;right:0}
 .lg .tw td.g-up{--game-rail:var(--up)}.lg .tw td.g-live{--game-rail:var(--live)}
 .lg .tw td.g-final,.lg .tw td.g-bye{--game-rail:var(--fin)}.lg .tw td.g-rz{--game-rail:var(--neg)}
@@ -2047,6 +2047,55 @@ html[data-theme=light] .pm .pg.pg-touchdown {
   .score-context{grid-area:5/1/6/3;margin-top:4px}
   .lineup-filter button{min-height:32px}
 }
+
+/* Wingman 2.1 Matchups */
+.match-hero{padding-bottom:0}
+.match-hero .score-context{position:relative;display:grid;align-items:center;height:70px}
+.score-alert{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:3px 7px;color:var(--ink);font-size:11px;line-height:1.2;background:var(--s1);border-radius:8px;box-shadow:inset 0 0 0 1px var(--a);overflow:hidden}
+.score-alert.t-gold{box-shadow:inset 0 0 0 1px var(--gold)}
+.score-alert.t-red{box-shadow:inset 0 0 0 1px var(--neg)}
+.score-alert.t-amber{box-shadow:inset 0 0 0 1px var(--up)}
+.score-alert strong{font-size:13px}.score-alert-points{color:var(--a)}
+.score-alert>span,.score-alert>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-alert>small{color:var(--mute)}
+.score-context:has(.score-alert)>:not(.score-alert){visibility:hidden}
+.score-footer{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:27px;margin:3px -14px 0;padding:1px 14px 5px;border-top:1px solid var(--line);color:var(--mute);font-size:11px;font-weight:650}
+.prob-label{grid-column:2;cursor:help}.prob-label .tip{display:none}
+.prob-a{grid-column:1;color:var(--a)}.prob-b{grid-column:3;justify-self:end;color:var(--b)}
+.prob-edge{position:absolute;inset:auto 0 0;display:block;height:4px;border-radius:0 0 11px 11px;overflow:hidden;background:var(--b)}
+.prob-edge i{display:block;height:100%;background:var(--a);transition:width .6s}
+.prob-edge i.sw{animation:wsw 1.1s cubic-bezier(.2,.8,.2,1) both}
+.score-footer.result{display:block;text-align:center;padding-top:5px}
+.score-footer.result[data-winner="1"],.score-footer.result[data-winner="-1"]{box-shadow:inset 0 -3px var(--result-color);border-radius:0 0 11px 11px}
+.score-footer.result[data-winner="1"]{--result-color:var(--a)}.score-footer.result[data-winner="-1"]{--result-color:var(--b)}
+.active-lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.active-lineup.single{grid-template-columns:minmax(0,1fr)}
+.active-side{min-width:0}.active-side + .active-side{border-left:1px solid var(--line)}
+.active-name{font-size:11px;color:var(--a);margin:0;padding:7px 10px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.active-name.away{color:var(--b)}
+.active-group th{text-align:left;padding:4px 10px;color:var(--mute);font-weight:700;font-size:10px;border-top:1px solid var(--line)}
+.active-none{margin:0;padding:7px 10px 10px;color:var(--mute);font-size:11px}
+.active-player td{background:transparent;box-shadow:none}
+.mobile-score{display:none}
+@media(max-width:760px){
+  .match-hero .score-context{height:auto;min-height:42px}
+  .score-footer{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+  #view{overflow-anchor:none}
+  .mobile-score:not([hidden]){display:flex;align-items:center;flex:0 0 100%;min-width:0;gap:3px;border:1px solid var(--line);border-radius:8px;background:var(--s1);padding:1px 3px;box-shadow:0 3px 9px rgba(0,0,0,.18)}
+  body.tab-x .mobile-score,body:has(#view[style*="none"]) .mobile-score{display:none!important}
+  .mobile-score button{min-width:30px;min-height:33px;border:0;background:none;color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+  .mobile-score button:disabled{opacity:.25;cursor:default}
+  .mobile-score-summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;flex:1;min-width:0}
+  .mobile-league{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mobile-points{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--a)}
+  .mobile-points small{color:var(--mute)}.mobile-points small+span{color:var(--b)}
+  .mobile-odds{justify-self:end;font-size:11px;color:var(--mute);white-space:nowrap}
+}
+@media(max-width:500px){
+  .active-lineup{grid-template-columns:minmax(0,1fr)}
+  .active-side + .active-side{border-left:0;border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){.prob-edge i{transition:none}.prob-edge i.sw{animation:none}}
 </style>
 </head>
 <body>
@@ -2061,6 +2110,11 @@ html[data-theme=light] .pm .pg.pg-touchdown {
     <button id="swb" class="swb" title="Wingman Pulse · what matters right now" style="display:none"><svg class="spk2" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBF24" d="M12 1.5c.9 3.3 2.3 4.7 5.6 5.6-3.3.9-4.7 2.3-5.6 5.6-.9-3.3-2.3-4.7-5.6-5.6 3.3-.9 4.7-2.3 5.6-5.6z" transform="translate(0 4)"/></svg></button>
     <button id="setb" title="Settings" aria-haspopup="true" aria-expanded="false">⚙</button>
   </div>
+  <div id="mobile-score" class="mobile-score" hidden aria-label="Current matchup">
+    <button type="button" data-league-dir="-1" aria-label="Previous league">‹</button>
+    <div id="mobile-score-summary" class="mobile-score-summary"></div>
+    <button type="button" data-league-dir="1" aria-label="Next league">›</button>
+  </div>
   <div id="swp" class="setp swp" role="dialog" aria-label="Wingman Pulse"></div>
   <div id="setp" class="setp" role="dialog" aria-label="Settings">
     <div class="sph">General</div>
@@ -2074,7 +2128,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.0</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.1</span></div>
   </div>
 </header>
 <main>
@@ -2096,7 +2150,7 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 <div id="toasts"></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="1.31";
+const WM_VERSION="2.1";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2222,10 +2276,31 @@ function pumpGameToasts(){
     try{if(!toast(q.kind,q.html,q.ms,{game:true,done}))done()}catch(e){done();console.warn("Wingman game notification failed",e)}
   }
 }
-function gameToast(kind,html,ms=4500){
+function gameToast(kind,html,ms=4500,targets){
   if(quiet())return;
+  if(targets&&!isPhone()){
+    let shown=false;
+    targets.forEach(({lg,matchup})=>{if(showScoreAlert(lg,matchup,kind,html,ms))shown=true});
+    if(shown)(sounds[kind]||sounds.info)();
+    return
+  }
   gameToastQueue.push({kind,html,ms:Math.max(GAME_TOAST_MIN_MS,ms)});
   pumpGameToasts();
+}
+function showScoreAlert(lg,matchup,kind,html,ms=4500){
+  const now=Date.now(),priority=TPRI[kind]||0;
+  const alerts=lg.scoreAlerts||(lg.scoreAlerts=new Map()),prev=alerts.get(matchup);
+  if(prev&&prev.week===S.week&&prev.until>now&&prev.priority>priority)return false;
+  alerts.set(matchup,{kind,html,week:S.week,until:now+Math.max(GAME_TOAST_MIN_MS,ms),priority});
+  S.dirty=true;
+  if(!S.busy&&lg.el)render(lg);
+  return true
+}
+function starterAlertTargets(ids){
+  return vis().flatMap(lg=>{
+    const [A,B]=displayedMatch(lg);
+    return A&&[A,B].some(m=>m?.starters?.some(id=>ids.includes(id)))?[{lg,matchup:A.matchup_id}]:[]
+  })
 }
 function celebrate(pid,name,d,wpt){
   if(quiet())return;
@@ -2266,7 +2341,7 @@ async function loadGames(){
     const gs=JSON.stringify(Object.keys(g).map(k=>[k,g[k].sig,g[k].state,g[k].clock,g[k].detail]));if(gs!==S.gsig){S.gsig=gs;S.dirty=true}
     const prevG=S.games,now0=Date.now(),flip=[];if(prevG&&Object.keys(prevG).length)for(const t in g){const o=prevG[t];if(!o)continue;if(o.state==="pre"&&g[t].state==="in")flip.push([t,"live"]);else if(!o.rz&&g[t].rz)flip.push([t,"rz"])}
     S.games=g;S.okGames=true;
-    if(flip.length&&!quiet()){const mine=new Set();vis().forEach(lg=>(lg.matchups||[]).filter(m=>m.roster_id===lg.mineRid).forEach(m=>(m.starters||[]).forEach(id=>{if(flip.some(f=>f[1]==="live"&&f[0]===pinfo(id).team))mine.add(id)})));if(mine.size)gameToast("info",`🟢 Kickoff · ${mine.size} of your starter${mine.size>1?"s":""} live`,4000)}
+    if(flip.length&&!quiet()){const mine=new Set();vis().forEach(lg=>(lg.matchups||[]).filter(m=>m.roster_id===lg.mineRid).forEach(m=>(m.starters||[]).forEach(id=>{if(flip.some(f=>f[1]==="live"&&f[0]===pinfo(id).team))mine.add(id)})));if(mine.size)gameToast("info",`🟢 Kickoff · ${mine.size} of your starter${mine.size>1?"s":""} live`,4000,starterAlertTargets([...mine]))}
     if(flip.length&&!quiet())vis().forEach(lg=>(lg.matchups||[]).forEach(m=>(m.starters||[]).forEach(id=>{const player=pinfo(id),g=S.games[player.team];const f=flip.find(x=>x[1]==="live"&&x[0]===player.team||(x[1]==="rz"&&(player.pos==="DEF"?g&&g.oppT===x[0]:x[0]===player.team)));if(f&&!(S.fx[id]&&now0-S.fx[id].t<3000)){S.fx[id]={k:f[1],t:now0};S.dirty=true}})));
   }catch(e){S.okGames=false}
 }
@@ -2667,6 +2742,22 @@ function activeStarter(r){
   const state=gcls(r.p);
   return state==="g-live"||state==="g-up"||(!state&&!S.okGames)
 }
+function displayedMatch(lg){
+  const M=lg.matchups||[],fid=lg.focus??lg.mineRid??M[0]?.roster_id;
+  let A=M.find(m=>m.roster_id===fid)||M[0];
+  let B=A&&M.find(m=>m.matchup_id===A.matchup_id&&m.roster_id!==A.roster_id);
+  if(B&&B.roster_id===lg.mineRid)[A,B]=[B,A];
+  return [A,B]
+}
+function activeLineupHTML(lg,data,name,right){
+  const active=data.rows.filter(activeStarter);
+  const live=active.filter(r=>gcls(r.p)==="g-live");
+  const kick=r=>Date.parse(S.games[r.p.team]?.date)||Infinity;
+  const upcoming=active.filter(r=>gcls(r.p)!=="g-live").sort((x,y)=>kick(x)-kick(y));
+  const group=(label,rows)=>rows.length?`<tbody><tr class="active-group"><th scope="rowgroup" colspan="2">${label}</th></tr>${rows.map(r=>`<tr class="active-player">${pcell(r,false)}${ncell(lg,r,false)}</tr>`).join("")}</tbody>`:"";
+  const heading=`<h3 class="active-name${right?" away":""}" title="${esc(name)}">${esc(name)}</h3>`;
+  return `<section class="active-side">${heading}${active.length?`<table aria-label="${esc(name)} active starters"><colgroup><col><col class="cn"></colgroup>${group("Live",live)}${group(S.okGames?"Up next":"Status pending",upcoming)}</table>`:'<p class="active-none">No starters left</p>'}</section>`
+}
 function latestStarterPlay(lg,A,B,now){
   if(S.week!==S.nflWeek)return null;
   const starters=new Map();
@@ -2717,15 +2808,17 @@ function scoreboardCenter(lg,A,B,a,b,ta,tb,fin){
     const text=play.text.split(/(?:\s+\[|\s+Tackled by)/i)[0];
     card=`<div class="score-play" data-play-until="${until}"><span class="score-context-label">Last play <time datetime="${new Date(play.t).toISOString()}">${hm(new Date(play.t))}</time></span><strong class="score-play-text" title="${esc(play.text)}">${esc(text)}</strong><span class="score-play-players">${players}</span></div>`
   }
-  return `<div class="score-context">${card}<div class="score-context-fallback"${recent?" hidden":""}>${fallback}</div></div>`
+  const alert=lg.scoreAlerts?.get(A.matchup_id);
+  const notice=!isPhone()&&alert?.week===S.week&&alert.until>Date.now()
+    ?`<div class="score-alert t-${TACC[alert.kind]||"cyan"}" role="status" data-alert-until="${alert.until}">${alert.html}</div>`:"";
+  return `<div class="score-context">${card}<div class="score-context-fallback"${recent?" hidden":""}>${fallback}</div>${notice}</div>`
+
 }
 
 function render(lg){
   const M=lg.matchups,el=lg.el;if(!el||S.dragging)return;S.rlg=lg;
   if(!M||!M.length){const h0=`<div class="card none">${esc(lg.league.name)} · no matchups yet</div>`;if(h0!==lg.lastHtml){lg.lastHtml=h0;el.innerHTML=h0}return}
-  const fid=lg.focus??lg.mineRid??M[0].roster_id;
-  let A=M.find(m=>m.roster_id===fid)||M[0],B=M.find(m=>m.matchup_id===A.matchup_id&&m.roster_id!==A.roster_id);
-  if(B&&B.roster_id===lg.mineRid)[A,B]=[B,A];          /* you are always on the left */
+  const [A,B]=displayedMatch(lg);
   const SC=new Map(),sideOf=m=>{if(!SC.has(m))SC.set(m,side(lg,m));return SC.get(m)};
   const a=sideOf(A),b=B?sideOf(B):null,ta=team(lg,A.roster_id),tb=B?team(lg,B.roster_id):null;
   const slots=(lg.league.roster_positions||[]).filter(x=>x!=="BN"&&x!=="IR"&&x!=="TAXI").map(x=>({FLEX:"FLX",SUPER_FLEX:"SFLX",REC_FLEX:"W/T",WRRB_FLEX:"W/R"}[x]||x));
@@ -2758,15 +2851,19 @@ function render(lg){
   const ptx=(x,r)=>pre&&S.okProj?(r?`<small class="ptl">proj</small><span class="ptp" title="Projected final · no points yet">${f2(x.proj)}</span>`:`<span class="ptp" title="Projected final · no points yet">${f2(x.proj)}</span><small class="ptl">proj</small>`):f2(x.total);
   const pj=(x,r)=>pre?`<div class="hp ${r?"r pjB":"pjA"}"><span title="Kickoff">${kick(x)}</span></div>`:fin?`<div class="hp ${r?"r pjB":"pjA"}"><span class="pjf" title="Final score vs the pre-game projection">${x.total-x.bs>=0?"+":"−"}${f2(Math.abs(x.total-x.bs))} vs proj ${f2(x.bs)}</span></div>`:`<div class="hp ${r?"r pjB":"pjA"}">${S.okProj?`<span class="pjh ${ou(x.proj,x.bs,.01)}" title="Projected final">${ar(ou(x.proj,x.bs,.01))} ${f2(x.proj)}</span><span title="Projection at the start of the week">was ${f2(x.bs)}</span>`:""}</div>`;
   let bar="";
-  if(b&&fin){const d=a.total-b.total,w=d>0?100:d<0?0:50,me=A.roster_id===lg.mineRid;
-    const lab=d===0?"Final · Tied":me?(d>0?`✓ Final · You won by ${f2(d)}`:`Final · You lost by ${f2(-d)}`):`Final · ${esc(d>0?ta.name:tb.name)} won by ${f2(Math.abs(d))}`;
-    bar=`<div class="bar fin res ${d>0?"wa":d<0?"wb":""}"><i class="acc"></i><span class="wpl">${lab.replace(/^✓ /,"").toUpperCase()}</span></div>`;
-  }else if(b){const ok=S.okProj&&S.okGames,p=Math.round(wa*100);
-    const sw=lg.swing&&Date.now()-lg.swing.t<1600&&A.roster_id===lg.mineRid?lg.swing:null,w0=sw?Math.round(sw.from*100):null,sa=sw?` style="--w0:${w0}%;animation-delay:-${Date.now()-sw.t}ms"`:"";
-    bar=`<div class="bar${sw?" swg":""}"><i class="seg fa${sw?" sw":""}" style="width:${ok?p:50}%${ok?"":";background:#2a2a33"}${sw?`;--w0:${w0}%;animation-delay:-${Date.now()-sw.t}ms`:""}"></i><i class="seg fb" style="width:${ok?100-p:50}%${ok?"":";background:#23232b"}"></i>${ok?`<span class="bpl">${p}%</span><span class="bpr">${100-p}%</span>`:""}<span class="wpl" tabindex="0" data-flt="${lg.id}">Win probability<span class="tip">${needLine(lg,A,B,a,b,ta,tb)}</span></span></div>`}
+  if(b&&fin){
+    const d=a.total-b.total,me=A.roster_id===lg.mineRid;
+    const lab=d===0?"Final · Tied":me?(d>0?`Final · You won by ${f2(d)}`:`Final · You lost by ${f2(-d)}`):`Final · ${esc(d>0?ta.name:tb.name)} won by ${f2(Math.abs(d))}`;
+    bar=`<div class="score-footer result" data-winner="${Math.sign(d)}"><span>${lab}</span></div>`;
+  }else if(b){
+    const ok=S.okProj&&S.okGames,p=Math.round(wa*100);
+    const sw=ok&&lg.swing&&Date.now()-lg.swing.t<1600&&A.roster_id===lg.mineRid?lg.swing:null;
+    const anim=sw?`--w0:${Math.round(sw.from*100)}%;animation-delay:-${Date.now()-sw.t}ms`:"";
+    bar=`<div class="score-footer">${ok?`<b class="prob-a">${p}%</b>`:""}<span class="prob-label" tabindex="0" data-flt="${lg.id}">${ok?"Win probability":"Win probability unavailable"}<span class="tip">${needLine(lg,A,B,a,b,ta,tb)}</span></span>${ok?`<b class="prob-b">${100-p}%</b><span class="prob-edge" aria-hidden="true"><i class="${sw?"sw":""}" style="width:${p}%;${anim}"></i></span>`:""}</div>`
+  }
   const liveM=[...a.rows,...(b?b.rows:[])].some(r=>r&&!r.empty&&gcls(r.p)==="g-live"),hs=fin?"hs-final":liveM?"hs-live":pre?"hs-up hs-pre":"hs-up";if(lg.el){lg.el.classList.toggle("st-pre",!!pre);lg.el.classList.toggle("st-live",!!liveM);lg.el.classList.toggle("st-final",!!fin)}
   const hbA=lg.hb&&Date.now()-lg.hb.t<4200&&A.roster_id===lg.mineRid?lg.hb:null;
-  let h=`<!--M:hero--><div class="card hero ${hs}${hbA?" hb":""}"${hbA?` style="--hbk:${Math.min(1,Math.abs(hbA.d)/.15).toFixed(2)};--hbc:${hbA.d>=0?"#a785ff":"#ff6b6b"};--hbd:-${Date.now()-hbA.t}ms"`:""}><div class="hg">
+  let h=`<!--M:hero--><div class="card hero match-hero ${hs}${hbA?" hb":""}"${hbA?` style="--hbk:${Math.min(1,Math.abs(hbA.d)/.15).toFixed(2)};--hbc:${hbA.d>=0?"#a785ff":"#ff6b6b"};--hbd:-${Date.now()-hbA.t}ms"`:""}><div class="hg">
     ${nm(ta,a,0,A.roster_id)}<a class="lgn" ${lg.adapter.leagueUrl(lg)?`href="${esc(lg.adapter.leagueUrl(lg))}" target="_blank" rel="noopener"`:""} title="Open ${esc(lg.league.name)} in ${esc(lg.adapter.name)} · ${lg.fmt} scoring"><span class="lgt2">${esc(lg.league.name)}</span><span class="fmt">${lg.fmt}${lg.estScoring?"?":""}</span>${lg.provider==="manual"?`<span class="estc" role="button" tabindex="0" data-upd="${esc(lg.conn.key)}" title="Roster snapshot from your screenshots (${agoS(lg.importedAt)}). Points are Wingman estimates from live NFL stats${lg.estScoring?" with an assumed scoring format":" with your "+esc(lg.fmt)+" scoring"}, not your app's official score. Tap to update the roster.">📸 ${agoS(lg.importedAt)||"snapshot"} · est.</span>`:""}</a>${b?nm(tb,b,1,B.roster_id):""}
     <div class="pt a">${ptx(a,0)}</div>${scoreboardCenter(lg,A,B,a,b,ta,tb,fin)}${b?`<div class="pt b">${ptx(b,1)}</div>`:""}
     ${pj(a,0)}${b?pj(b,1):""}
@@ -2775,17 +2872,16 @@ function render(lg){
   const line=(ra,rb,pos,k,ir)=>{const op=lg.openRows&&lg.openRows[k];return`<tr class="pr ${op?"open":""}${/^(QB|RB|WR|TE|K|DEF)$/.test(pos)?"":" sfx"}" data-k="${k}">${pcell(ra,false,ir)}${ncell(lg,ra,false)}<td class="pos sp-${/^(QB|RB|WR|TE|K|DEF|BN|IR)$/.test(pos)?pos:"FLX"}">${slotPill(pos)}</td>${b?ncell(lg,rb,true)+pcell(rb,true,ir):""}</tr><tr class="det"><td colspan="${b?5:3}"><div class="dt"><span>${detail(ra)}</span>${b?`<span class="r">${detail(rb)}</span>`:""}</div></td></tr>`};
   const activeOnly=load("lineup_filter")==="active";
   const n=Math.max(a.rows.length,b?b.rows.length:0);
-  let t="";
-  for(let i=0;i<n;i++){
-    const left=a.rows[i],right=b&&b.rows[i],slot=slots[i]||"FLX";
-    if(!activeOnly)t+=line(left,right,slot,"starter-"+i);
-    else{
-      const ra=activeStarter(left)?left:null,rb=activeStarter(right)?right:null;
-      if(ra||rb)t+=line(ra,rb,slot,"starter-"+i)
-    }
+  let lineup="";
+  if(activeOnly){
+    lineup=`<div class="active-lineup${b?"":" single"}">${activeLineupHTML(lg,a,A.roster_id===lg.mineRid?"Your lineup":ta.name,false)}${b?activeLineupHTML(lg,b,A.roster_id===lg.mineRid?"Opponent":tb.name,true):""}</div>`;
+  }else{
+    let rows="";
+    for(let i=0;i<n;i++)rows+=line(a.rows[i],b&&b.rows[i],slots[i]||"FLX","starter-"+i);
+    lineup=`<table>${cg}<tbody>${rows}</tbody></table>`
   }
   const filters=`<div class="lineup-tools"><b>Lineups</b><div class="lineup-filter" role="group" aria-label="Lineup players"><button type="button" data-lineup="active" aria-pressed="${activeOnly}">Active</button><button type="button" data-lineup="all" aria-pressed="${!activeOnly}">All players</button></div></div>`;
-  h+=`<!--M:lineup--><div class="card tw">${filters}${t?`<table>${cg}<tbody>${t}</tbody></table>`:'<div class="lineup-empty">No starters still to play this week.</div>'}</div>`;
+  h+=`<!--M:lineup--><div class="card tw">${filters}${lineup}</div>`;
   const shown=[A.roster_id,B&&B.roster_id],rows=lg.log.filter(e=>shown.includes(e.rid)).slice(0,60);
   const po=lg.playsOpen!==false;
   const tier=e=>e.kind==="TD"||/TD/.test(e.ptext||"")&&e.kind!=="ADJ"?"tier-td":/^(INT|FUM)$/.test(e.kind)?"tier-to":/^(SACK|DEF|FG)$/.test(e.kind)?"tier-big":"tier-rt";
@@ -2858,7 +2954,7 @@ function render(lg){
     const mvl=el.querySelector(".mvl");if(mvl)mvl.onclick=e=>{e.stopPropagation();MV.lg=lg.id;setTab("t")};
     const hk=el.querySelector(".hkt");if(hk)hk.onclick=()=>{lg.hookOpen=!(lg.hookOpen!==false);save("hook_"+lg.id,lg.hookOpen?"1":"0");render(lg)};
     el.querySelectorAll("tr.pr").forEach((tr,i)=>tr.onclick=e=>{if(!isPhone()||e.target.closest("button"))return;const k=tr.dataset.k;lg.openRows=lg.openRows||{};lg.openRows[k]=!lg.openRows[k];render(lg)});const nb=el.querySelector(".lb");if(nb)nb.scrollTop=sc;
-    el.querySelectorAll(".mini").forEach(x=>x.onclick=()=>{lg.focus=+x.dataset.r;render(lg)});
+    el.querySelectorAll(".mini").forEach(x=>x.onclick=()=>{lg.focus=+x.dataset.r;render(lg);renderMobileScore()});
     const ph=el.querySelector(".ph");if(ph)ph.onclick=()=>{lg.playsOpen=!(lg.playsOpen!==false);save("plays_"+lg.id,lg.playsOpen?"1":"0");render(lg)};
     const bh=el.querySelector(".bhead");if(bh)bh.onclick=()=>{lg.benchOpen=!(lg.benchOpen!==false);save("bench_"+lg.id,lg.benchOpen?"1":"0");render(lg)};
     const rb=el.querySelector(".rep");if(rb)rb.onclick=()=>copyReport(lg,rb);
@@ -2931,6 +3027,7 @@ function alerts(now){
   /* one-shot cell effects for every displayed player (both teams), registered once per detected event */
   for(const id in S.desc){const ds=S.desc[id];if(ds.t!==now||!ds.f)continue;const f=ds.f,k=f.dtd?"dtd":f.dint?"int":f.dfr?"fr":f.safe?"safe":f.blk?"blk":f.dsack?"sack":f.fg?"fg":f.td?"td":null;
     if(k)S.fx[id]={k:k==="fg"&&f.boom?"fg50":k,t:now,pts:best[id]};}
+  if(!isPhone()){desktopStarterAlerts(now);return}
   for(const id in S.desc){const ds=S.desc[id];if(ds.t!==now)continue;const f=ds.f,p=mine.get(id),q=!p&&opp.get(id);
     if(f.td){if(p)tdM.push(p);else if(q)tdO.push(q);continue}
     if(q&&f.big&&f.big.y>=40&&once("obig"+q.team+f.big.y,8000))gameToast("warn",`😬 Opponent ${f.big.k==="run"?"breakaway":"deep shot"} · ${esc(q.name)} ${f.big.y} yds (${esc(q.who)})`,4000);
@@ -2958,6 +3055,37 @@ function alerts(now){
   if(tdM.length)celebrate(tdM[0].id,tdM.map(p=>p.name).join(" + "),best[tdM[0].id],wpTag(tdM[0].id));
   if(tdO.length)gameToast("warn",`😬 ${esc(tdO.map(p=>p.name).join(" + "))} TD (${esc(tdO[0].who)})${wpTag(tdO[0].id)}`,5000);
 }
+function desktopStarterAlerts(now){
+  const shown=[];
+  let scored=false;
+  vis().forEach(lg=>{
+    const [A,B]=displayedMatch(lg);
+    if(!A)return;
+    const candidates=[];
+    [A,B].forEach(m=>(m?.starters||[]).forEach(id=>{
+      const ds=S.desc[id];
+      if(!ds||ds.t!==now||!ds.f)return;
+      const f=ds.f,log=lg.log.find(e=>e.t===now&&e.pid===id&&e.rid===m.roster_id);
+      const own=m.roster_id===lg.mineRid,points=log?.d||0;
+      const ordinary=points>=(own?1:3)&&["PASS","RUN","XP"].includes(ds.kind)&&S.games[pinfo(id).team]?.state==="in";
+      const kind=f.td?"td":f.int||f.fum?"bad":f.boom?"boom":f.fg||f.dint||f.dfr||f.safe||f.blk?"good":f.big?"big":f.dsack?"info":ds.ms?.length?"ms":points>=5?"good":ordinary?"score":null;
+      if(!kind)return;
+      const title=f.td?"Touchdown":f.fg?"Field goal":f.int||f.dint?"Interception":f.fum||f.dfr?"Fumble":f.dsack?"Sack":f.safe?"Safety":f.blk?"Blocked kick":ds.ms?.length?"Milestone":f.big||points>=5?"Big play":"Scoring play";
+      const priority=f.td?10:f.fg||f.dint||f.dfr||f.int||f.fum?6:f.big?4:kind==="score"?0:2;
+      candidates.push({id,detail:kind==="ms"?ds.ms[0]:ds.txt,kind,title,priority,points});
+      if(f.td&&m.roster_id===lg.mineRid)scored=true
+    }));
+    candidates.sort((x,y)=>y.priority-x.priority||Math.abs(y.points||0)-Math.abs(x.points||0));
+    const e=candidates[0];
+    if(!e)return;
+    const pts=e.points?` <b class="score-alert-points">${sg(e.points)}</b>`:"";
+    const html=`<strong>${e.title}</strong><span>${esc(pinfo(e.id).name)}${pts}</span><small>${esc(e.detail)}</small>`;
+    if(showScoreAlert(lg,A.matchup_id,e.kind,html))shown.push(e)
+  });
+  const sound=shown.sort((a,b)=>b.priority-a.priority)[0];
+  if(sound)(sounds[sound.kind]||sounds.info)();
+  if(scored&&now-(S.lastConf||0)>8000){S.lastConf=now;setTimeout(()=>{if(!document.hidden)confetti()},FX_DELAY)}
+}
 function injCheck(){
   if(!S.players)return;const V=vis();if(!V.length||!V.every(l=>l.matchups))return;
   /* compare against THIS tab's last view; storage only seeds the first check after a load. A shared snapshot let two open
@@ -2970,7 +3098,7 @@ function injCheck(){
       ann[annK(id,st)]=now;const k=!st?"inj":/^(Out|IR|Suspended)$/i.test(st)?"out":/^(Questionable|Doubtful)$/i.test(st)?"q":"inj";S.fx[id]={k,t:now};S.dirty=true;if(!S.injQ)S.injQ=[];if(!S.injQ.some(x=>x.id===id))S.injQ.push({id,st,mine:m.roster_id===lg.mineRid})}})));
   /* status changes are found while the page warms up; announce them right after (once) */
   if(S.injQ&&S.injQ.length){const q=S.injQ.slice(0,6);S.injQ=[];setTimeout(()=>{q.forEach((x,i)=>setTimeout(()=>{const p=pinfo(x.id),out=/^(Out|IR|Suspended)$/i.test(x.st);
-      const returned=!!(S.liveInj[x.id]&&S.liveInj[x.id].returned);gameToast(out?"bad":"status",`${out?"⛔":returned?"↩":"🩺"} ${esc(p.name)} · ${x.st?esc(x.st):returned?"back in the game (new play confirmed)":"cleared"}${x.mine?"":" · opponent"}`,5000);
+      const returned=!!(S.liveInj[x.id]&&S.liveInj[x.id].returned);gameToast(out?"bad":"status",`${out?"⛔":returned?"↩":"🩺"} ${esc(p.name)} · ${x.st?esc(x.st):returned?"back in the game (new play confirmed)":"cleared"}${x.mine?"":" · opponent"}`,5000,starterAlertTargets([x.id]));
       const lg=vis()[0];if(lg&&lg.el){const td=lg.el.querySelector(`td[data-pos][data-pid="${x.id}"]`);if(td)playEventAnimation(out?"out":/^(Questionable|Doubtful)$/i.test(x.st)?"q":"inj",td,{age:FX_DELAY,side:td.classList.contains("r")?"L":"R"})}},i*900))},Math.max(0,(S.quietUntil||0)-Date.now())+800)}
   S.injSnap=next;save("injsnap",JSON.stringify(next));
   for(const k in ann)if(now-ann[k]>ANN_MS)delete ann[k];save("injann",JSON.stringify(ann));
@@ -2982,17 +3110,17 @@ function leadChange(){
     const diff=(A.points||0)-(B.points||0),sign=Math.abs(diff)<.01?0:diff>0?1:-1;
     if(lg.leadSign&&sign&&sign!==lg.leadSign&&once("lead"+lg.id,20000)){
       const tb=team(lg,B.roster_id);
-      gameToast(sign>0?"good":"bad",sign>0?`🔄 You took the lead · ${esc(lg.league.name)}`:`🔄 ${esc(tb.owner||tb.name)} took the lead · ${esc(lg.league.name)}`);modFx(lg,sign>0?"comeback":"lead",".hero");
+      gameToast(sign>0?"good":"bad",sign>0?`🔄 You took the lead · ${esc(lg.league.name)}`:`🔄 ${esc(tb.owner||tb.name)} took the lead · ${esc(lg.league.name)}`,4500,[{lg,matchup:A.matchup_id}]);modFx(lg,sign>0?"comeback":"lead",".hero");
     }
     if(sign)lg.leadSign=sign;
     if(S.week!==S.nflWeek||!S.okGames)return;
     const a=side(lg,A),b=side(lg,B),fin=a.left===0&&b.left===0,tb=team(lg,B.roster_id),who=esc(tb.owner||tb.name),L=esc(shortName(lg.league.name));
     if(lg.finSeen===undefined)lg.finSeen=fin;
     const wpBase=wpPair(a,b,0,0,true),wpNow=wpPair(a,b);
-    if(lg.finSeen===undefined){}else if(fin&&!lg.finSeen){lg.finSeen=true;gameToast(diff>0?"win":"loss",diff>0?`🏆 Final · You beat ${who} by ${f2(diff)} · ${L}`:diff<0?`Final · ${who} won by ${f2(-diff)} · ${L}`:`Final · Tied with ${who} · ${L}`,8000);if(diff>0)confetti();modFx(lg,diff>0?"win":"loss",".hero")}
+    if(lg.finSeen===undefined){}else if(fin&&!lg.finSeen){lg.finSeen=true;gameToast(diff>0?"win":"loss",diff>0?`🏆 Final · You beat ${who} by ${f2(diff)} · ${L}`:diff<0?`Final · ${who} won by ${f2(-diff)} · ${L}`:`Final · Tied with ${who} · ${L}`,8000,[{lg,matchup:A.matchup_id}]);if(diff>0)confetti();modFx(lg,diff>0?"win":"loss",".hero")}
     if(!fin&&S.okProj&&!lg.upSeen&&wpBase>=.6&&wpNow<.35&&a.left+b.left>0){lg.upSeen=true;lg.upsetAt=Date.now()}
     const close=!fin&&a.left<=2&&b.left<=2&&Math.abs(diff)<5;
-    if(lg.nbSeen===undefined)lg.nbSeen=close;else if(close&&!lg.nbSeen){lg.nbSeen=true;gameToast("rz",`🧊 Nail-biter · ${diff>=0?"up":"down"} ${f2(Math.abs(diff))} with ${a.left} vs ${b.left} left · ${L}`,6000)}
+    if(lg.nbSeen===undefined)lg.nbSeen=close;else if(close&&!lg.nbSeen){lg.nbSeen=true;gameToast("rz",`🧊 Nail-biter · ${diff>=0?"up":"down"} ${f2(Math.abs(diff))} with ${a.left} vs ${b.left} left · ${L}`,6000,[{lg,matchup:A.matchup_id}])}
   });
 }
 function checkRZ(now){
@@ -3002,7 +3130,7 @@ function checkRZ(now){
   keys.forEach(key=>{const ps=groups[key]||[],on=ps.length>0,was=!!S.rz[key];
     if(on&&!was&&now-(S.rzAt[key]||0)>90000){S.rzAt[key]=now;
       const defense=key.startsWith("DEF:"),team=defense?S.games[ps[0].team].oppT:ps[0].team;
-      gameToast("rz",defense?`🚨 ${esc(team)} in the red zone · ${esc(ps[0].team)} D/ST at risk`:`🚨 ${esc(team)} in the red zone · ${esc([...new Set(ps.map(p=>lastName(p.name)))].join(", "))}`,5000)}
+      gameToast("rz",defense?`🚨 ${esc(team)} in the red zone · ${esc(ps[0].team)} D/ST at risk`:`🚨 ${esc(team)} in the red zone · ${esc([...new Set(ps.map(p=>lastName(p.name)))].join(", "))}`,5000,starterAlertTargets(ps.map(p=>p.id)))}
     S.rz[key]=on;
   });
 }
@@ -3045,6 +3173,9 @@ async function refresh(){
 }
 function tickStatus(){
   const now=Date.now();
+  document.querySelectorAll("#view [data-alert-until]").forEach(alert=>{
+    if(now>=+alert.dataset.alertUntil)alert.remove()
+  });
   document.querySelectorAll("#view [data-play-until]").forEach(play=>{
     if(now<+play.dataset.playUntil)return;
     play.nextElementSibling.hidden=false;
@@ -3144,9 +3275,9 @@ function recordAlerts(){
   if(S.week!==S.nflWeek)return;
   vis().forEach(lg=>{if(!lg.shi||!lg.matchups)return;lg.rf=lg.rf||{};
     lg.matchups.forEach(m=>{const p=m.points||0,rid=m.roster_id,t=team(lg,rid),nm=esc(t.owner||t.name),ot=team(lg,lg.shi[0]),lt=team(lg,lg.slo[0]);
-      if(p>lg.shi[1]&&!lg.rf["h"+rid]){lg.rf["h"+rid]=1;gameToast("td",`🔥 New season high · ${nm} ${f2(p)} <small>(beats ${esc(ot.owner||ot.name)} ${f2(lg.shi[1])}, W${lg.shi[2]})</small>`,6000);modFx(lg,"hi",`.mini[data-rids~="${rid}"]`)}
+      if(p>lg.shi[1]&&!lg.rf["h"+rid]){lg.rf["h"+rid]=1;gameToast("td",`🔥 New season high · ${nm} ${f2(p)} <small>(beats ${esc(ot.owner||ot.name)} ${f2(lg.shi[1])}, W${lg.shi[2]})</small>`,6000,[{lg,matchup:m.matchup_id}]);modFx(lg,"hi",`.mini[data-rids~="${rid}"]`)}
       const x=side(lg,m);
-      if(p>0&&p<lg.slo[1]&&S.okGames&&x.left===0&&!lg.rf["l"+rid]){lg.rf["l"+rid]=1;gameToast("warn",`💀 New season low · ${nm} ${f2(p)} <small>(below ${esc(lt.owner||lt.name)} ${f2(lg.slo[1])}, W${lg.slo[2]})</small>`,6000);modFx(lg,"lo",`.mini[data-rids~="${rid}"]`)}
+      if(p>0&&p<lg.slo[1]&&S.okGames&&x.left===0&&!lg.rf["l"+rid]){lg.rf["l"+rid]=1;gameToast("warn",`💀 New season low · ${nm} ${f2(p)} <small>(below ${esc(lt.owner||lt.name)} ${f2(lg.slo[1])}, W${lg.slo[2]})</small>`,6000,[{lg,matchup:m.matchup_id}]);modFx(lg,"lo",`.mini[data-rids~="${rid}"]`)}
     })});
 }
 /* ---------- weekly LOW → HIGH report (copied to the clipboard in the WhatsApp format) ---------- */
@@ -4194,8 +4325,10 @@ function layReset(all){const ks=[];for(let i=0;i<localStorage.length;i++)ks.push
 (()=>{let x0=0,y0=0,t0=0,ok=false;
   addEventListener("touchstart",e=>{if(!isPhone()||e.touches.length!==1){ok=false;return}const t=e.target;
     ok=!(t.closest&&t.closest(".oth,.tw.sws,.svtab,.funs,.setp,.swp,input,textarea,select,.grip,.ffield,.lvf,.pkw,.ctl,.welcome,#fxlayer"));const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
-  addEventListener("touchend",e=>{if(!ok)return;ok=false;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-t0>700)return;
-    const dir=dx<0?1:-1,V=vis(),seq=[...V.map(l=>({t:"m",lg:l.id})),{t:"t"},...(edgeOK()?[{t:"e"}]:[]),...(hasMode("survivor")?[{t:"s"}]:[])];
+  addEventListener("touchend",e=>{if(!ok)return;ok=false;const p=e.changedTouches[0];if(!p)return;const dx=p.clientX-x0,dy=p.clientY-y0;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-t0>700)return;
+    const dir=dx<0?1:-1;
+    if(S.tab==="m"){switchMobileLeague(dir);return}
+    const V=vis(),seq=[...V.map(l=>({t:"m",lg:l.id})),{t:"t"},...(edgeOK()?[{t:"e"}]:[]),...(hasMode("survivor")?[{t:"s"}]:[])];
     let i=seq.findIndex(x=>S.tab==="m"?x.t==="m"&&x.lg===mobId():x.t===S.tab);if(i<0)i=0;const n=seq[Math.max(0,Math.min(seq.length-1,i+dir))];if(!n||n===seq[i])return;
     if(n.t==="m"){S.mob=n.lg;save("mob",n.lg);S.chipHtml="";if(S.tab!=="m")setTab("m");applyVis();refresh()}else setTab(n.t);
     document.body.classList.remove("swl","swr");void document.body.offsetWidth;document.body.classList.add(dir>0?"swl":"swr");setTimeout(()=>document.body.classList.remove("swl","swr"),300)},{passive:true});
@@ -4213,7 +4346,7 @@ let _pruned=0;
 function benchSig(lg){try{const M=lg.matchups||[],fid=lg.focus??lg.mineRid,A=M.find(m=>m.roster_id===fid)||M[0];if(!A)return"";const B=M.find(m=>m.matchup_id===A.matchup_id&&m.roster_id!==A.roster_id);
   return side(lg,A).bench.map(r=>r.p.id).join()+"|"+(B?side(lg,B).bench.map(r=>r.p.id).join():"")}catch(e){return""}}
 function renderChips(){
-  const box=$("lgs");if(S.L.length<2){box.innerHTML="";S.chipHtml="";return}
+  renderMobileScore();const box=$("lgs");if(S.L.length<2){box.innerHTML="";S.chipHtml="";return}
   const h=S.L.map((lg,i)=>{const M=lg.matchups||[],A=M.find(m=>m.roster_id===lg.mineRid),B=A&&M.find(m=>m.matchup_id===A.matchup_id&&m.roster_id!==A.roster_id);
     let sc="",cls="";if(A&&B){const x=A.points||0,y=B.points||0;cls=x>y?"lead":x<y?"trail":"";sc=`<span class="sc">${x.toFixed(1)} <em>${x>y?"›":x<y?"‹":"="}</em> ${y.toFixed(1)}</span>`}
     const on=isPhone()?(lg.id===mobId()):!lg.hidden;
@@ -4227,6 +4360,32 @@ function renderChips(){
     save("hide_all",JSON.stringify(S.L.filter(l=>l.hidden).map(l=>l.id)));applyVis();refresh()});
 }
 const mobId=()=>{const V=vis();if(!S.mob)S.mob=load("mob");return(V.find(l=>l.id===S.mob)||V[0]||{}).id};
+function switchMobileLeague(dir){
+  if(!isPhone()||S.tab!=="m"||$("view").style.display==="none")return;
+  const V=vis(),index=V.findIndex(l=>l.id===mobId()),next=V[index+dir];
+  if(!next)return;
+  const top=scrollY;
+  S.mob=next.id;save("mob",next.id);applyVis();
+  if(top>0)window.scrollTo({top,behavior:"instant"});
+  refresh()
+}
+function renderMobileScore(){
+  const strip=$("mobile-score"),summary=$("mobile-score-summary"),V=vis(),index=V.findIndex(l=>l.id===mobId()),lg=V[index];
+  if(!lg||!isPhone()){strip.hidden=true;return}
+  const [A,B]=displayedMatch(lg);
+  if(!A){strip.hidden=true;return}
+  const a=side(lg,A),b=B?side(lg,B):null;
+  const hasOdds=b&&S.okGames&&S.okProj;
+  const final=b&&S.okGames&&a.left===0&&b.left===0;
+  const label=final?"Final":hasOdds?`${Math.round(wpPair(a,b)*100)}% win`:"";
+  const score=`<strong class="mobile-points"><span>${f2(a.total)}</span>${b?` <small>–</small> <span>${f2(b.total)}</span>`:""}</strong>`;
+  const h=`<span class="mobile-league" title="${esc(lg.league.name)}">${esc(shortName(lg.league.name))}</span>${score}<span class="mobile-odds">${label}</span>`;
+  if(summary.innerHTML!==h)summary.innerHTML=h;
+  const buttons=strip.querySelectorAll("button");
+  buttons[0].disabled=index<=0;buttons[1].disabled=index>=V.length-1;
+  strip.hidden=false
+}
+$("mobile-score").querySelectorAll("[data-league-dir]").forEach(btn=>btn.onclick=()=>switchMobileLeague(+btn.dataset.leagueDir));
 function desktopPageSize(){return innerWidth>=1980?3:innerWidth>=1250?2:1}
 function updateLeaguePager(){const bar=$("league-pager"),v=$("view");if(!bar||!v||bar.hidden)return;
   const total=v.querySelectorAll(".league-page").length,page=Math.min(total-1,Math.round(v.scrollLeft/Math.max(1,v.clientWidth)));
@@ -4248,7 +4407,7 @@ function applyVis(){
     view.onscroll=()=>updateLeaguePager();requestAnimationFrame(updateLeaguePager);
   }else{
     view.className="split n"+(ph?1:Math.max(1,V.length));
-    view.onscroll=null;view.replaceChildren(...S.L.map(lg=>lg.el).filter(Boolean));pager.hidden=true;
+    view.onscroll=null;const leagues=S.L.map(lg=>lg.el).filter(Boolean);if(view.children.length!==leagues.length||leagues.some((el,i)=>view.children[i]!==el))view.replaceChildren(...leagues);pager.hidden=true;
   }
   S.chipHtml="";renderChips();S.dirty=true;
 }
@@ -6361,7 +6520,7 @@ $("go").onclick=openApp;
 if(S.nickToast)setTimeout(()=>{try{toast("good",`✓ ${S.nickToast} nicknames saved on this device`,3000)}catch(e){}},2500);
 $("wshare").onclick=async()=>{const ok=await copyText(setupLink());const b=$("wshare");b.textContent=ok?"✓ Link copied":"Couldn't copy";setTimeout(()=>{b.textContent="⧉ Copy setup link"},2200)};
 
-$("week").onchange=()=>{S.L.forEach(l=>{l.rf={}});S.raw=null;S.baseWeek=0;S.stats={};S.statsHave=false;S.statsVol=0;S.desc={};S.stxt="";S.eff={};S.box={};S.fl={};S.fltxt={};S.reg={};S.effPrimed=false;S.okFast=false;S.dirty=true;S.L.forEach(l=>Object.assign(l,{mu:null,prev:{},delta:{},acc:{},off:{},offi:{},cmp:{},log:[],hist:{},focus:null,leadSign:0,lastHtml:"",primed:false}));refresh()};
+$("week").onchange=()=>{S.L.forEach(l=>{l.rf={}});S.raw=null;S.baseWeek=0;S.stats={};S.statsHave=false;S.statsVol=0;S.desc={};S.stxt="";S.eff={};S.box={};S.fl={};S.fltxt={};S.reg={};S.effPrimed=false;S.okFast=false;S.dirty=true;S.L.forEach(l=>Object.assign(l,{mu:null,prev:{},delta:{},acc:{},off:{},offi:{},cmp:{},log:[],hist:{},focus:null,scoreAlerts:null,leadSign:0,lastHtml:"",primed:false}));refresh()};
 /* A mobile Sunday defaults to 10s instead of the desktop's 3s.
    Saved user preference always wins, including Refresh = off. */
 (()=>{const saved=load("refresh"),sel=$("every");
