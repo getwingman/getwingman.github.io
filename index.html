@@ -3251,9 +3251,7 @@ function benchSwapMarkup(swap){
 }
 const WM_FOCUS={pid:"",eid:"",source:null,league:""};
 function paintPlayerFocus(){
-  document.querySelectorAll("#view td[data-pid],#view tr[data-k]").forEach(e=>{
-    if(e.dataset.pid)e.classList.toggle("wm-player-focus",e.dataset.pid===WM_FOCUS.pid)
-  })
+  document.querySelectorAll("#view td[data-pid]").forEach(e=>e.classList.toggle("wm-player-focus",e.dataset.pid===WM_FOCUS.pid))
 }
 function openPlayerFocus(id,source){
   const p=pinfo(id);
@@ -3461,6 +3459,8 @@ function playReveal(lg,entry){
   const candidates=rpParse(game.eid,ids).filter(p=>!p.tApprox&&p.t<=entry.t+4000&&entry.t-p.t<45000&&verify(p)&&p.players.some(x=>x.id===entry.pid&&Math.abs(rpPts(lg,p,x)-entry.d)<.011));
   if(candidates.length!==1)return "";
   const play=candidates[0],spot=play.e==null?"":` · ${play.e} yd to goal`;
+  const drive=S.drv[game.eid]?.drives?.find(d=>d.plays.some(p=>p.id===play.pid));
+  const driveResult=drive&&!drive.cur&&drive.res?`<small>Drive result · ${esc(drive.res)}</small>`:"";
   const effects=matches.flatMap(m=>{
     let me=0,op=0;
     play.players.forEach(x=>{
@@ -3469,7 +3469,7 @@ function playReveal(lg,entry){
     });
     return me||op?[gameDayLeagueButton(gameDayImpact(m,me,op),true)]:[]
   });
-  return `<span>${esc(play.text+spot)}</span><div class="gd-links" aria-label="Estimated play points by league">${effects.join("")}</div>`
+  return `<span>${esc(play.text+spot)}</span>${driveResult}<div class="gd-links" aria-label="Estimated play points by league">${effects.join("")}</div>`
 }
 function playTimeline(lg,A,B){
   const rows=lg.log.filter(e=>e.rid===A.roster_id||e.rid===B?.roster_id).slice(0,60);
@@ -7401,7 +7401,7 @@ function advanceGameDayAlert(now,dismiss=false){
     clearTimeout(GD.timer);GD.timer=setTimeout(()=>advanceGameDayAlert(Date.now()),GD.until-now+30);
     S.dirty=true;
     const sound={td:"td",final:GD.active.name==="You won"?"win":"info",lead:"big",turnover:"bad",fg:"good",big:"big"}[GD.active.kind];
-    if(sound&&(!GD.pin||GD.audio!=="pin"||!Object.values(S.games).some(g=>g.eid===GD.pin&&g.state!=="post")||GD.active.eid===GD.pin))(sounds[sound]||sounds.info)()
+    if(sound&&(S.tab!=="g"||!GD.pin||GD.audio!=="pin"||!Object.values(S.games).some(g=>g.eid===GD.pin&&g.state!=="post")||GD.active.eid===GD.pin))(sounds[sound]||sounds.info)()
   }
   if(changed||GD.active){
     renderGameDayAlert();
@@ -7725,7 +7725,7 @@ async function collectTvFrame(){
       return [g.id,data]
     }))).filter(Boolean);
     if(generation!==TV.generation||!tvActive())return;
-    if(S.L.length&&!leagues.every(([,rows])=>Array.isArray(rows))&&!TV.released)return;
+    if(S.L.length&&!leagues.some(([,rows])=>Array.isArray(rows))&&!TV.released)return;
     TV.queue.push({generation,week,delay,due:Date.now()+delay*1000,score,leagues,stats,proj,boxes})
   }catch(e){
     if(generation===TV.generation&&TV.warm)$("tv-buffer").textContent="Waiting for the game feed…"
