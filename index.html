@@ -7073,11 +7073,11 @@ function advanceGameDayAlert(now,dismiss=false){
   }
 }
 function gameDayLocalTarget(e){
-  if(S.tab!=="m"||$("view").style.display==="none"||e?.impacts.length!==1)return null;
+  if(S.tab!=="m"||isPhone()||$("view").style.display==="none"||e?.impacts.length!==1)return null;
   const impact=e.impacts[0];
-  const lg=vis().find(l=>l.id===impact.lg&&(!isPhone()||l.id===mobId()));
+  const lg=vis().find(l=>l.id===impact.lg);
   if(!lg||displayedMatch(lg)[0]?.matchup_id!==impact.mid)return null;
-  if(!isPhone()&&lg.el?.getBoundingClientRect){
+  if(lg.el?.getBoundingClientRect){
     const rect=lg.el.getBoundingClientRect();
     if(rect.right<=0||rect.left>=innerWidth)return null
   }
@@ -7176,11 +7176,12 @@ function gameDayRoot(matches){
 function gameDayMatchCard(m){
   const {lg,A,B,a,b,wp,live,final}=m,name=shortName(lg.league.name);
   const pct=S.okGames&&S.okProj&&!final?Math.round(wp*100):null;
-  const state=final?"Final":live?"Live":S.okGames?"Upcoming":"";
+  const underway=[...a.rows,...b.rows].some(r=>r?.p&&S.games[r.p.team]?.state==="post");
+  const state=final?"Final":live?"Live":S.okGames?underway?"Between games":"Upcoming":"";
   const names=[team(lg,A.roster_id).name,team(lg,B.roster_id).name];
   return `<button type="button" class="gd-match" data-gd-league="${esc(lg.id)}"><span class="gd-match-top"><b>${esc(name)}</b><small class="${live?"live":""}">${state}</small></span><span class="gd-match-names"><span>${esc(names[0])}</span><span>${esc(names[1])}</span></span>
     <span class="gd-match-score"><strong class="gd-me">${f2(a.total)}</strong><strong class="gd-op">${f2(b.total)}</strong></span>
-    ${pct===null?"":`<span class="gd-match-odds" aria-label="${pct}% estimated chance to win"><i aria-hidden="true" style="--odds:${pct}%"></i><small>${pct}%</small></span>`}</button>`
+    ${pct===null?`<span class="gd-match-odds" aria-hidden="true"></span>`:`<span class="gd-match-odds" aria-label="${pct}% estimated chance to win"><i aria-hidden="true" style="--odds:${pct}%"></i><small>${pct}%</small></span>`}</button>`
 }
 function gameDayDriveCard(d){
   const tag=d.g.rz?"Red zone":"Possession";
