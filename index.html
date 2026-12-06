@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.1">
+<meta name="wingman-release" content="2.6.2">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -54,7 +54,7 @@ main{padding:8px 14px 24px}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--pos);animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.25}}
 @keyframes tin{from{transform:translateY(-14px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.pulse,.ld,.rz,.toast,td.g-rz{animation:none!important}td.g-rz{background:rgba(255,107,107,.14)}}
+@media(prefers-reduced-motion:reduce){.pulse,.ld,.rz,.toast{animation:none!important}}
 /* layout by number of leagues */
 .split{display:grid;gap:14px;align-items:start}
 .split.n1{grid-template-columns:minmax(0,1fr);max-width:none;margin:0}
@@ -112,8 +112,6 @@ td.g-final,td.g-bye{background:var(--finbg);box-shadow:inset 3px 0 0 var(--fin)}
 td.r.g-live{box-shadow:inset -3px 0 0 var(--live)}td.r.g-up{box-shadow:inset -3px 0 0 var(--up)}td.r.g-final,td.r.g-bye{box-shadow:inset -3px 0 0 var(--fin)}
 td.n.g-live,td.n.g-up,td.n.g-final,td.n.g-bye{box-shadow:none}
 .g-final .nm,.g-bye .nm{color:var(--mute)}td.g-final b,td.g-bye b{color:#d6d6de}
-td.g-rz{animation:rzp 1.4s ease-in-out infinite;box-shadow:inset 3px 0 0 var(--neg)}td.r.g-rz{box-shadow:inset -3px 0 0 var(--neg)}td.n.g-rz{box-shadow:none}
-@keyframes rzp{50%{background-color:rgba(255,107,107,.2)}}
 td.g-warn{background:rgba(255,107,107,.09);box-shadow:inset 3px 0 0 var(--neg)}td.r.g-warn{box-shadow:inset -3px 0 0 var(--neg)}
 .iss{flex:none;background:var(--neg);color:#fff;font-size:10px;font-weight:800;border-radius:8px;padding:1px 6px;cursor:help}
 .pjc.nop::before{content:none}
@@ -2004,13 +2002,13 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 .setp .labc:has(#labplay){position:relative;isolation:isolate}
 .lg .tw tr.pr td.g-live:not(.g-rz),.lg .tw tr.pr td.g-up,.lg .tw tr.pr td.g-final,.lg .tw tr.pr td.g-bye{background-color:transparent}
 .lineup-empty{padding:14px;color:var(--mute);text-align:center}
-.lg .tw td[data-pid]{position:relative;padding-left:12px}
-.lg .tw td.r[data-pid]{padding-left:5px;padding-right:12px}
-.lg .tw td[data-pid].g-live,.lg .tw td[data-pid].g-up,.lg .tw td[data-pid].g-final,.lg .tw td[data-pid].g-bye{box-shadow:none}
+.lg{--lineup-inset:12px}
+.lg .tw td[data-pid]{position:relative;padding-left:var(--lineup-inset)}
+.lg .tw td.r[data-pid]{padding-left:5px;padding-right:var(--lineup-inset)}
+.lg .tw td[data-pid]{box-shadow:none}
 .lg .tw td[data-pid]::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--game-rail,transparent);pointer-events:none}
 .lg .tw td.r[data-pid]::after{left:auto;right:0}
 .lg .tw td.g-up{--game-rail:var(--up)}.lg .tw td.g-live{--game-rail:var(--live)}
-.lg .tw td.g-rz,.lg .tw td.g-warn{--game-rail:var(--neg)}
 @media(max-width:760px){
   .match-hero .score-context{grid-area:5/1/6/3;margin-top:4px}
   .lineup-filter button{min-height:32px}
@@ -2058,7 +2056,9 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 
 /* Matchups and navigation */
 header .tabs{gap:1px;padding:0;border:0;border-radius:0;background:transparent}
-header .tabs .tb{position:relative;border-radius:0;padding:9px 10px;box-shadow:none}
+header .tabs .tb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.15;white-space:nowrap;border-radius:0;padding:9px 10px;box-shadow:none}
+header .tabs .tbi{display:grid;place-items:center;flex:none;width:20px;height:20px;font-size:16px;line-height:1}
+header .tabs .tb .tbi .chest{display:block;width:100%;height:100%}
 header .tabs .tb.on,html[data-theme=light] header .tabs .tb.on{background:transparent!important;box-shadow:none}
 header .tabs .tb.on::after,header .ctl .lgt.on::after,.lineup-filter button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 10px 0;height:2px;background:var(--a);border-radius:2px}
 header .ctl .lgt{position:relative;border:0;border-radius:0;opacity:1;background:transparent;box-shadow:none;color:var(--mute);font-weight:650;padding:7px 9px}
@@ -2093,7 +2093,8 @@ body.layout-editing .grip{opacity:.85}
 .tile-win{color:var(--pos);font-size:10px}
 @media(max-width:760px){
   header .tabs,html[data-theme=light] header .tabs{border-top:1px solid var(--line);background:var(--bg)}
-  header .tabs .tb{padding:6px 4px}
+  header .tabs .tb{padding:6px 4px;gap:3px}
+  header .tabs .tb .tbi{width:21px;height:21px;font-size:18px}
   header .tabs .tb.on::after{inset:0 28% auto}
   .match-hero .hp{gap:5px}
 }
@@ -2126,19 +2127,16 @@ header .ctl :is(#setb,#layoutb) .ui-icon{width:17px;height:17px}
 }
 
 /* Short, roster-scoped feedback for credited points */
-.lg .rail-gain,.lg .score-delta,.lg .team-score-pulse{--gain-duration:1600ms;--gain-color:var(--pos)}
+.lg .score-delta,.lg .team-score-pulse{--gain-duration:1600ms;--gain-color:var(--pos)}
 .lg .td-gain{--gain-duration:2500ms;--gain-color:var(--gold)}
-.lg .tw td[data-pid].rail-gain::after{animation:score-rail var(--gain-duration) ease-out var(--gain-age) both}
 .lg .tw td.n .score-delta{position:absolute;inset:auto 6px 3px auto;color:var(--gain-color);font-size:10px;font-weight:800;line-height:1.1;white-space:nowrap;animation:score-delta var(--gain-duration) ease-out var(--gain-age) both}
 .lg .tw td.nl .score-delta{inset-inline:6px auto}
 .lg .tw td.n:has(.score-delta) .pjc{visibility:hidden}
 .team-score-pulse{display:inline-block;animation:team-score var(--gain-duration) ease-out var(--gain-age) both}
-@keyframes score-rail{0%,15%{background:var(--gain-color)}72%,100%{background:var(--game-rail,transparent)}}
 @keyframes score-delta{from{transform:translateY(3px)}18%,to{transform:translateY(0)}}
 @keyframes team-score{0%,8%,60%,100%{color:inherit;transform:none}20%{color:var(--gain-color);transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){
-  .lg .tw td[data-pid].rail-gain::after,.lg .tw td.n .score-delta,.team-score-pulse{animation:none}
-  .lg .tw td[data-pid].rail-gain::after{background:var(--gain-color)}
+  .lg .tw td.n .score-delta,.team-score-pulse{animation:none}
 }
 /* Shared section rhythm and quieter lineup rows */
 #view .mod:not([data-m="hero"])>.card,#moves .mod>.card:not(.hero),#surv .mod>.card:not(.hero){
@@ -2146,7 +2144,7 @@ header .ctl :is(#setb,#layoutb) .ui-icon{width:17px;height:17px}
 }
 #view .lg,#moves .edcol,#surv .svgrid{gap:var(--wm-space-2)}
 #view .tw .pn .nm{color:var(--wm-text);font-weight:700}
-#view .tw td.g-final .nm,#view .tw td.g-bye .nm{color:color-mix(in srgb,var(--wm-text) 77%,var(--wm-text-secondary))}
+#view .tw :is(td.g-final,td.g-bye,td.g-out) .nm{color:color-mix(in srgb,var(--wm-text) 77%,var(--wm-text-secondary))}
 #view .tw td.n .pjc:not(.nop){opacity:1}
 #view .tw td.n .pjc.f{color:var(--wm-text-secondary)}
 #view .tw td.g-rz{animation:none;background-color:transparent;box-shadow:none}
@@ -2372,23 +2370,43 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
   #view .wm-swap small{display:none}
 }
 /* Weekly projected scoring extremes */
-.scorer-meter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px;align-items:center;padding:4px 8px}
-.scorer-side{display:grid;gap:1px;min-width:0;padding:4px 6px;border:0;border-radius:5px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
-.scorer-side:hover{background:var(--s2)}
-.scorer-side.high{text-align:right}
-.scorer-label,.scorer-side small,.scorer-unavailable{font-size:11px;color:var(--mute)}
-.scorer-result{display:flex;align-items:baseline;gap:6px;min-width:0}
-.scorer-side.high .scorer-result{justify-content:flex-end}
-.scorer-result b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scorer-result strong{flex:none;font-size:15px;font-family:var(--fnum);font-variant-numeric:tabular-nums}
-.scorer-unavailable{grid-column:span 2}
-@media(max-width:460px){.scorer-meter{gap:4px;padding:4px 3px}.scorer-side{padding-inline:3px}.scorer-result{gap:4px}}
+.scorer-meter{display:grid;grid-template:"low track high" minmax(46px,auto)/minmax(0,1fr) minmax(108px,.9fr) minmax(0,1fr);gap:8px;align-items:center}
+.scorer-side{display:flex;align-items:center;gap:6px;min-width:0;min-height:42px;padding:0 0 0 var(--lineup-inset);border:0;border-radius:5px;background:transparent;color:var(--wm-text);text-align:left;font:inherit;cursor:pointer}
+.scorer-side:hover,.scorer-side:focus-visible{background:var(--s2)}
+.scorer-side.low{grid-area:low}
+.scorer-side.high{grid-area:high;flex-direction:row-reverse;text-align:right;padding:0 var(--lineup-inset) 0 0}
+.scorer-side .pc{flex:1}
+.scorer-side .team-crest{width:32px;height:32px;border:0;border-radius:50%;background:var(--s2)}
+.scorer-side .team-crest img{object-fit:cover}
+.lg.compact .scorer-side .team-crest{width:24px;height:24px}
+.scorer-side .nm{font-weight:700}
+.scorer-total{display:grid;flex:none;line-height:18px;font-variant-numeric:tabular-nums}
+.scorer-total strong{font-size:16px;font-weight:800}
+.scorer-total small{color:var(--mute);font-size:10.5px;font-weight:600;line-height:14px;white-space:nowrap}
+.scorer-track{grid-area:track;display:flex;align-items:center;gap:3px;min-width:0}
+.scorer-track .rep.cp{margin:0}
+.scorer-field{flex:1;min-width:0;padding:3px 7px;border:1px solid var(--wm-hairline);border-radius:5px;color:color-mix(in srgb,var(--ink) 62%,var(--s1));background:color-mix(in srgb,var(--s1) 90%,var(--pos));box-shadow:inset 5px 0 color-mix(in srgb,var(--a) 22%,transparent),inset -5px 0 color-mix(in srgb,var(--b) 22%,transparent)}
+.scorer-markings{position:relative;height:calc(var(--field-lanes) * 14px);min-height:18px;background:repeating-linear-gradient(90deg,var(--wm-hairline) 0 1px,transparent 1px 12.5%)}
+.scorer-markings::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed var(--wm-hairline);pointer-events:none}
+.scorer-marker{position:absolute;top:calc((100% - var(--field-lanes) * 14px) / 2 + var(--lane) * 14px);left:var(--score-x);transform:translateX(-50%);display:grid;place-items:center;width:min(14px,10%);height:14px;padding:0;border:0;border-radius:3px;background:none;color:inherit;cursor:help}
+.scorer-marker::after{content:"";width:2px;height:10px;border-radius:1px;background:currentColor}
+.scorer-marker:hover,.scorer-marker:focus-visible{z-index:1;color:var(--ink);background:var(--s2)}
+.scorer-marker.mine{color:var(--a)}
+.scorer-empty{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;font-size:11px;color:var(--mute)}
+@media(max-width:760px){
+  .scorer-meter{grid-template:"low high" auto "track track" auto / repeat(2,minmax(0,1fr));gap:0 5px;padding-block:2px 5px}
+  .scorer-side.low,.scorer-side.high{padding-inline:6px}
+  .scorer-side .pc{gap:5px}
+  .scorer-side .team-crest{width:24px;height:24px}
+  .scorer-track{padding-inline:6px}
+  .scorer-track .rep.cp{min-height:28px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><b class="appn" title="Wingman | Never fantasy alone."><img class="hlogo hl-d" src="wingman-header-lockup.svg?v=3" alt="Wingman" width="136" height="24"><img class="hlogo hl-l" src="wingman-header-lockup-for-light-bg.svg?v=3" alt="Wingman" width="136" height="24"></b>
-    <div class="tabs" role="tablist"><button class="tb on" data-t="m" role="tab" aria-selected="true"><span class="tbi">🏈</span> <span class="tbl">Matchups</span></button><button class="tb" data-t="g" role="tab" aria-selected="false"><span class="tbl">Game Day</span></button><button class="tb" data-t="t" role="tab" aria-selected="false"><span class="tbi">🏆</span> <span class="tbl">League</span></button><button class="tb" data-t="e" role="tab" aria-selected="false" style="display:none"><span class="tbi"><svg class="chest" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5V11H3z" fill="#8a5a2b"/><rect x="3" y="11" width="18" height="9" rx="1.6" fill="#6d4420"/><rect x="3" y="10" width="18" height="2.4" fill="#f5c542"/><rect x="10" y="9.2" width="4" height="5.6" rx="1" fill="#f5c542"/><circle cx="12" cy="12.4" r="1" fill="#6d4420"/><path d="M5.5 4.8 7 6.9M18.5 4.8 17 6.9" stroke="#f5c542" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span> <span class="tbl">Edge</span></button><button class="tb" data-t="s" role="tab" aria-selected="false" style="display:none"><span class="tbi">🛟</span> <span class="tbl">Survivor</span></button></div>
+    <div class="tabs" role="tablist"><button class="tb on" data-t="m" role="tab" aria-selected="true"><span class="tbi" aria-hidden="true">🏈</span><span class="tbl">Matchups</span></button><button class="tb" data-t="g" role="tab" aria-selected="false"><span class="tbi" aria-hidden="true">🏟️</span><span class="tbl">Game Day</span></button><button class="tb" data-t="t" role="tab" aria-selected="false"><span class="tbi" aria-hidden="true">🏆</span><span class="tbl">League</span></button><button class="tb" data-t="e" role="tab" aria-selected="false" style="display:none"><span class="tbi" aria-hidden="true"><svg class="chest" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5c0-3.6 2.9-6.5 6.5-6.5h5c3.6 0 6.5 2.9 6.5 6.5V11H3z" fill="#8a5a2b"/><rect x="3" y="11" width="18" height="9" rx="1.6" fill="#6d4420"/><rect x="3" y="10" width="18" height="2.4" fill="#f5c542"/><rect x="10" y="9.2" width="4" height="5.6" rx="1" fill="#f5c542"/><circle cx="12" cy="12.4" r="1" fill="#6d4420"/><path d="M5.5 4.8 7 6.9M18.5 4.8 17 6.9" stroke="#f5c542" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></span><span class="tbl">Edge</span></button><button class="tb" data-t="s" role="tab" aria-selected="false" style="display:none"><span class="tbi" aria-hidden="true">🛟</span><span class="tbl">Survivor</span></button></div>
     <span class="upd" id="upd"></span></div>
   <div class="ctl">
     <span class="lgs mctl" id="lgs"></span>
@@ -2419,7 +2437,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.1</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.2</span></div>
   </div>
 </header>
 <main>
@@ -2445,7 +2463,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.1";
+const WM_VERSION="2.6.2";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2887,7 +2905,9 @@ const settled=p=>{const g=S.games[p.team];return !!g&&(g.state==="post"||(g.stat
 function gcls(p){
   if(!p.team||p.team==="FA")return"";const g=S.games[p.team];
   if(!g)return S.okGames?"g-bye":"";
-  return settled(p)?"g-final":g.state==="in"?"g-live":"g-up";
+  if(g.state==="post")return "g-final";
+  if(BADST.test(p.inj||""))return "g-out";
+  return g.state==="in"?"g-live":"g-up";
 }
 function gtextPlain(p){return String(gtext(p)).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\s+/g," ").trim()}
 const isPhone=()=>window.matchMedia&&matchMedia("(max-width:760px)").matches;
@@ -2955,7 +2975,7 @@ function statParts(p){
 }
 const statText=p=>statParts(p).join(", ");
 const INJ={Questionable:["Q",""],Doubtful:["D","d"],Out:["O","o"],IR:["IR","o"],Suspended:["SUS","o"],PUP:["PUP","o"],NA:["NA","o"]};
-const isRZ=p=>{const g=S.games[p.team];if(!g||g.state!=="in"||settled(p))return false;
+const isRZ=p=>{const g=S.games[p.team];if(!g||g.state!=="in"||gcls(p)!=="g-live")return false;
   if(p.pos==="DEF")return !!(g.oppT&&S.games[g.oppT]&&S.games[g.oppT].rz&&g.possT===g.oppT);
   return !!g.rz;
 };
@@ -2988,13 +3008,13 @@ function possessionSpot(g,team){
 }
 function fieldBar(p,right){
   const g=S.games[p.team],field=possessionSpot(g,p.team);
-  if(!field||settled(p))return null;
-  const {spot,x}=field,togo=100-x,col=togo<=20?"rgba(255,107,107,.95)":"rgba(62,207,116,.9)";
+  if(!field||gcls(p)!=="g-live")return null;
+  const {spot,x}=field,togo=100-x,col="var(--live)";
   const dir=right?"270deg":"90deg";
   return{style:`background-image:linear-gradient(${dir},${col} 0,${col} ${x}%,#fff ${x}%,#fff calc(${x}% + 3px),rgba(255,255,255,.07) calc(${x}% + 3px));background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%`,
     tip:`${p.team} ball at ${spot}${g.dd?" · "+g.dd:""} · ${togo} yds to a TD`};
 }
-const ballOnOffense=p=>{const g=S.games[p.team];return !!(p.pos!=="DEF"&&g&&g.state==="in"&&!settled(p)&&g.possT===p.team)};
+const ballOnOffense=p=>{const g=S.games[p.team];return !!(p.pos!=="DEF"&&g&&g.state==="in"&&gcls(p)==="g-live"&&g.possT===p.team)};
 
 /* progressive live info: what matters right now replaces the normal team/clock line */
 function progLine(p,r){
@@ -3060,10 +3080,8 @@ function pcell(r,right,irRow,slot){
   const inner=right?stR+tags+nm:nm+tags+stt;
   const img=avatarHtml(p);
   const fb=fieldBar(p,right),fx=S.fx[p.id],fxOn=fx&&!/^(td|otd|dtd)$/.test(fx.k)&&Date.now()-fx.t<FX_DELAY+(FXDUR[fx.k]||2310);
-  const gain=gainCue(S.rlg?.delta?.[r.key]),style=[fb?.style,gain?.style].filter(Boolean).join(";");
-  const rail=gain?` rail-gain${gain.td?" td-gain":""}`:"";
   const position=(!slot||slot!==p.pos)?`<span class="lineup-role">${esc(p.pos)}</span>`:"";
-  return`<td class="${right?"r ":""}${gcls(p)}${isRZ(p)?" g-rz":""}${r.warn?" g-warn":""}${fxOn?" fxc":""}${rail}" data-pos="${esc(p.pos)}" data-pid="${esc(p.id)}"${fxOn?` data-fx="${p.id}"`:""}${gain?` data-gain-until="${gain.until}"`:""}${style?` style="${style}"`:""}${fb?` title="${esc(fb.tip)}"`:""}><div class="pc ${right?"rv":""}">${img}<div class="px"><div class="pn" title="${esc((r.warn?"⚠ "+r.warn+" | ":"")+(right?(st?st+" | ":"")+p.name:p.name+(st?" | "+st:"")))}">${inner}</div><div class="pm" title="${esc(gtextPlain(p))}">${position}${ballOnOffense(p)?`<span class="posball" role="img" aria-label="${esc(p.team)} has possession" title="${esc(p.team)} on offense">${UI_BALL}</span>`:""}${progLine(p,r)||`<span>${esc(p.team)}</span><span class="player-game">${gtext(p)}</span>`}</div></div></div></td>`;
+  return`<td class="${right?"r ":""}${gcls(p)}${isRZ(p)?" g-rz":""}${r.warn?" g-warn":""}${fxOn?" fxc":""}" data-pos="${esc(p.pos)}" data-pid="${esc(p.id)}"${fxOn?` data-fx="${p.id}"`:""}${fb?` style="${fb.style}" title="${esc(fb.tip)}"`:""}><div class="pc ${right?"rv":""}">${img}<div class="px"><div class="pn" title="${esc((r.warn?"⚠ "+r.warn+" | ":"")+(right?(st?st+" | ":"")+p.name:p.name+(st?" | "+st:"")))}">${inner}</div><div class="pm" title="${esc(gtextPlain(p))}">${position}${ballOnOffense(p)?`<span class="posball" role="img" aria-label="${esc(p.team)} has possession" title="${esc(p.team)} on offense">${UI_BALL}</span>`:""}${progLine(p,r)||`<span>${esc(p.team)}</span><span class="player-game">${gtext(p)}</span>`}</div></div></div></td>`;
 }
 function playerProjection(lg,r){
   const baseline=r.b,projection=lg.proj?.[r.p.id],average=seasonAvg(lg,r.p.id);
@@ -3483,15 +3501,28 @@ function projectedScorers(lg,matchups,sideOf){
   const order=S.okGames&&S.okProj&&Object.keys(lg.proj||{}).length
     ?matchups.map(m=>({rid:m.roster_id,score:sideOf(m).proj})).filter(x=>Number.isFinite(x.score)).map(x=>({...x,score:r2(x.score)})).sort((a,b)=>a.score-b.score)
     :[];
-  if(order.length!==matchups.length)return `<div class="card scorer-meter"><span class="scorer-unavailable">Projections unavailable</span>${report}</div>`;
-  const name=x=>{const t=team(lg,x.rid);return t.owner||t.name};
-  const extreme=(scorer,next,high)=>{
-    const label=high?"Projected high":"Projected low",direction=high?"above":"below";
-    const gap=f2(Math.abs(scorer.score-next.score)),cushion=gap==="0.00"?"Tied · 0.00 pts":`${gap} pts ${direction} next`;
-    const comparison=gap==="0.00"?`Tied with ${name(next)}`:`${gap} points ${direction} ${name(next)}`;
-    return `<button type="button" class="scorer-side ${high?"high":"low"}" data-r="${esc(scorer.rid)}" title="${esc(comparison)}" aria-label="${esc(`${label}: ${name(scorer)}, ${f2(scorer.score)} points. ${comparison}. Open matchup.`)}"><span class="scorer-label">${label}</span><span class="scorer-result"><b>${esc(name(scorer))}</b> <strong>${f2(scorer.score)}</strong></span><small>${cushion}</small></button>`
+  if(order.length!==matchups.length)return `<div class="card scorer-empty"><span>Projections unavailable</span>${report}</div>`;
+  const low=order[0],high=order.at(-1),range=high.score-low.score;
+  const extreme=(scorer,next,isHigh)=>{
+    const t=team(lg,scorer.rid),label=isHigh?"Projected high":"Projected low",direction=isHigh?"above":"below";
+    const gap=f2(Math.abs(scorer.score-next.score)),tied=gap==="0.00";
+    const nextName=team(lg,next.rid).name;
+    const comparison=tied?`Tied with ${nextName}`:`${gap} points ${direction} ${nextName}`;
+    const cushion=tied?"= 0.00":isHigh?`${gap} ↑`:`↓ ${gap}`;
+    return `<button type="button" class="scorer-side ${isHigh?"high":"low"}" data-r="${esc(scorer.rid)}" title="${esc(t.name+" · "+comparison)}" aria-label="${esc(`${label}: ${t.name}, ${f2(scorer.score)} points. ${comparison}. Open matchup.`)}"><span class="pc${isHigh?" rv":""}">${teamCrest(t)}<span class="px"><span class="pn"><b class="nm">${esc(t.name)}</b></span><span class="pm">${label}</span></span></span><span class="scorer-total"><strong>${f2(scorer.score)}</strong><small aria-hidden="true">${cushion}</small></span></button>`
   };
-  return `<div class="card scorer-meter" role="group" aria-label="Projected scorers">${extreme(order[0],order[1],false)}${extreme(order.at(-1),order.at(-2),true)}${report}</div>`
+  const lanes=[];
+  const markers=order.slice(1,-1).map(scorer=>{
+    const x=range?(scorer.score-low.score)/range*100:50;
+    // Preserve the projection's exact x position, even when nearby teams need separate rows.
+    let lane=lanes.findIndex(previous=>x-previous>=10);
+    if(lane<0)lane=lanes.length;
+    lanes[lane]=x;
+    const label=`${team(lg,scorer.rid).name} · ${f2(scorer.score)} projected pts`;
+    return `<button type="button" class="scorer-marker${scorer.rid===lg.mineRid?" mine":""}" data-node="scorer-${esc(scorer.rid)}" style="--score-x:${x.toFixed(3)}%;--lane:${lane}" data-tip="${esc(label)}" aria-label="${esc(label)}"></button>`
+  }).join("");
+  const field=`<div class="scorer-field" role="group" aria-label="Projected score distribution" style="--field-lanes:${lanes.length}"><div class="scorer-markings">${markers}</div></div>`;
+  return `<div class="card scorer-meter" role="group" aria-label="Projected scorers">${extreme(low,order[1],false)}<div class="scorer-track">${field}${report}</div>${extreme(high,order.at(-2),true)}</div>`
 }
 function render(lg){
   const M=lg.matchups,el=lg.el;if(!el||S.dragging)return;S.rlg=lg;
@@ -3797,7 +3828,7 @@ function tickStatus(){
   document.querySelectorAll("#view [data-gain-until]").forEach(el=>{
     if(now<+el.dataset.gainUntil)return;
     if(el.classList.contains("score-delta")){el.remove();return}
-    el.classList.remove("rail-gain","team-score-pulse","td-gain");
+    el.classList.remove("team-score-pulse","td-gain");
     el.style.removeProperty("--gain-age");
     delete el.dataset.gainUntil
   });
@@ -4181,6 +4212,8 @@ function cellCards(el){
   const show=t=>{cur=t;const r=t.getBoundingClientRect();if(t.dataset.news)newsTip(t.dataset.news,t);else fltShowHTML(`<div class="tip1">${esc(t.dataset.tip)}</div>`,r)};
   document.addEventListener("mouseover",e=>{if(!hov())return;const t=e.target.closest&&e.target.closest("[data-tip],[data-news]");if(!t||t===cur)return;clearTimeout(tm);tm=setTimeout(()=>show(t),t.dataset.news?260:90)});
   document.addEventListener("mouseout",e=>{if(!hov())return;const t=e.target.closest&&e.target.closest("[data-tip],[data-news]");if(!t)return;if(e.relatedTarget&&t.contains(e.relatedTarget))return;clearTimeout(tm);cur=null;fltHide()});
+  document.addEventListener("focusin",e=>{const t=e.target;if(t.matches(".scorer-marker:focus-visible"))show(t)});
+  document.addEventListener("focusout",e=>{if(e.target.matches(".scorer-marker")){clearTimeout(tm);cur=null;fltHide()}});
   /* touch: tapping an indicator or a name shows just that note (and doesn't expand the row) */
   document.addEventListener("click",e=>{if(hov())return;const t=e.target.closest&&e.target.closest("td[data-pos] [data-tip], td[data-pos] [data-news]");if(!t)return;e.stopPropagation();e.preventDefault();show(t);clearTimeout(tm);tm=setTimeout(()=>{cur=null;fltHide()},t.dataset.news?6000:3500)},true);
 })();
