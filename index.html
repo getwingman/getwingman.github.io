@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6">
+<meta name="wingman-release" content="2.6.1">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -158,10 +158,6 @@ tr.sep,tr.sep td{height:26px;font-size:12px;color:var(--mute);background:rgba(25
 .ctl select{padding-right:6px}
 .mt{font-size:10px;font-weight:600;color:#9a9aa8;border:1px solid #2c2c36;border-radius:6px;padding:0 4px;margin-left:6px;cursor:help}
 .trk{font-size:10px;color:#6f6f80;margin-right:5px;font-variant-numeric:tabular-nums}
-.hook{display:flex;justify-content:space-between;align-items:center;gap:14px;height:40px;padding:0 12px;font-size:12px;white-space:nowrap;cursor:help}
-.hk{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}.hk.r{justify-content:flex-end}.hk small{color:var(--mute);margin:0 4px}
-.hl2{font-size:11px;color:#c9c9d4}.hn2{font-size:10px;font-weight:700;color:var(--up);border:1px solid rgba(240,163,35,.4);border-radius:6px;padding:0 5px}
-.hkc{flex:1.2;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:3px}.hcn{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);gap:8px;white-space:nowrap;overflow:hidden}.htr{position:relative;display:block;width:100%;height:12px}.htr b{position:absolute;left:2%;right:2%;top:5px;height:2px;border-radius:1px;background:#2a2a33}
 .hd{position:absolute;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#5d5d6a;cursor:help}.hd.lo{background:#ff6b6b;width:10px;height:10px;top:1px;margin-left:-5px}.hd.hi{background:#f5c542;width:10px;height:10px;top:1px;margin-left:-5px}.hd.me{background:#a785ff;width:10px;height:10px;top:1px;margin-left:-5px}
 .ptag{font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#9a9aa8;border:1px solid #33333f;border-radius:5px;padding:0 4px}.hm{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}.hm.dn{color:var(--neg)}.hm.up{color:var(--pos)}.hk.r{text-align:right}.hk b{font-weight:700}.hk small{color:var(--mute);margin:0 6px}
 .rec{font-size:10px;font-weight:800;color:#000;background:var(--gold);border-radius:6px;padding:1px 5px}.rec.lo{background:var(--neg);color:#fff}
@@ -411,14 +407,6 @@ body.dragmode{user-select:none;cursor:grabbing}.mod.dragging{opacity:.45;transfo
 .appn{font-size:15px;letter-spacing:-.01em}.tagl{font-size:12px;color:var(--a);font-weight:700;margin-bottom:8px}
 .bpl,.bpr{position:absolute;top:0;line-height:22px;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}.bpl{left:10px}.bpr{right:10px}
 .skt{position:absolute;bottom:-1px;font-size:9px;color:#55555f;pointer-events:none}.skt.l{left:2px}.skt.r{right:2px}
-/* high/low v3: two rows */
-.hook{display:block;height:auto;padding:0;cursor:default}
-.hrow1{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px 0 6px}
-.hrow2{display:flex;flex-direction:column;gap:4px;padding:2px 14px 8px;border-top:1px solid var(--line)}
-.hkt{cursor:pointer;color:var(--mute);padding:4px}.hkt:hover{color:var(--ink)}
-.hv{font-weight:800;font-variant-numeric:tabular-nums}.hme{color:var(--a);font-weight:700}
-.hrow2 .htr{height:16px;margin-top:6px}.hrow2 .htr b{top:7px}.hrow2 .hd{top:4px}.hrow2 .hd.lo,.hrow2 .hd.hi,.hrow2 .hd.me{top:3px}
-.hrow2 .hcn{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--mute)}
 tr.det{display:none}
 .tipop{position:fixed;left:50%;transform:translateX(-50%);z-index:120;max-width:92vw;background:#1a1a22;border:1px solid var(--a);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--ink);box-shadow:0 10px 30px #000;opacity:0;pointer-events:none;transition:opacity .15s;white-space:pre-line}.tipop.show{opacity:1}
 /* ---------------- phones ---------------- */
@@ -448,8 +436,6 @@ tr.det{display:none}
   tr.det td{height:auto;padding:6px 8px;background:#121218;border-bottom:1px solid var(--line)}
   .dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:11px;line-height:1.4;color:#c9c9d4;white-space:normal}.dt>span{min-width:0}.dt .r{text-align:right}.dt b{display:block;color:var(--ink)}
   /* high/low */
-  .hrow1{gap:6px;padding:0 6px 0 2px}
-  .hrow1 .hk{flex:1 1 0;min-width:0;gap:3px;font-size:12px}.hrow1 .hk.r{justify-content:flex-end}.hrow1 .hk b{min-width:0;overflow:hidden;text-overflow:ellipsis}.hrow1 .hk>span:first-child{flex:none}.hrow1 .hl2,.hrow1 .hn2,.hrow1 .rec,.hrow1 .hm{display:none}.hrow1 .ptag{font-size:8px;padding:0 3px}.hrow1 .rep.cp{padding:1px 6px}
   /* tiles become a swipeable strip */
   .oth,.lg .oth,.lg.compact .oth{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
   .mini{scroll-snap-align:start}
@@ -673,7 +659,7 @@ td.sp-QB{--sc:#ef5b7b}td.sp-RB{--sc:#35c98b}td.sp-WR{--sc:#4aa3ff}td.sp-TE{--sc:
 .lr.tier-to{background:linear-gradient(90deg,rgba(255,107,107,.08),transparent 55%)}.lr.tier-to .k{background:rgba(255,107,107,.15);color:#ff8f8f}
 .lr.tier-big .k{background:rgba(74,163,255,.12);color:#a9cdff}
 /* 6) fewer internal borders */
-.lr{border-bottom-color:rgba(255,255,255,.035)}.hrow2{border-top-color:rgba(255,255,255,.04)}
+.lr{border-bottom-color:rgba(255,255,255,.035)}
 .mini{border-color:rgba(255,255,255,.05);background:linear-gradient(180deg,#121218,#0e0e13)}
 .benchcard td{border-bottom-color:rgba(255,255,255,.035)}.lh{border-bottom-color:rgba(255,255,255,.05)}
 /* 7) my matchup tile */
@@ -872,7 +858,7 @@ html[data-theme=light] .toast{background:rgba(255,255,255,.86);border-color:rgba
 html[data-theme=light] .pcard{background:#fff}html[data-theme=light] .plogo{box-shadow:0 0 0 1px var(--line)}
 html[data-theme=light] tr.sep,html[data-theme=light] tr.sep td{background:#f6f7fa}
 html[data-theme=light] .st,html[data-theme=light] .pm,html[data-theme=light] .hu,html[data-theme=light] .ks,html[data-theme=light] .pcn,html[data-theme=light] .swd,html[data-theme=light] .dt,html[data-theme=light] .pkins,html[data-theme=light] .addr,html[data-theme=light] .fcs{color:var(--mute)}
-html[data-theme=light] .trk,html[data-theme=light] .pgv .trk,html[data-theme=light] .psh,html[data-theme=light] .dvg,html[data-theme=light] .ppb,html[data-theme=light] .pmb,html[data-theme=light] .rvob,html[data-theme=light] .wpb,html[data-theme=light] .sb,html[data-theme=light] .htr b,html[data-theme=light] .swk{background:rgba(20,20,40,.09)}
+html[data-theme=light] .trk,html[data-theme=light] .pgv .trk,html[data-theme=light] .psh,html[data-theme=light] .dvg,html[data-theme=light] .ppb,html[data-theme=light] .pmb,html[data-theme=light] .rvob,html[data-theme=light] .wpb,html[data-theme=light] .sb,html[data-theme=light] .swk{background:rgba(20,20,40,.09)}
 html[data-theme=light] .seg2 button.on,html[data-theme=light] .tabs .tb.on{background:#ece9ff!important;color:var(--ink)!important}
 html[data-theme=light] .tabs{background:#fff}html[data-theme=light] .lgt,html[data-theme=light] .ctl button,html[data-theme=light] .ctl select{background:#fff;color:var(--ink)}
 html[data-theme=light] .kpi,html[data-theme=light] .pki2{background:linear-gradient(160deg,#f6f5ff,#fff)}
@@ -883,7 +869,7 @@ html[data-theme=light] .avw{background:radial-gradient(circle at 50% 35%,#eceef4
 html[data-theme=light] .lr.tier-rt .k{color:#7a7f8c}
 
 /* light mode: legacy light-gray text → readable mute */
-html[data-theme=light] .addr,html[data-theme=light] .cna,html[data-theme=light] .cov span,html[data-theme=light] .dt,html[data-theme=light] .fcs,html[data-theme=light] .flab b,html[data-theme=light] .gclk.pre,html[data-theme=light] .gst.mid,html[data-theme=light] .hl2,html[data-theme=light] .ins,html[data-theme=light] .lgn,html[data-theme=light] .lgt .sc,html[data-theme=light] .lgt.lead .sc,html[data-theme=light] .lgt.trail .sc,html[data-theme=light] .mt,html[data-theme=light] .pafoot,html[data-theme=light] .pat .ln,html[data-theme=light] .pcn,html[data-theme=light] .pgv em,html[data-theme=light] .pjf,html[data-theme=light] .pkins,html[data-theme=light] .rn,html[data-theme=light] .s2,html[data-theme=light] .setp label,html[data-theme=light] .sg,html[data-theme=light] .svg.pre,html[data-theme=light] .svjp,html[data-theme=light] .svrules span,html[data-theme=light] .swd,html[data-theme=light] .trf,html[data-theme=light] .upd,html[data-theme=light] .wn,html[data-theme=light] td.sw.rk{color:var(--mute)}
+html[data-theme=light] .addr,html[data-theme=light] .cna,html[data-theme=light] .cov span,html[data-theme=light] .dt,html[data-theme=light] .fcs,html[data-theme=light] .flab b,html[data-theme=light] .gclk.pre,html[data-theme=light] .gst.mid,html[data-theme=light] .ins,html[data-theme=light] .lgn,html[data-theme=light] .lgt .sc,html[data-theme=light] .lgt.lead .sc,html[data-theme=light] .lgt.trail .sc,html[data-theme=light] .mt,html[data-theme=light] .pafoot,html[data-theme=light] .pat .ln,html[data-theme=light] .pcn,html[data-theme=light] .pgv em,html[data-theme=light] .pjf,html[data-theme=light] .pkins,html[data-theme=light] .rn,html[data-theme=light] .s2,html[data-theme=light] .setp label,html[data-theme=light] .sg,html[data-theme=light] .svg.pre,html[data-theme=light] .svjp,html[data-theme=light] .svrules span,html[data-theme=light] .swd,html[data-theme=light] .trf,html[data-theme=light] .upd,html[data-theme=light] .wn,html[data-theme=light] td.sw.rk{color:var(--mute)}
 html[data-theme=light] .lgn{color:#4a4e5a}html[data-theme=light] .lgn:hover .lgt2{color:var(--ink)}
 .wgo{align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.wgo .pcta{min-width:150px}
 .setp input{font:inherit;font-size:12px;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;height:28px;box-sizing:border-box;min-width:0;width:200px}.setp input:focus{outline:none;border-color:var(--a)}
@@ -2325,9 +2311,6 @@ body:has(#gameday:not([hidden])) header #layoutb{display:none}
 #view button.nm{padding:0;border:0;background:none;text-align:inherit;font:inherit;cursor:pointer}
 #view button.nm:hover{text-decoration:underline}
 #view .wm-player-focus{background:color-mix(in srgb,var(--a) 13%,var(--s1))}
-#view .range-dot{appearance:none;border:0;padding:0;cursor:pointer;z-index:1}
-#view .range-dot::after{content:"";position:absolute;inset:-5px}
-#view .range-dot.me{box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 28%,transparent)}
 #view .mini.mini-tight{box-shadow:inset 0 -2px var(--gold)}
 #view .wm-swap{display:inline-flex;align-items:center;gap:6px;margin-inline-start:6px;background:transparent;border:0;color:var(--ink);font:inherit;cursor:pointer}
 .wm-swap strong,.edge-deadline strong{color:var(--pos);font-family:var(--fnum)}
@@ -2388,6 +2371,18 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
   .wm-peek{inset:auto 12px 12px;max-height:65dvh}
   #view .wm-swap small{display:none}
 }
+/* Weekly projected scoring extremes */
+.scorer-meter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px;align-items:center;padding:4px 8px}
+.scorer-side{display:grid;gap:1px;min-width:0;padding:4px 6px;border:0;border-radius:5px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.scorer-side:hover{background:var(--s2)}
+.scorer-side.high{text-align:right}
+.scorer-label,.scorer-side small,.scorer-unavailable{font-size:11px;color:var(--mute)}
+.scorer-result{display:flex;align-items:baseline;gap:6px;min-width:0}
+.scorer-side.high .scorer-result{justify-content:flex-end}
+.scorer-result b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scorer-result strong{flex:none;font-size:15px;font-family:var(--fnum);font-variant-numeric:tabular-nums}
+.scorer-unavailable{grid-column:span 2}
+@media(max-width:460px){.scorer-meter{gap:4px;padding:4px 3px}.scorer-side{padding-inline:3px}.scorer-result{gap:4px}}
 </style>
 </head>
 <body>
@@ -2424,7 +2419,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.1</span></div>
   </div>
 </header>
 <main>
@@ -2450,7 +2445,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6";
+const WM_VERSION="2.6.1";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -3436,10 +3431,10 @@ function matchAction(e,lg){
   if(link&&link.closest(".bhead")){e.stopPropagation();return}
   const side=t.closest(".mvl");
   if(side){e.stopPropagation();MV.lg=lg.id;setTab("t");return}
-  const match=t.closest(".mini[data-r],.range-dot[data-r]");
+  const match=t.closest(".mini[data-r],.scorer-side[data-r]");
   if(match){lg.focus=+match.dataset.r;render(lg);renderMobileScore();return}
   const action=t.closest("[data-action]")?.dataset.action;
-  if(action==="plays"||action==="hook"||action==="bench"){
+  if(action==="plays"||action==="bench"){
     const field=action+"Open";
     lg[field]=!lg[field];if(action==="plays")lg.playAnchor="";save(action+"_"+lg.id,lg[field]?"1":"0");render(lg);return
   }
@@ -3481,6 +3476,22 @@ function playTimeline(lg,A,B){
     return `<li class="timeline-item" data-play-key="${esc(key)}"><button type="button" class="timeline-play ${away?"away":"home"}${e.td?" scoring":""}" data-play-detail="${esc(key)}" aria-expanded="${show}"><time datetime="${new Date(e.t).toISOString()}">${hms(new Date(e.t))}</time><span class="timeline-player">${esc(e.name)}</span><span class="timeline-description">${e.td?`<span class="timeline-td" aria-label="Touchdown">${UI_BALL}</span>`:""}${esc(e.ptext||kind)}</span><strong class="timeline-points${e.d<0?" loss":""}">${sg(e.d)}</strong></button>${show?`<div class="timeline-reveal">${playReveal(lg,e)||esc(e.ptext||kind)}</div>`:""}</li>`
   };
   return `<!--M:plays--><div class="card timeline${count?"":" plays-empty"}"><button type="button" class="timeline-toggle" data-action="plays" aria-expanded="${!!open}"${count?"":" disabled"}><span>${UI_PLAYS} Plays</span><span class="timeline-count" aria-label="${count} plays">${count}<span class="timeline-chevron" aria-hidden="true">⌄</span></span></button>${anchor>0?`<button type="button" class="timeline-new" data-play-new>↑ ${anchor} new</button>`:""}${count?`<ol class="timeline-list${open?" expanded":""}">${visible.map(play).join("")}</ol>`:""}</div>`
+}
+function projectedScorers(lg,matchups,sideOf){
+  if(matchups.length<2)return "";
+  const report='<button type="button" class="rep cp" title="Copy the weekly low → high report" aria-label="Copy the weekly low → high report">📋</button>';
+  const order=S.okGames&&S.okProj&&Object.keys(lg.proj||{}).length
+    ?matchups.map(m=>({rid:m.roster_id,score:sideOf(m).proj})).filter(x=>Number.isFinite(x.score)).map(x=>({...x,score:r2(x.score)})).sort((a,b)=>a.score-b.score)
+    :[];
+  if(order.length!==matchups.length)return `<div class="card scorer-meter"><span class="scorer-unavailable">Projections unavailable</span>${report}</div>`;
+  const name=x=>{const t=team(lg,x.rid);return t.owner||t.name};
+  const extreme=(scorer,next,high)=>{
+    const label=high?"Projected high":"Projected low",direction=high?"above":"below";
+    const gap=f2(Math.abs(scorer.score-next.score)),cushion=gap==="0.00"?"Tied · 0.00 pts":`${gap} pts ${direction} next`;
+    const comparison=gap==="0.00"?`Tied with ${name(next)}`:`${gap} points ${direction} ${name(next)}`;
+    return `<button type="button" class="scorer-side ${high?"high":"low"}" data-r="${esc(scorer.rid)}" title="${esc(comparison)}" aria-label="${esc(`${label}: ${name(scorer)}, ${f2(scorer.score)} points. ${comparison}. Open matchup.`)}"><span class="scorer-label">${label}</span><span class="scorer-result"><b>${esc(name(scorer))}</b> <strong>${f2(scorer.score)}</strong></span><small>${cushion}</small></button>`
+  };
+  return `<div class="card scorer-meter" role="group" aria-label="Projected scorers">${extreme(order[0],order[1],false)}${extreme(order.at(-1),order.at(-2),true)}${report}</div>`
 }
 function render(lg){
   const M=lg.matchups,el=lg.el;if(!el||S.dragging)return;S.rlg=lg;
@@ -3562,23 +3573,7 @@ function render(lg){
   const filters=`<div class="lineup-tools"><b>Lineups</b><div class="lineup-filter" role="group" aria-label="Lineup players"><button type="button" data-lineup="active" aria-pressed="${activeOnly}">Active</button><button type="button" data-lineup="all" aria-pressed="${!activeOnly}">All players</button></div></div>`;
   h+=`<!--M:lineup--><div class="card tw">${filters}${lineup}</div>`;
   h+=playTimeline(lg,A,B);
-  h+=`<!--M:hook-->`;
-  /* low/high strip: projected low (left), projected high (right), who's lowest/highest right now (center), and how tight it is */
-  {const all=M.map(m=>({m,x:sideOf(m),t:team(lg,m.roster_id)}));
-   if(all.length>=2){
-     const pl=all.slice().sort((p,q)=>p.x.proj-q.x.proj),cur=all.slice().sort((p,q)=>(p.m.points||0)-(q.m.points||0)),pts0=all.some(o=>(o.m.points||0)>0);
-     const lo=pl[0],hi=pl[pl.length-1],nmz=o=>esc(o.t.owner||o.t.name),pmin=lo.x.proj,pmax=hi.x.proj,span=Math.max(1,pmax-pmin);
-     const near=(o,d)=>pl.filter(x=>x!==o&&Math.abs(x.x.proj-o.x.proj)<=d).length,gapL=pl[1].x.proj-pmin,gapH=pmax-pl[pl.length-2].x.proj;
-     const recLo=lg.slo&&pts0&&pmin<lg.slo[1]?`<span class="rec lo" title="Projected below the season low (${f2(lg.slo[1])}, W${lg.slo[2]})">season low pace</span>`:"";
-     const recHi=lg.shi&&pts0?(hi.m.points>lg.shi[1]?`<span class="rec" title="Already above the season high (${f2(lg.shi[1])}, W${lg.shi[2]})">new season high</span>`:pmax>lg.shi[1]?`<span class="rec" title="Projected above the season high (${f2(lg.shi[1])}, W${lg.shi[2]})">season high pace</span>`:""):"";
-     const dots=pl.map(o=>{const x=((o.x.proj-pmin)/span*96+2).toFixed(1),c=o===lo?"lo":o===hi?"hi":o.m.roster_id===lg.mineRid?"me":"";return`<button type="button" class="hd range-dot ${c}" data-r="${o.m.roster_id}" style="left:${x}%" aria-label="${nmz(o)} matchup, ${f2(o.x.proj)} projected" title="${nmz(o)}: ${f2(o.x.proj)} projected · ${f2(o.m.points||0)} now · ${o.x.left} left"></button>`}).join("");
-     const nl=near(lo,5),nh=near(hi,5),ho=lg.hookOpen!==false,myP=all.find(o=>o.m.roster_id===lg.mineRid),myRank=myP?1+pl.slice().reverse().indexOf(myP):0;
-     const highGap=myP?r2(pmax-myP.x.proj):null,lowGap=myP?r2(myP.x.proj-pmin):null;
-     const rangeNote=highGap>0&&highGap<=5&&highGap<=lowGap?`${f2(highGap)} pts from projected high`:lowGap>0&&lowGap<=5?`${f2(lowGap)} pts above projected low`:"";
-     const lowSide=`<span class="hk" title="Projected lowest: ${nmz(lo)} ${f2(pmin)} with ${lo.x.left} players left. ${f2(gapL)} below the next team; ${nl} other team${nl===1?"":"s"} within 5 pts.">💀 <span class="ptag">proj low</span><b>${nmz(lo)}</b><span class="hv">${f2(pmin)}</span><span class="hl2" title="Players left">👥${lo.x.left}</span><span class="hm dn" title="Behind the next-lowest projection">−${f2(gapL)}</span>${nl?`<span class="hn2" title="Teams within 5 pts of the projected low">${nl}≈</span>`:""}${recLo}</span>`;
-     const highSide=`<span class="hk r" title="Projected highest: ${nmz(hi)} ${f2(pmax)} with ${hi.x.left} players left. ${f2(gapH)} above the next team; ${nh} other team${nh===1?"":"s"} within 5 pts.">${recHi}${nh?`<span class="hn2" title="Teams within 5 pts of the projected high">${nh}≈</span>`:""}<span class="hm up" title="Ahead of the next-highest projection">+${f2(gapH)}</span><span class="hl2" title="Players left">👥${hi.x.left}</span><span class="ptag">proj high</span><b>${nmz(hi)}</b><span class="hv">${f2(pmax)}</span> 🔥</span>`;
-     h+=`<div class="card hook ${ho?"":"shut"}"><div class="hrow1"><button type="button" class="chev hkt section-toggle" data-action="hook" aria-expanded="${ho}" aria-label="Projected league range">${ho?"▾":"▸"}</button>${lowSide}${highSide}<button class="rep cp" title="Copy the weekly low → high report">📋</button></div>${ho?`<div class="hrow2"><span class="htr"><b></b>${dots}</span><span class="hcn"><span title="Lowest score right now">↓ now ${pts0?esc(cur[0].t.owner||cur[0].t.name)+" "+f2(cur[0].m.points):"–"}</span>${myP?`<span class="hme" title="Your projected final and where it ranks in the league">${rangeNote||`you · proj ${f2(myP.x.proj)} · #${myRank} of ${pl.length}`}</span>`:""}<span title="Highest score right now">↑ now ${pts0?esc(cur[cur.length-1].t.owner||cur[cur.length-1].t.name)+" "+f2(cur[cur.length-1].m.points):"–"}</span></span></div>`:""}</div>`;
-   }}
+  h+=`<!--M:hook-->${projectedScorers(lg,M,sideOf)}`;
   h+=`<!--M:tiles-->`;
   /* matchup tiles: you first, mini win-probability bar, Final marker */
   const ids=[...new Set(M.map(m=>m.matchup_id))].sort((x,y)=>(M.some(m=>m.matchup_id===y&&m.roster_id===lg.mineRid)?1:0)-(M.some(m=>m.matchup_id===x&&m.roster_id===lg.mineRid)?1:0));
@@ -5119,7 +5114,7 @@ async function connectAll(){
     if(!all.length)throw new Error(S.conns.every(c=>SHEETMODES[c.p])?"No fantasy league connected yet.":"None of your connections returned a league yet. Check the connection details below.");
     let hidden=[];try{hidden=JSON.parse(load("hide_all")||load("hide_"+(S.userId||""))||"[]")}catch(e){}
     S.L=all.map(lg=>Object.assign(lg,{fmt:fmtOf(lg.sc),rosAt:Date.now(),mu:null,muAt:0,matchups:[],proj:null,focus:null,prev:{},delta:{},acc:{},off:{},offi:{},cmp:{},log:[],hist:{},leadSign:0,lastHtml:"",primed:false,
-      hidden:hidden.includes(lg.id),benchOpen:load("bench_"+lg.id)!=="0",hookOpen:load("hook_"+lg.id)!=="0",playsOpen:load("plays_"+lg.id)==="1",tc:{},el:null}));
+      hidden:hidden.includes(lg.id),benchOpen:load("bench_"+lg.id)!=="0",playsOpen:load("plays_"+lg.id)==="1",tc:{},el:null}));
     if(!vis().length)S.L[0].hidden=false;
     $("view").innerHTML="";
     const ro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const w=e.contentRect.width;if(w<700)e.target.classList.add("compact");else if(w>740)e.target.classList.remove("compact")})):null;
