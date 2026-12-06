@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.2">
+<meta name="wingman-release" content="2.6.3">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -1989,11 +1989,9 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 /* Matchups scoreboard, lineups and live states */
 .match-hero{isolation:isolate;position:relative;padding-bottom:5px}
 .match-hero .score-context{grid-area:2/2/4/3;position:relative;display:grid;align-items:center;height:70px;min-width:0;padding:0 5px;text-align:center}
-.score-play-players{display:block;color:var(--mute);font-size:13px;line-height:1.25}
 .score-context-count{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin-inline:auto;font-size:21px;font-variant-numeric:tabular-nums;line-height:1.15}
 .score-context-count small{color:var(--mute);font-size:16px;font-weight:400}
 .score-context .side-a{color:var(--a)}.score-context .side-b{color:var(--b)}
-.score-play-players{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .score-context-fallback[hidden]{display:none}
 .lineup-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border-bottom:1px solid var(--line)}
 .lineup-filter{display:flex;align-self:stretch;gap:3px}
@@ -2071,8 +2069,7 @@ header .ctl #layoutb:hover,header .ctl #layoutb[aria-pressed=true]{color:var(--a
 body.nolg #layoutb,body:has(#welcome:not([style*="none"])):not(.tab-x) #layoutb{display:none}
 body:not(.layout-editing) .grip{display:none}
 body.layout-editing .grip{opacity:.85}
-.score-play,.score-alert-summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
-.score-play-icon{color:var(--mute);font-size:13px;flex:none}
+.score-alert-summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
 .score-alert-summary{font-size:13px;font-weight:700;white-space:nowrap}
 .score-alert-summary:focus-visible{outline-offset:-2px}
 .match-hero .hp{gap:8px}
@@ -2187,15 +2184,20 @@ header .ctl :is(#setb,#layoutb) .ui-icon{width:17px;height:17px}
 .timeline-td{display:inline-flex;vertical-align:middle;margin-inline-end:4px}
 .timeline-td .ui-icon{width:13px;height:13px}
 
-.score-impact{--impact-side:var(--wm-side-you);display:inline-flex;align-items:center;justify-content:center;gap:var(--wm-space-2);max-width:100%;margin-inline:auto;padding:var(--wm-space-1);border:0;border-radius:var(--wm-badge-radius);background:none;color:var(--wm-text);text-align:left;font:inherit;cursor:help}
-.score-impact.away{--impact-side:var(--wm-side-opponent)}
-.score-impact:hover,.score-impact:focus-visible{background:var(--wm-surface-2)}
-.score-impact>*{pointer-events:none}
-.score-impact>.avw{display:grid;width:28px;height:28px;outline:1px solid var(--impact-side);outline-offset:1px}
-.score-impact>span:last-child{display:grid;min-width:0}
-.score-impact b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-.score-impact small{color:var(--wm-text-secondary);font-size:10px;white-space:nowrap}
-.score-impact small strong{color:var(--impact-side)}
+.score-play{--play-side:var(--wm-side-you);display:inline-flex;align-items:center;gap:var(--wm-space-2);max-width:100%;min-width:0;margin-inline:auto;padding:var(--wm-space-1) var(--wm-space-2);border:0;border-radius:var(--wm-badge-radius);background:none;color:var(--wm-text);text-align:left;font:inherit;cursor:help}
+.score-play.away{--play-side:var(--wm-side-opponent)}
+.score-play.shared{--play-side:var(--mute)}
+.score-play:hover,.score-play:focus-visible{background:var(--wm-surface-2)}
+.score-play>*{pointer-events:none}
+.score-play>.avw{display:grid;width:28px;height:28px;outline:1px solid var(--play-side);outline-offset:1px}
+.score-play-copy{display:grid;min-width:0;gap:1px}
+.score-play-copy>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-play b{font-size:12px}
+.score-play small{color:var(--wm-text-secondary);font-size:11px}
+.score-play small strong{color:var(--play-side)}
+.score-play-detail{display:grid;gap:4px}
+.score-play-detail b{color:var(--ink)}
+.score-play-detail small{color:var(--mute)}
 @media(max-width:760px){
   #view .tw td.g-up .pm>.player-game{display:inline;min-width:0}
   #view .tw .active-lineup td.n{padding-inline-end:4px}
@@ -2437,7 +2439,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.2</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.3</span></div>
   </div>
 </header>
 <main>
@@ -2463,7 +2465,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.2";
+const WM_VERSION="2.6.3";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2782,7 +2784,7 @@ async function fetchBox(eid,payload){
   try{const jj=payload??await getJ(ESPN.replace("scoreboard","summary")+"?event="+eid,true);
     if(generation!==TV.generation)return;
     const txt=JSON.stringify(jj);if(txt===S.fltxt[eid])return;S.fltxt[eid]=txt;
-    const box=parseBox(jj);try{S.drv[eid]=parseDrives(jj);S.dirty=true}catch(e){}if(!S.e2s)buildE2S();
+    const box=parseBox(jj);try{S.drv[eid]=observedDrivePlays(parseDrives(jj),S.drv[eid],Date.now());S.dirty=true}catch(e){}if(!S.e2s)buildE2S();
     for(const aid in box){const pid=S.e2s[aid];if(pid){const p=pinfo(pid);if(/^(QB|RB|WR|TE)$/.test(p.pos))S.box[pid]=box[aid]}}
     S.okFast=true;
   }catch(e){}
@@ -3143,39 +3145,53 @@ function activeLineupHTML(lg,data,name,right){
   const heading=`<h3 class="active-name${right?" away":""}" title="${esc(name)}">${esc(name)}</h3>`;
   return `<section class="active-side" data-node="${right?"away":"home"}">${heading}${active.length?`<table aria-label="${esc(name)} active starters"><colgroup><col><col class="cn"><col class="cp"></colgroup>${group("live","Live",live)}${group("next",S.okGames?"Up next":"Status pending",upcoming)}</table>`:'<p class="active-none">No starters left</p>'}</section>`
 }
+function observedDrivePlays(current,previous,now){
+  current.observedAt=now;
+  if(!previous)return current;
+  const earlier=new Map(previous.drives.flatMap(d=>d.plays.map(p=>[p.id,p.observedAt])));
+  const plays=current.drives.flatMap(d=>d.plays);
+  const lastKnown=plays.findLastIndex(p=>earlier.has(p.id));
+  // A new play after a shared feed anchor has a reliable first-seen time, even without a wall clock.
+  const canStamp=lastKnown>=0&&now-previous.observedAt<=120000;
+  plays.forEach((p,i)=>{
+    if(earlier.has(p.id))p.observedAt=earlier.get(p.id);
+    else if(canStamp&&i>lastKnown)p.observedAt=now
+  });
+  return current
+}
 function latestStarterPlay(lg,A,B,now){
-  if(S.week!==S.nflWeek)return null;
-  const starters=new Map();
+  if(!S.okGames||S.week!==S.nflWeek)return null;
+  const starters=new Map(),games=new Map();
   [A,B].forEach((m,side)=>(m?.starters||[]).forEach(id=>{
     if(!id||id==="0")return;
+    const p=pinfo(id),g=S.games[p.team];
+    if(gcls(p)!=="g-live"||!g?.eid||!S.drv[g.eid])return;
     if(!starters.has(id))starters.set(id,new Set());
-    starters.get(id).add(side)
+    starters.get(id).add(side);
+    if(!games.has(g.eid))games.set(g.eid,new Set());
+    games.get(g.eid).add(id)
   }));
-  const games=new Map();
-  starters.forEach((_,id)=>{
-    const g=S.games[pinfo(id).team];
-    if(g?.eid&&g.state!=="pre"&&S.drv[g.eid]){
-      if(!games.has(g.eid))games.set(g.eid,new Set());
-      games.get(g.eid).add(id)
-    }
-  });
-  let latest=null;
+  let latest=null,time=-Infinity;
   games.forEach((ids,eid)=>rpParse(eid,ids).forEach(play=>{
-    if(!Number.isFinite(play.t)||play.tApprox||play.t>now)return;
-    if(latest&&(play.t<latest.t||(play.t===latest.t&&(play.eid!==latest.eid||play.seq<=latest.seq))))return;
-    if(play.players.some(p=>ids.has(p.id)))latest=play
+    const t=play.tApprox||!Number.isFinite(play.t)?play.observedAt:play.t;
+    if(!Number.isFinite(t)||t>now||t<time)return;
+    if(t===time&&latest&&(play.eid!==latest.eid||play.seq<=latest.seq))return;
+    if(play.players.some(p=>ids.has(p.id))){latest=play;time=t}
   }));
   if(!latest)return null;
-  const big=latest.td||latest.int||latest.fumLost||latest.fgOk||Math.abs(latest.yd)>=20;
-  const until=latest.t+(big?300000:120000);
+  const big=latest.td||latest.int||latest.fumLost||latest.saf||latest.fgOk||Math.abs(latest.yd)>=20;
+  const until=time+(big?300000:120000);
   if(now>=until)return null;
-  const featured=new Map();
-  latest.players.forEach(p=>{
-    if(!starters.has(p.id))return;
-    const pts=rpPts(lg,latest,p);
-    featured.set(p.id,(featured.get(p.id)||0)+pts)
+  const byPlayer=new Map();
+  latest.players.forEach(actor=>{
+    const sides=starters.get(actor.id);
+    if(!sides)return;
+    const pts=rpPts(lg,latest,actor),prior=byPlayer.get(actor.id);
+    if(prior){prior.points+=pts;return}
+    byPlayer.set(actor.id,{actor,p:pinfo(actor.id),sides,points:pts})
   });
-  return{play:latest,until,featured,starters}
+  const featured=[...byPlayer.values()].sort((x,y)=>Math.abs(y.points)-Math.abs(x.points));
+  return {play:latest,until,featured}
 }
 function scoreboardField(a,b){
   if(!S.okGames||S.week!==S.nflWeek)return "";
@@ -3194,25 +3210,18 @@ function scoreboardField(a,b){
     <span class="field-caption" aria-hidden="true"><b>${esc(team)}</b><span>${esc(spot)}</span>${down?`<small>${esc(down)}</small>`:""}</span>
   </div>`
 }
-function scoreboardImpact(lg,a,b){
-  if(!b||!S.okGames||!S.okProj||S.week!==S.nflWeek)return "";
-  const before=wpPair(a,b);
-  if(before<.25||before>.75)return "";
-  let best=null;
-  [a,b].forEach((team,side)=>team.rows.forEach(r=>{
-    if(!r?.p||gcls(r.p)!=="g-live"||!/^(QB|RB|WR|TE|K|DEF)$/.test(r.p.pos))return;
-    const points=eventPts(lg,r.p.pos);
-    if(!(points>0))return;
-    const after=side?wpPair(a,b,0,points):wpPair(a,b,points,0);
-    const gain=side?before-after:after-before;
-    if(gain<.075||(best&&gain<=best.gain))return;
-    best={p:r.p,side,points,gain}
-  }));
-  if(!best)return "";
-  const {p,side,points,gain}=best,kind=p.pos==="K"?"FG":"TD",pp=Math.round(gain*100);
-  const event=p.pos==="K"?"a 40-yard field goal":p.pos==="QB"?"a passing touchdown":p.pos==="RB"?"a rushing touchdown":p.pos==="DEF"?"a defensive touchdown":"a receiving touchdown";
-  const tip=`If ${p.name} scores ${event} (+${f2(points)} fantasy points), their side's estimated win chance rises ${pp} percentage points.`;
-  return `<button type="button" class="score-impact${side?" away":""}" data-node="impact" aria-label="${esc(tip)}" data-tip="${esc(tip)}">${avatarHtml(p)}<span><b>${esc(lastName(p.name))}</b><small>${kind} → <strong>+${pp} pp</strong></small></span></button>`
+function scoreboardPlay(lg,recent,ta,tb){
+  const {play,until,featured}=recent,{actor,p,sides,points}=featured[0];
+  const label=play.saf?"Safety":rpLabel(play,actor);
+  const pts=r2(points),ptsLine=pts?` · <strong>${sg(pts)}</strong>`:"";
+  const side=sides.size>1?" shared":sides.has(1)?" away":"";
+  const game=[play.off&&play.def?`${play.off} vs ${play.def}`:"",play.per?play.per<=4?`Q${play.per}`:"OT":"",play.clk,play.dd].filter(Boolean).join(" · ");
+  const results=featured.map(({p,sides,points})=>{
+    const teams=[...sides].map(i=>i===0?ta.name:tb.name).join(" / ");
+    const value=r2(points);
+    return `${p.name} · ${teams} · ${value?sg(value):f2(value)} fantasy pts`
+  });
+  return `<button type="button" class="score-play${side}" data-node="recent-${esc(play.key)}" data-play-until="${until}" data-flt="play-${esc(lg.id)}-${esc(play.key)}" aria-label="${esc(p.name+" · "+label+(pts?" · "+sg(pts)+" fantasy points":"")+" · Play details")}">${avatarHtml(p)}<span class="score-play-copy"><b>${esc(p.name)}</b><small>${esc(label)}${ptsLine}</small></span><span class="tip" aria-hidden="true"><span class="score-play-detail"><b>${esc(play.text)}</b>${game?`<small>${esc(game)}</small>`:""}${results.map(line=>`<span>${esc(line)}</span>`).join("")}</span></span></button>`
 }
 function teamCrest(t){
   const mark='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 20 6v5c0 4-3 7-8 10-5-3-8-6-8-10V6l8-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/></svg>';
@@ -3321,30 +3330,17 @@ document.addEventListener("click",e=>{
 });
 
 function scoreboardCenter(lg,A,B,a,b,ta,tb,fin){
-  const now=Date.now(),latest=latestStarterPlay(lg,A,B,now),field=fin?"":scoreboardField(a,b);
-  const featuredUntil=field&&latest?Math.min(latest.until,latest.play.t+15000):latest?.until;
-  const recent=latest&&(!field||((latest.play.td||latest.play.fgOk||latest.play.int||latest.play.fumLost)&&now<featuredUntil))?latest:null;
+  const now=Date.now(),recent=fin?null:latestStarterPlay(lg,A,B,now),field=fin?"":scoreboardField(a,b);
   const remaining=`Starters left · ${ta.name}: ${a.left}${b?` · ${tb.name}: ${b.left}`:""}`;
   const next=nextScoreboardContext(a,b,ta,tb,fin);
   const fallback=next||(S.okGames
     ?fin?"":`<strong class="score-context-count" tabindex="0" aria-label="${esc(remaining)}" data-tip="${esc(remaining)}"><span class="side-a">${a.left}</span><small aria-hidden="true">${UI_CLOCK}</small>${b?`<span class="side-b">${b.left}</span>`:""}</strong>`
     :`<span tabindex="0" aria-label="Game status unavailable" data-tip="Game status unavailable">–</span>`);
-  let card="";
-  if(recent){
-    const {play,featured,starters}=recent;
-    const players=[...featured].sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).map(([id,pts])=>{
-      const sides=starters.get(id),cls=sides.size===2?"":sides.has(0)?"side-a":"side-b";
-      const who=[...sides].map(side=>side===0?ta.name:tb.name).join(" and ");
-      return `<span class="${cls}" title="${esc(who)}">${esc(lastName(pinfo(id).name))}${pts?` ${sg(r2(pts))}`:""}</span>`
-    }).join(" <span aria-hidden=\"true\">·</span> ");
-    const tip=`${play.text} · ${hm(new Date(play.t))}`,icon=play.td?UI_BALL:play.kind==="fg"?"⌖":play.int||play.fumLost?"↷":"↗";
-    card=`<div class="score-play" data-node="recent" tabindex="0" data-play-until="${featuredUntil}" aria-label="${esc(tip)}" data-tip="${esc(tip)}"><span class="score-play-icon" aria-hidden="true">${icon}</span><span class="score-play-players">${players}</span></div>`;
-  }
-  const impact=fin||field||recent?"":scoreboardImpact(lg,a,b);
+  const card=recent?scoreboardPlay(lg,recent,ta,tb):"";
   const alert=gameDayLocalAlert(lg,A.matchup_id)??lg.scoreAlerts?.get(A.matchup_id);
-  const notice=!isPhone()&&alert?.week===S.week&&alert.until>Date.now()
+  const notice=!isPhone()&&alert?.week===S.week&&alert.until>now
     ?`<div data-node="alert-${esc(alert.key||"legacy")}" class="score-alert t-${TACC[alert.kind]||"cyan"}" role="status" data-alert-until="${alert.until}"><div class="score-alert-copy">${alert.html}</div></div>`:"";
-  return `<div class="score-context">${card}<div class="score-context-fallback" data-node="fallback"${recent?" hidden":""}>${field||impact||fallback}</div>${notice}</div>`
+  return `<div class="score-context">${card}<div class="score-context-fallback" data-node="fallback"${recent?" hidden":""}>${field||fallback}</div>${notice}</div>`
 
 }
 
@@ -3439,11 +3435,6 @@ function matchAction(e,lg){
     if(filter.getAttribute("aria-pressed")==="true")return;
     save("lineup_filter",filter.dataset.lineup);
     vis().forEach(render);return
-  }
-  const insight=t.closest(".score-impact");
-  if(insight){
-    e.stopPropagation();
-    fltShowHTML(`<div class="tip1">${esc(insight.dataset.tip)}</div>`,insight.getBoundingClientRect());return
   }
   const link=t.closest("a");
   if(link&&link.closest(".bhead")){e.stopPropagation();return}
@@ -3821,6 +3812,7 @@ function tickStatus(){
   });
   document.querySelectorAll("#view [data-play-until]").forEach(play=>{
     if(now<+play.dataset.playUntil)return;
+    if(FLT.key===play.dataset.flt)fltHide();
     const fallback=play.nextElementSibling;
     if(fallback)fallback.hidden=false;
     play.remove()
@@ -4912,7 +4904,7 @@ function fltShowHTML(html,r){if(!FLT.el){FLT.el=document.createElement("div");FL
 function fltHide(){if(FLT.el)FLT.el.classList.remove("show");FLT.key=null}
 function bindFloat(root){
   root.querySelectorAll("[data-flt]").forEach(a=>{if(!a.onmouseenter){a.onmouseenter=()=>fltShow(a);a.onfocus=()=>fltShow(a);a.onmouseleave=fltHide;a.onblur=fltHide;
-    a.onclick=e=>{e.stopPropagation();FLT.key===a.dataset.flt&&FLT.el&&FLT.el.classList.contains("show")?fltHide():fltShow(a)}}
+    a.onclick=e=>{e.stopPropagation();if(!a.matches(".score-play")&&FLT.key===a.dataset.flt&&FLT.el?.classList.contains("show"))fltHide();else fltShow(a)}}
     if(FLT.key===a.dataset.flt&&FLT.el&&FLT.el.classList.contains("show"))fltShow(a)});   /* keep it open (and current) across live re-renders */
 }
 document.addEventListener("click",()=>{if(Date.now()-(window._tipAt||0)>400)fltHide()});addEventListener("scroll",()=>fltHide(),{passive:true});
@@ -7107,7 +7099,7 @@ function rpParse(eid,rel){const D=S.drv[eid];if(!D)return[];const C=RP.core[eid]
     /* team defenses: sacks, takeaways, safeties, return touchdowns */
     if(def){const dRole=kind==="sack"?"dsack":kind==="int"?"dint":kind==="fum"?"dfr":saf?"dsafe":null;if(dRole)add(def,dRole,"team")}
     const g=Object.values(S.games).find(x=>x.eid===eid)||{};
-    out.push({key:eid+":"+pl.id,eid,pid:String(pl.id),t:tvPlayTime((cp&&cp.t)||pl.t),per:pl.per,clk:pl.clk,dd:pl.dd,kind,text:T,s:pl.s,e:pl.e,yd:pl.yd,off,def,td,two:twoOk,int,fumLost,saf,inc,dist,fgOk,xpOk,
+    out.push({key:eid+":"+pl.id,eid,pid:String(pl.id),t:tvPlayTime((cp&&cp.t)||pl.t),observedAt:pl.observedAt,per:pl.per,clk:pl.clk,dd:pl.dd,kind,text:T,s:pl.s,e:pl.e,yd:pl.yd,off,def,td,two:twoOk,int,fumLost,saf,inc,dist,fgOk,xpOk,
       sc:pl.sc,players,gdate:g.date||null,seq:dr.i*1000+pl.k})}));
   /* order inside a game; approximate clock time when the feed has no wallclock (flagged, never mixed silently) */
   out.forEach(e=>{if(!e.t&&e.gdate){const m=String(e.clk||"15:00").split(":"),left=(+m[0]||0)*60+(+m[1]||0);e.t=Date.parse(e.gdate)+((e.per||1)-1)*22*60000+(900-left)*1500;e.tApprox=true}});
@@ -7133,11 +7125,11 @@ function rpEvents(ctx){const rel=new Set();ctx.forEach(c=>{[...c.my,...c.op,...c
   return all}
 const RPI={pass:"🎯",rec:"🎯",run:"🏃",td:"🏈",int:"🙌",fum:"🔻",sack:"💥",fg:"ⵖ",xp:"✔",two:"✌",inc:"·"};
 function rpPrimary(e){let best=null;(e.L||[]).forEach(x=>x.con.forEach(y=>{if(y.sd==="bn")return;if(!best||Math.abs(y.pts)>Math.abs(best.pts))best=y}));return best?best.pl:e.players[0]}
-function rpLabel(e,pl){const y=Math.abs(e.yd||0),r=pl&&pl.role;
+function rpLabel(e,pl){const y=Math.abs(e.yd||0),yd=e.yd<0?"−"+y:y,r=pl&&pl.role;
   if(e.kind==="fg")return`${e.dist}-yd FG${e.fgOk?"":" missed"}`;if(e.kind==="xp")return e.xpOk?"Extra point":"XP missed";if(e.kind==="two")return e.two?"2-pt conversion":"2-pt failed";
   if(e.kind==="int")return r&&/^d/.test(r)?(e.td?"Pick-six":"Interception"):"Interception";if(e.kind==="fum")return r==="dfr"?"Fumble recovery":"Fumble lost";
   if(e.kind==="sack")return`Sack${e.yd?" −"+y:""}`;if(e.kind==="inc")return"Incomplete";
-  if(r==="pass")return e.td?`${y}-yd TD pass`:`${y}-yd completion`;if(r==="rec"||r==="tgt")return e.td?`${y}-yd TD catch`:`${y}-yd catch`;return e.td?`${y}-yd TD run`:`${e.yd<0?"−":""}${y}-yd run`}
+  if(r==="pass")return e.td?`${yd}-yd TD pass`:`${yd}-yd completion`;if(r==="rec"||r==="tgt")return e.td?`${yd}-yd TD catch`:`${yd}-yd catch`;return e.td?`${y}-yd TD run`:`${yd}-yd run`}
 const rpIco=e=>e.td?RPI.td:RPI[e.kind]||"·";
 /* the selected play on the field: a schematic built only from known start/end yard lines and the result */
 function rpStage(e){
