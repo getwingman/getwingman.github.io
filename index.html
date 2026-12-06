@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.3">
+<meta name="wingman-release" content="2.6.4">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2028,9 +2028,11 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 .active-lineup.single{grid-template-columns:minmax(0,1fr)}
 .active-side{min-width:0}.active-side + .active-side{border-left:1px solid var(--line)}
 .active-name{font-size:11px;color:var(--a);margin:0;padding:7px 10px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.active-name.away{color:var(--b)}
+.active-name.away{color:var(--b);text-align:right}
 .active-group th{text-align:left;padding:4px 10px;color:var(--mute);font-weight:700;font-size:10px;border-top:1px solid var(--line)}
 .active-none{margin:0;padding:7px 10px 10px;color:var(--mute);font-size:11px}
+.active-side[data-node="away"] :is(.active-group th,.active-none){text-align:right}
+#view .tw .active-side[data-node="away"] .dt.single{text-align:right}
 .active-player td{background:transparent;box-shadow:none}
 .mobile-score{display:none}
 @media(max-width:760px){
@@ -2200,7 +2202,8 @@ header .ctl :is(#setb,#layoutb) .ui-icon{width:17px;height:17px}
 .score-play-detail small{color:var(--mute)}
 @media(max-width:760px){
   #view .tw td.g-up .pm>.player-game{display:inline;min-width:0}
-  #view .tw .active-lineup td.n{padding-inline-end:4px}
+  #view .tw .active-lineup td.n:not(.nl){padding-inline-end:4px}
+  #view .tw .active-lineup td.nl{padding-inline-start:4px}
   #view .tw .active-lineup .avw.xp{margin-top:0}
   #view .tw .active-lineup .avw.xp>*{display:block}
   .mobile-score-summary{font-size:11px}
@@ -2388,11 +2391,11 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 .scorer-track{grid-area:track;display:flex;align-items:center;gap:3px;min-width:0}
 .scorer-track .rep.cp{margin:0}
 .scorer-field{flex:1;min-width:0;padding:3px 7px;border:1px solid var(--wm-hairline);border-radius:5px;color:color-mix(in srgb,var(--ink) 62%,var(--s1));background:color-mix(in srgb,var(--s1) 90%,var(--pos));box-shadow:inset 5px 0 color-mix(in srgb,var(--a) 22%,transparent),inset -5px 0 color-mix(in srgb,var(--b) 22%,transparent)}
-.scorer-markings{position:relative;height:calc(var(--field-lanes) * 14px);min-height:18px;background:repeating-linear-gradient(90deg,var(--wm-hairline) 0 1px,transparent 1px 12.5%)}
-.scorer-markings::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed var(--wm-hairline);pointer-events:none}
-.scorer-marker{position:absolute;top:calc((100% - var(--field-lanes) * 14px) / 2 + var(--lane) * 14px);left:var(--score-x);transform:translateX(-50%);display:grid;place-items:center;width:min(14px,10%);height:14px;padding:0;border:0;border-radius:3px;background:none;color:inherit;cursor:help}
-.scorer-marker::after{content:"";width:2px;height:10px;border-radius:1px;background:currentColor}
-.scorer-marker:hover,.scorer-marker:focus-visible{z-index:1;color:var(--ink);background:var(--s2)}
+.scorer-markings{--field-stroke:2px;position:relative;height:calc(var(--field-lanes) * 14px);min-height:18px;background:repeating-linear-gradient(90deg,var(--wm-hairline) 0 var(--field-stroke),transparent var(--field-stroke) 12.5%)}
+.scorer-markings::before{content:"";position:absolute;inset:50% 0 auto;border-top:var(--field-stroke) dashed var(--wm-hairline);pointer-events:none}
+.scorer-marker{position:absolute;top:calc((100% - var(--field-lanes) * 14px) / 2 + var(--lane) * 14px);left:var(--score-x);transform:translateX(-50%);display:grid;place-items:center;width:min(14px,var(--marker-gap));height:14px;padding:0;border:0;border-radius:3px;background:none;color:inherit;cursor:help}
+.scorer-marker::after{content:"";width:var(--field-stroke);height:10px;border-radius:1px;background:currentColor}
+.scorer-marker:hover,.scorer-marker:focus-visible{z-index:1;color:var(--ink)}
 .scorer-marker.mine{color:var(--a)}
 .scorer-empty{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;font-size:11px;color:var(--mute)}
 @media(max-width:760px){
@@ -2439,7 +2442,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.3</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.4</span></div>
   </div>
 </header>
 <main>
@@ -2465,7 +2468,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.3";
+const WM_VERSION="2.6.4";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -3140,10 +3143,12 @@ function activeLineupHTML(lg,data,name,right){
   const upcoming=active.filter(r=>gcls(r.p)!=="g-live").sort((x,y)=>kick(x)-kick(y));
   const group=(key,label,rows)=>rows.length?`<tbody data-node="${key}"><tr class="active-group"><th scope="rowgroup" colspan="3">${label}</th></tr>${rows.map(r=>{
     const id="active-"+(right?"b-":"a-")+r.key,open=!!lg.openRows?.[id];
-    return `<tr class="active-player${open?" open":""}" data-k="${esc(id)}">${pcell(r,false,null,r.p.pos)}${ncell(lg,r,false)}<td class="active-detail">${detailToggle(id,r.p.pos,open,r.p.name)}</td></tr>${detailRow(lg,id,open,3,r)}`
+    const player=pcell(r,right,null,r.p.pos),points=ncell(lg,r,right);
+    const position=`<td class="active-detail">${detailToggle(id,r.p.pos,open,r.p.name)}</td>`;
+    return `<tr class="active-player${open?" open":""}" data-k="${esc(id)}">${right?position+points+player:player+points+position}</tr>${detailRow(lg,id,open,3,r)}`
   }).join("")}</tbody>`:"";
   const heading=`<h3 class="active-name${right?" away":""}" title="${esc(name)}">${esc(name)}</h3>`;
-  return `<section class="active-side" data-node="${right?"away":"home"}">${heading}${active.length?`<table aria-label="${esc(name)} active starters"><colgroup><col><col class="cn"><col class="cp"></colgroup>${group("live","Live",live)}${group("next",S.okGames?"Up next":"Status pending",upcoming)}</table>`:'<p class="active-none">No starters left</p>'}</section>`
+  return `<section class="active-side" data-node="${right?"away":"home"}">${heading}${active.length?`<table aria-label="${esc(name)} active starters"><colgroup>${right?'<col class="cp"><col class="cn"><col>':'<col><col class="cn"><col class="cp">'}</colgroup>${group("live","Live",live)}${group("next",S.okGames?"Up next":"Status pending",upcoming)}</table>`:'<p class="active-none">No starters left</p>'}</section>`
 }
 function observedDrivePlays(current,previous,now){
   current.observedAt=now;
@@ -3486,6 +3491,25 @@ function playTimeline(lg,A,B){
   };
   return `<!--M:plays--><div class="card timeline${count?"":" plays-empty"}"><button type="button" class="timeline-toggle" data-action="plays" aria-expanded="${!!open}"${count?"":" disabled"}><span>${UI_PLAYS} Plays</span><span class="timeline-count" aria-label="${count} plays">${count}<span class="timeline-chevron" aria-hidden="true">⌄</span></span></button>${anchor>0?`<button type="button" class="timeline-new" data-play-new>↑ ${anchor} new</button>`:""}${count?`<ol class="timeline-list${open?" expanded":""}">${visible.map(play).join("")}</ol>`:""}</div>`
 }
+function spaceScorerMarkers(row,gap){
+  // Spread only overlapping ticks. Center each cluster on its projections when the field edges allow it.
+  const blocks=[];
+  row.forEach((marker,i)=>{
+    blocks.push({start:i,count:1,sum:marker.x-i*gap});
+    while(blocks.length>1){
+      const last=blocks.at(-1),prev=blocks.at(-2);
+      if(prev.sum/prev.count<=last.sum/last.count)break;
+      prev.sum+=last.sum;
+      prev.count+=last.count;
+      blocks.pop()
+    }
+  });
+  const end=Math.max(0,100-gap*(row.length-1));
+  for(const {start,count,sum} of blocks){
+    const center=Math.max(0,Math.min(end,sum/count));
+    for(let i=start;i<start+count;i++)row[i].x=center+i*gap
+  }
+}
 function projectedScorers(lg,matchups,sideOf){
   if(matchups.length<2)return "";
   const report='<button type="button" class="rep cp" title="Copy the weekly low → high report" aria-label="Copy the weekly low → high report">📋</button>';
@@ -3502,17 +3526,24 @@ function projectedScorers(lg,matchups,sideOf){
     const cushion=tied?"= 0.00":isHigh?`${gap} ↑`:`↓ ${gap}`;
     return `<button type="button" class="scorer-side ${isHigh?"high":"low"}" data-r="${esc(scorer.rid)}" title="${esc(t.name+" · "+comparison)}" aria-label="${esc(`${label}: ${t.name}, ${f2(scorer.score)} points. ${comparison}. Open matchup.`)}"><span class="pc${isHigh?" rv":""}">${teamCrest(t)}<span class="px"><span class="pn"><b class="nm">${esc(t.name)}</b></span><span class="pm">${label}</span></span></span><span class="scorer-total"><strong>${f2(scorer.score)}</strong><small aria-hidden="true">${cushion}</small></span></button>`
   };
-  const lanes=[];
-  const markers=order.slice(1,-1).map(scorer=>{
+  const lanes=[[],[]],preferredGap=7;
+  const positions=order.filter((scorer,i)=>(i>0&&i<order.length-1)||scorer.rid===lg.mineRid).map(scorer=>{
     const x=range?(scorer.score-low.score)/range*100:50;
-    // Preserve the projection's exact x position, even when nearby teams need separate rows.
-    let lane=lanes.findIndex(previous=>x-previous>=10);
-    if(lane<0)lane=lanes.length;
-    lanes[lane]=x;
-    const label=`${team(lg,scorer.rid).name} · ${f2(scorer.score)} projected pts`;
+    const first=lanes[0].at(-1)?.x??-Infinity,second=lanes[1].at(-1)?.x??-Infinity;
+    const firstLessCrowded=first<second||(first===second&&lanes[0].length<=lanes[1].length);
+    const lane=x-first>=preferredGap||firstLessCrowded?0:1;
+    const marker={scorer,x,lane};
+    lanes[lane].push(marker);
+    return marker
+  });
+  const gap=Math.min(preferredGap,100/Math.max(1,lanes[0].length-1,lanes[1].length-1));
+  lanes.forEach(row=>spaceScorerMarkers(row,gap));
+  const markers=positions.map(({scorer,x,lane})=>{
+    const name=team(lg,scorer.rid).name;
+    const label=`${name} · ${f2(scorer.score)} projected pts`;
     return `<button type="button" class="scorer-marker${scorer.rid===lg.mineRid?" mine":""}" data-node="scorer-${esc(scorer.rid)}" style="--score-x:${x.toFixed(3)}%;--lane:${lane}" data-tip="${esc(label)}" aria-label="${esc(label)}"></button>`
   }).join("");
-  const field=`<div class="scorer-field" role="group" aria-label="Projected score distribution" style="--field-lanes:${lanes.length}"><div class="scorer-markings">${markers}</div></div>`;
+  const field=`<div class="scorer-field" role="group" aria-label="Projected score distribution" style="--field-lanes:${lanes[1].length?2:1};--marker-gap:${gap}%"><div class="scorer-markings">${markers}</div></div>`;
   return `<div class="card scorer-meter" role="group" aria-label="Projected scorers">${extreme(low,order[1],false)}<div class="scorer-track">${field}${report}</div>${extreme(high,order.at(-2),true)}</div>`
 }
 function render(lg){
