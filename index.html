@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.4">
+<meta name="wingman-release" content="2.6.5">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2173,9 +2173,9 @@ header .ctl :is(#setb,#layoutb) .ui-icon{width:17px;height:17px}
 .timeline-toggle:disabled .timeline-chevron{visibility:hidden}
 .timeline-chevron{font-size:14px;line-height:1}
 .timeline-toggle[aria-expanded=true] .timeline-chevron{transform:rotate(180deg)}
-.timeline-list{list-style:none;margin:0;padding:0;min-width:0}
-.timeline-list.expanded{max-height:220px;overflow:auto;overscroll-behavior:contain}
-.timeline-play{--play-side:var(--wm-side-you);display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(0,1.45fr) max-content;align-items:center;gap:var(--wm-space-2);min-height:30px;padding:var(--wm-space-1) var(--wm-space-2);border-inline-start:3px solid var(--play-side);border-top:1px solid var(--wm-border);font-size:11px}
+.timeline-list{--play-row-height:30px;list-style:none;margin:0;padding:0;min-width:0}
+.timeline-list.expanded{max-height:calc(3 * var(--play-row-height));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.timeline-play{--play-side:var(--wm-side-you);display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(0,1.45fr) max-content;align-items:center;gap:var(--wm-space-2);height:var(--play-row-height);padding:var(--wm-space-1) var(--wm-space-2);white-space:nowrap;border-inline-start:3px solid var(--play-side);border-top:1px solid var(--wm-border);font-size:11px}
 .timeline-play.away{--play-side:var(--wm-side-opponent)}
 .timeline-play time,.timeline-description{color:var(--wm-text-secondary)}
 .timeline-play .timeline-player,.timeline-description{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2442,7 +2442,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.4</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.5</span></div>
   </div>
 </header>
 <main>
@@ -2468,7 +2468,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.4";
+const WM_VERSION="2.6.5";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -3481,7 +3481,7 @@ function playReveal(lg,entry){
   return `<span>${esc(play.text+spot)}</span>${driveResult}<div class="gd-links" aria-label="Estimated play points by league">${effects.join("")}</div>`
 }
 function playTimeline(lg,A,B){
-  const rows=lg.log.filter(e=>e.rid===A.roster_id||e.rid===B?.roster_id).slice(0,60);
+  const rows=lg.log.filter(e=>e.rid===A.roster_id||e.rid===B?.roster_id);
   const open=lg.playsOpen&&rows.length>0,count=rows.length,anchor=open&&lg.playAnchor?rows.findIndex(e=>timelineKey(e)===lg.playAnchor):0;
   const visible=open?rows.slice(Math.max(anchor,0)):rows.slice(0,1);
   const play=e=>{
