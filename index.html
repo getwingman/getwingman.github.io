@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.5">
+<meta name="wingman-release" content="2.6.6">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2000,11 +2000,11 @@ html[data-theme=light] .pm .pg.pg-touchdown {
 .setp .labc:has(#labplay){position:relative;isolation:isolate}
 .lg .tw tr.pr td.g-live:not(.g-rz),.lg .tw tr.pr td.g-up,.lg .tw tr.pr td.g-final,.lg .tw tr.pr td.g-bye{background-color:transparent}
 .lineup-empty{padding:14px;color:var(--mute);text-align:center}
-.lg{--lineup-inset:12px}
+.lg{--lineup-inset:12px;--matchup-rail-width:6px}
 .lg .tw td[data-pid]{position:relative;padding-left:var(--lineup-inset)}
 .lg .tw td.r[data-pid]{padding-left:5px;padding-right:var(--lineup-inset)}
 .lg .tw td[data-pid]{box-shadow:none}
-.lg .tw td[data-pid]::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--game-rail,transparent);pointer-events:none}
+.lg .tw td[data-pid]::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--matchup-rail-width);background:var(--game-rail,transparent);pointer-events:none}
 .lg .tw td.r[data-pid]::after{left:auto;right:0}
 .lg .tw td.g-up{--game-rail:var(--up)}.lg .tw td.g-live{--game-rail:var(--live)}
 @media(max-width:760px){
@@ -2175,7 +2175,7 @@ header .ctl :is(#setb,#layoutb) .ui-icon{width:17px;height:17px}
 .timeline-toggle[aria-expanded=true] .timeline-chevron{transform:rotate(180deg)}
 .timeline-list{--play-row-height:30px;list-style:none;margin:0;padding:0;min-width:0}
 .timeline-list.expanded{max-height:calc(3 * var(--play-row-height));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
-.timeline-play{--play-side:var(--wm-side-you);display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(0,1.45fr) max-content;align-items:center;gap:var(--wm-space-2);height:var(--play-row-height);padding:var(--wm-space-1) var(--wm-space-2);white-space:nowrap;border-inline-start:3px solid var(--play-side);border-top:1px solid var(--wm-border);font-size:11px}
+.timeline-play{--play-side:var(--wm-side-you);display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(0,1.45fr) max-content;align-items:center;gap:var(--wm-space-2);height:var(--play-row-height);padding:var(--wm-space-1) var(--wm-space-2);white-space:nowrap;border-inline-start:var(--matchup-rail-width) solid var(--play-side);border-top:1px solid var(--wm-border);font-size:11px}
 .timeline-play.away{--play-side:var(--wm-side-opponent)}
 .timeline-play time,.timeline-description{color:var(--wm-text-secondary)}
 .timeline-play .timeline-player,.timeline-description{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2442,7 +2442,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.5</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.6</span></div>
   </div>
 </header>
 <main>
@@ -2468,7 +2468,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.5";
+const WM_VERSION="2.6.6";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2562,8 +2562,8 @@ function soundSwitch(on){
   updSnd();
 }
 const sounds={score:()=>notes([[660,0],[880,.09]],"sine",.16,.12),big:()=>notes([[523,0],[784,.05],[1047,.1],[1568,.16]],"sine",.32,.14),ms:()=>notes([[1047,0],[1319,.1],[1568,.2],[2093,.32]],"sine",.28,.22),boom:()=>notes([[147,0],[294,.08],[440,.16]],"triangle",.45,.25),win:()=>notes([[523,0],[659,.12],[784,.24],[1047,.4]],"triangle",.45,.3),loss:()=>notes([[294,0],[247,.2],[196,.4]],"triangle",.4,.35),td:()=>notes([[523,0],[659,.12],[784,.24],[1047,.36],[784,.54],[1047,.66]],"triangle",.5,.2),rz:()=>notes([[880,0],[1175,.14]],"sine",.4,.25),
-  good:()=>notes([[660,0],[880,.12]],"sine",.35,.2),bad:()=>notes([[330,0],[247,.14]],"triangle",.4,.25),warn:()=>notes([[392,0],[330,.14]],"triangle",.3,.2),info:()=>notes([[784,0]],"sine",.22,.12),status:()=>notes([[523,0],[440,.13]],"sine",.28,.18)};
-const TACC={score:"green",status:"amber",td:"gold",boom:"gold",win:"gold",good:"green",bad:"red",loss:"red",warn:"amber",rz:"red",info:"cyan",big:"cyan",ms:"purple"},TPRI={score:0,status:1,td:3,win:3,boom:2,bad:2,rz:2,loss:2,good:1,big:1,ms:1,warn:1,info:0};
+  otd:()=>notes([[392,0],[311,.14],[196,.30]],"triangle",.42,.28),good:()=>notes([[660,0],[880,.12]],"sine",.35,.2),bad:()=>notes([[330,0],[247,.14]],"triangle",.4,.25),warn:()=>notes([[392,0],[330,.14]],"triangle",.3,.2),info:()=>notes([[784,0]],"sine",.22,.12),status:()=>notes([[523,0],[440,.13]],"sine",.28,.18)};
+const TACC={score:"green",status:"amber",td:"gold",otd:"red",boom:"gold",win:"gold",good:"green",bad:"red",loss:"red",warn:"amber",rz:"red",info:"cyan",big:"cyan",ms:"purple"},TPRI={score:0,status:1,td:3,otd:3,win:3,boom:2,bad:2,rz:2,loss:2,good:1,big:1,ms:1,warn:1,info:0};
 /* split "title · sub" on separators outside HTML tags (a tag's title attribute may contain " · ") */
 function splitDot(t){const out=[];let d=0,cur="";for(let i=0;i<t.length;i++){const c=t[i];if(c==="<")d++;else if(c===">")d=Math.max(0,d-1);
   if(!d&&t.startsWith(" · ",i)){out.push(cur);cur="";i+=2;continue}cur+=c}out.push(cur);return out}
@@ -4096,9 +4096,9 @@ function labTargets(k){
   return st().filter(td=>/^(QB|RB|WR|TE)$/.test(td.dataset.pos));
 }
 function labMsg(k){const lg=labLg(),sc=lg?lg.sc:{},P=x=>{const v=calcPts(x,sc);return v?`${v>0?"+":"−"}${f2(Math.abs(v))}`:"—"};
-  return({td:["td",`🏈 TD · QB ${P({pass_td:1})} · RB ${P({rush_td:1})} · WR/TE ${P({rec_td:1})}`],otd:["warn",`😬 Opponent TD ${P({rec_td:1})}`],fg:["good",`ⵖ 42-yd FG ${P(fgStats(42,sc))}`],fg50:["boom",`ⵖ 54-yd FG ${P(fgStats(54,sc))}`],
+  return({td:["td",`🏈 TD · QB ${P({pass_td:1})} · RB ${P({rush_td:1})} · WR/TE ${P({rec_td:1})}`],otd:["otd",`😬 Opponent TD ${P({rec_td:1})}`],fg:["good",`ⵖ 42-yd FG ${P(fgStats(42,sc))}`],fg50:["boom",`ⵖ 54-yd FG ${P(fgStats(54,sc))}`],
     dtd:["td",`🏈 D/ST TD ${P({def_td:1})}`],sack:["good",`💥 Sack ${P({sack:1})}`],int:["good",`🙌 INT ${P({int:1})}`],fr:["good",`🔁 Fumble recovery ${P({fum_rec:1})}`],safe:["good",`🛡 Safety ${P({safe:1})}`],blk:["good",`✋ Blocked kick ${P({blk_kick:1})}`],
-    rz:["rz","🚨 Red zone"],live:["info","🟢 Kickoff"],lead:["bad","🔄 Opponent takes lead"],comeback:["good","🔄 You take the lead"],hi:["td","🔥 League high"],lo:["warn","🧊 League low"],regret:["warn","↑ Bench regret"],upset:["warn","⚠️ Upset alert"],
+    rz:["rz","🚨 Red zone"],live:["info","🟢 Kickoff"],lead:["bad","🔄 Opponent takes lead"],comeback:["good","🔄 You take the lead"],hi:["ms","🔥 League high"],lo:["warn","🧊 League low"],regret:["warn","↑ Bench regret"],upset:["warn","⚠️ Upset alert"],
     q:["status","🩺 Questionable"],out:["bad","⛔ Out"],inj:["status","🩺 Injury update"],win:["win","🏆 Win"],loss:["loss","Final · loss"],upwin:["win","🎉 Upset win"]})[k]}
 function labRun(k){
   const targets=labTargets(k).filter(target=>target.getClientRects().length);
@@ -7341,6 +7341,7 @@ function gameDayMatchups(){
 function gameDayImpact(m,me,op){
   return {lg:m.lg.id,name:shortName(m.lg.league.name),me:r2(me),op:r2(op),mid:m.A.matchup_id}
 }
+const GAME_DAY_TD_STAT={pass:"pass_td",rec:"rec_td",run:"rush_td",dint:"def_td",dfr:"def_td"};
 function gameDayEvents(matches,now){
   const games=new Map();
   for(const m of matches){
@@ -7368,13 +7369,22 @@ function gameDayEvents(matches,now){
       const late=p.per>=4&&clockSec(p.clk)<=300,yd=Math.abs(p.yd||0);
       if(!pulse&&!(yd>=30||late&&yd>=15))continue;
       const participants=p.players.filter(x=>ids.has(x.id));
+      const touchdown=p.td?{mine:false,opp:false,net:0}:null;
       const impacts=matches.flatMap(m=>{
         let me=0,op=0;
         for(const x of participants){
-          if(!m.mine.has(x.id)&&!m.opp.has(x.id))continue;
+          const mine=m.mine.has(x.id),opp=m.opp.has(x.id);
+          if(!mine&&!opp)continue;
           const points=rpPts(m.lg,p,x);
-          if(m.mine.has(x.id))me+=points;
-          if(m.opp.has(x.id))op+=points
+          if(mine)me+=points;
+          if(opp)op+=points;
+          // A pick-six is a touchdown, but the quarterback who threw it did not score it.
+          const tdStat=touchdown&&GAME_DAY_TD_STAT[x.role];
+          if(tdStat&&rpStats(p,x.role)[tdStat]){
+            touchdown.mine||=mine;
+            touchdown.opp||=opp;
+            touchdown.net+=(Number(mine)-Number(opp))*calcPts({[tdStat]:1},m.lg.sc)
+          }
         }
         if(!me&&!op)return [];
         if(!pulse&&yd<30&&(!S.okProj||m.wp<.2||m.wp>.8||Math.abs(wpPair(m.a,m.b,me,op)-m.wp)<.07))return [];
@@ -7384,7 +7394,7 @@ function gameDayEvents(matches,now){
       const scorer=participants.find(x=>p.td&&/^(rec|run|dint|dfr)$/.test(x.role))||participants.find(x=>x.role!=="tgt")||participants[0];
       const name=scorer?pinfo(scorer.id).name:"",kind=pulse||"big";
       entries.push({id:p.key,kind,t:timed?p.t:now,live:recent||!timed&&!!prev,label:kind==="td"?"Touchdown":kind==="turnover"?p.int?"Interception":p.fumLost?"Fumble recovery":"Safety":kind==="fg"?"Field goal":"Big play",
-        name,eid,detail:p.text,impacts,missed:!!missed})
+        name,eid,detail:p.text,impacts,touchdown,missed:!!missed})
     }
     GD.games.set(eid,{keys:seen,seq:plays.at(-1)?.seq??prev?.seq??-1})
   }
@@ -7437,6 +7447,19 @@ function gameDayAway(){
 function gameDayDismissCatchup(){
   GD.from=Date.now();GD.away=false;GD.catchup=[];saveGameDay();renderGameDay()
 }
+function gameDayAlertSound(entry){
+  if(entry.kind==="td"){
+    const credit=entry.touchdown;
+    if(credit?.mine&&credit.opp){
+      const net=r2(credit.net);
+      return net>0?"td":net<0?"otd":"info"
+    }
+    if(credit?.mine)return "td";
+    if(credit?.opp)return "otd";
+    return entry.impacts.some(impact=>impact.me<impact.op)?"bad":"info"
+  }
+  return {final:entry.name==="You won"?"win":"info",lead:"big",turnover:"bad",fg:"good",big:"big"}[entry.kind]
+}
 function advanceGameDayAlert(now,dismiss=false){
   if(GD.active&&!dismiss&&GD.until>now&&S.week===S.nflWeek)return;
   const changed=!!GD.active;
@@ -7451,7 +7474,7 @@ function advanceGameDayAlert(now,dismiss=false){
     GD.until=now+(GD.active.kind==="td"?6200:4800);
     clearTimeout(GD.timer);GD.timer=setTimeout(()=>advanceGameDayAlert(Date.now()),GD.until-now+30);
     S.dirty=true;
-    const sound={td:"td",final:GD.active.name==="You won"?"win":"info",lead:"big",turnover:"bad",fg:"good",big:"big"}[GD.active.kind];
+    const sound=gameDayAlertSound(GD.active);
     if(sound&&(S.tab!=="g"||!GD.pin||GD.audio!=="pin"||!Object.values(S.games).some(g=>g.eid===GD.pin&&g.state!=="post")||GD.active.eid===GD.pin))(sounds[sound]||sounds.info)()
   }
   if(changed||GD.active){
