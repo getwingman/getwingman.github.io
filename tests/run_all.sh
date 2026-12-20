@@ -18,6 +18,7 @@ run "header states, WP history, stable odds" python3 t82.py file://$H $O
 run "refresh cadence, backoff, errors, calibration" python3 t83.py file://$H $O
 run "scoring, exposure, import matching" python3 t84.py file://$H $O
 run "mobile: desktop parity, light, storage, polling, onboarding" python3 t72.py file://$H file://${BASE:-$H} $O
+run "mobile Survivor week menu" python3 tab_styles.py file://$H
 run "new sheet layouts: Survivor Config/Entries/Picks/Results, Pick'em WM_*" python3 t90.py file://$H $O
 run "ideal lineup (secret view)" python3 t91.py file://$H $O
 run "touch interactions" python3 t70.py file://$H
