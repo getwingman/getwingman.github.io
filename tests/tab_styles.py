@@ -2,6 +2,7 @@
 import json
 import sys
 from datetime import datetime
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -19,6 +20,8 @@ def survivor_page(browser, url, width):
     mobile = width < 760
     page = browser.new_page(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile)
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("file:", "data:")) else mock.handle(r))
+    image_fixture = Path(__file__).resolve().parents[1] / "favicon-32x32.png"
+    page.route("**/images/team_logos/nfl/*.png", lambda r: r.fulfill(path=image_fixture, content_type="image/png"))
     page.add_init_script(f"localStorage.setItem('lm_conns', {json.dumps(json.dumps([connection]))})")
     page.goto(url)
     return page
@@ -73,13 +76,20 @@ def test_survivor_layout(browser, url, width):
     expect(main.locator(".sv-wire-options")).to_contain_text("Jaguars")
     assert main.locator(".mod").evaluate_all("els => els.slice(0, 5).map(el => el.dataset.m)") == ["overview", "entries", "pool", "exposure", "stand"]
     entries = main.locator('[data-m="entries"]')
+    pool = main.locator('[data-m="pool"]')
+    entries_box, pool_box = entries.bounding_box(), pool.bounding_box()
+    if width >= 1080:
+        assert entries_box["y"] == pool_box["y"] and entries_box["x"] + entries_box["width"] < pool_box["x"]
+    else:
+        assert entries_box["y"] + entries_box["height"] < pool_box["y"]
     expect(entries).to_contain_text("Live · Trailing")
     expect(entries).to_contain_text("10–14")
     expect(entries).to_contain_text("Advanced")
     expect(main.locator('[data-m="pool"]')).to_contain_text("1 all season")
     games = main.locator('[data-m="exposure"]')
     live_game = games.locator('[data-state="live"]').first
-    live_game.get_by_text("See who picked each team").click()
+    expect(live_game.get_by_role("img", name="Ravens 1 pick, Bengals 1 pick")).to_be_visible()
+    live_game.get_by_text("View picks").click()
     expect(live_game).to_contain_text("Our Group · Entry A")
     expect(live_game).to_contain_text("Third Group · Entry F")
     page.clock.set_fixed_time(datetime.fromisoformat("2026-11-06T01:01:00+00:00"))
@@ -102,6 +112,17 @@ def test_survivor_layout(browser, url, width):
     expect(entries).to_contain_text("Missed pick")
     expect(entries).to_contain_text("Eliminated")
     expect(main.locator('[data-m="pool"]')).to_contain_text("3 all season")
+    page.evaluate('''() => {
+        SV.week = S.nflWeek = S.dispWeek = 2;
+        SV.lanes.find(l => l.let === "C").p[1] = "Jaguars";
+        SV.res[2] = {Jaguars: {st:"pre",oppN:"Titans",home:true,date:"2026-11-15T21:00:00Z"}};
+        svRender();
+    }''')
+    history = entries.get_by_role("list", name="Teams used")
+    logo = history.get_by_role("img", name="Packers · Week 1")
+    expect(logo).to_be_visible()
+    expect(logo.locator("img")).to_have_attribute("src", "https://sleepercdn.com/images/team_logos/nfl/gb.png")
+    expect(history).not_to_contain_text("Packers")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert not errors, errors
     page.close()

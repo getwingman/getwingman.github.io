@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.8">
+<meta name="wingman-release" content="2.6.9">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2325,31 +2325,91 @@ body:has(#gameday:not([hidden])) header #layoutb{display:none}
 .sv-wire-body{display:grid;gap:var(--wm-space-2);padding:var(--wm-space-2) var(--wm-space-3)}
 .sv-wire-body h2,.sv-wire-body p{margin:0}
 .sv-wire-body h2{font-size:14px}
+#surv .svh:is([data-k="entries"],[data-k="pool"],[data-k="exposure"],[data-k="stand"],[data-k="elim"]){height:auto;min-height:35px;border-bottom-color:var(--wm-hairline);font-size:13px}
 .sv-wire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:var(--wm-space-2)}
-.sv-wire-card{min-width:0;padding:var(--wm-space-3);background:var(--s1);border:1px solid var(--line);border-radius:var(--wm-radius)}
-.sv-wire-match{background:var(--wm-matchup-surface)}
-.sv-wire-card[data-state="live"]{border-inline-start:3px solid var(--live)}
-.sv-wire-card[data-state="upcoming"],.sv-wire-deadline{border-inline-start:3px solid var(--up)}
+.sv-wire-card{min-width:0;padding:var(--wm-space-3);background:var(--s1);border:1px solid var(--line);border-radius:var(--wm-card-radius)}
+.sv-wire-match{display:grid;align-content:start;gap:var(--wm-space-2);background:var(--wm-matchup-surface)}
+.sv-wire-match[data-state="live"]{box-shadow:inset 3px 0 var(--live)}
+.sv-wire-match[data-state="upcoming"],.sv-wire-deadline{box-shadow:inset 3px 0 var(--up)}
 .sv-wire-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--wm-space-2);min-width:0}
 .sv-wire-row>*{min-width:0}
 .sv-wire-card small,.sv-wire-meta{color:var(--mute)}
 .sv-wire-body .sv16-nums span{white-space:normal;overflow:visible}
 .sv-wire-live{color:var(--live)}.sv-wire-wait{color:var(--up)}.sv-wire-out{color:var(--neg)}.sv-wire-safe{color:var(--pos)}
-.sv-wire-card details{border-top:1px solid var(--line);margin-top:var(--wm-space-2);padding-top:var(--wm-space-2)}
-.sv-wire-card summary{cursor:pointer;padding-block:3px;color:var(--ink);overflow-wrap:anywhere}
-.sv-wire-card ul{margin:var(--wm-space-1) 0 0;padding-inline-start:20px;overflow-wrap:anywhere}
+.sv-wire-card details{border-top:1px solid var(--wm-hairline);padding-top:var(--wm-space-1)}
+.sv-wire-card summary{cursor:pointer;padding-block:5px;color:var(--ink);overflow-wrap:anywhere}
+.sv-wire-pick-list{margin:var(--wm-space-1) 0 0;padding-inline-start:18px;overflow-wrap:anywhere}
 .sv-wire-game{display:grid;gap:var(--wm-space-1);padding-block:var(--wm-space-1)}
-.sv-wire-score{font:800 21px/1 var(--fnum);font-variant-numeric:tabular-nums}
-.sv-wire-team{display:flex;align-items:center;gap:var(--wm-space-1);overflow-wrap:anywhere}
-.sv-wire-team .tl{margin:0;flex:none;width:20px;height:20px}
-.sv-wire-deadline{padding:var(--wm-space-2) var(--wm-space-3);background:var(--upbg);border-radius:var(--wm-badge-radius)}
-.sv-wire-deadline p{color:var(--mute);margin-top:3px}
+.sv-wire-score{font:800 clamp(23px,4vw,34px)/1 var(--fnum);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sv-wire-team{display:flex;align-items:center;gap:var(--wm-space-1);min-width:0;overflow-wrap:anywhere}
+.sv-wire-team .team-crest{width:26px;height:26px}
+.sv-wire-team .team-crest img,.sv-used .team-crest img{padding:2px}
+.sv-wire-entry{display:inline-flex;align-items:center;gap:var(--wm-space-1);color:var(--mute);font-size:11px;font-weight:700}
+.sv-wire-entry>b{display:grid;place-items:center;min-width:24px;min-height:24px;padding-inline:4px;color:var(--a);background:color-mix(in srgb,var(--a) 14%,var(--s1));border-radius:var(--wm-badge-radius);font-size:12px}
+.sv-wire-entry-label{display:flex;align-items:center;gap:var(--wm-space-2);min-width:0}
+.sv-wire-entry-label .sv-wire-entry{flex:none}
+.sv-wire-entry-label small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-wire-status{display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:11px;font-weight:750}
+.sv-wire-status::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.sv-wire-status.sv-wire-live::before{box-shadow:0 0 6px color-mix(in srgb,var(--live) 65%,transparent)}
+.sv-wire-entry-game{display:grid;grid-template-columns:minmax(0,1fr) minmax(65px,auto) minmax(0,1fr);align-items:center;gap:var(--wm-space-2);padding-block:var(--wm-space-2);border-block-start:1px solid var(--wm-hairline)}
+.sv-wire-entry-game .sv-wire-team{display:grid;justify-items:start;gap:4px;font-size:11px}
+.sv-wire-entry-game .sv-wire-opponent{justify-items:end;text-align:right}
+.sv-wire-entry-game .sv-wire-score .sv-wire-own{color:var(--a)}
+.sv-wire-entry-game .sv-wire-score .sv-wire-other{color:var(--b)}
+.sv-wire-entry-center{display:grid;justify-items:center;gap:4px;text-align:center}
+.sv-wire-entry-center small{font-size:11px}
+.sv-used{display:flex;align-items:center;gap:var(--wm-space-2);min-width:0;padding-block-start:var(--wm-space-1)}
+.sv-used>span{flex:none;color:var(--mute);font-size:10px;font-weight:650}
+.sv-used ul{display:flex;flex-wrap:wrap;gap:4px;min-width:0;list-style:none;margin:0;padding:0}
+.sv-used li{display:flex}
+.sv-used .team-crest{width:21px;height:21px;border-radius:5px;font-size:8px}
+.sv-wire-tile{display:grid;gap:var(--wm-space-2);align-content:start}
+.sv-wire-tile-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wm-space-2);padding-block:var(--wm-space-1)}
+.sv-wire-tile-side{display:grid;gap:var(--wm-space-1);min-width:0}
+.sv-wire-tile-side+ .sv-wire-tile-side{justify-items:end;text-align:right}
+.sv-wire-tile-side+ .sv-wire-tile-side .sv-wire-team{flex-direction:row-reverse}
+.sv-wire-tile-side .sv-wire-score{color:var(--a)}
+.sv-wire-tile-side+ .sv-wire-tile-side .sv-wire-score{color:var(--b)}
+.sv-wire-split,.sv-wire-poolbar{display:flex;overflow:hidden;height:4px;border-radius:8px;background:var(--line)}
+.sv-wire-split{background:var(--b)}
+.sv-wire-split>i{height:100%;background:var(--a)}
+.sv-wire-poolbar{height:7px;margin-top:var(--wm-space-1)}
+.sv-wire-poolbar>i{height:100%;background:var(--a)}
+.sv-wire-poolbar .waiting{background:var(--up)}.sv-wire-poolbar .eliminated{background:var(--neg)}
+.sv-wire-metrics .sv16-nums>div,.sv-wire-metrics .sv16-nums>a{padding:var(--wm-space-2) var(--wm-space-3);background:var(--s1);border:1px solid var(--wm-hairline);border-radius:var(--wm-badge-radius)}
+.sv-wire-metrics .sv16-nums>a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-decoration:none}
+.sv-wire-metrics .sv16-nums>a:hover,.sv-wire-metrics .sv16-nums>a:focus-visible{border-color:var(--neg)}
+.sv-wire-metrics .sv16-nums>a span{font-weight:500;color:var(--mute)}
+.sv-wire-metrics .sv16-nums strong{font-size:clamp(24px,4.5vw,34px)}
+.sv-wire-deadline{display:flex;align-items:center;gap:var(--wm-space-2);padding:var(--wm-space-2) var(--wm-space-3);background:var(--upbg);border-radius:var(--wm-badge-radius)}
+.sv-wire-deadline-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;color:var(--up);background:color-mix(in srgb,var(--up) 13%,var(--s1));border-radius:var(--wm-badge-radius)}
+.sv-wire-deadline-icon .ui-icon{width:17px;height:17px}
+.sv-wire-deadline p{color:var(--mute);margin:3px 0 0}
 .sv-wire-options[open] summary{margin-bottom:var(--wm-space-2)}
 .sv-wire-options .sv16-teamcard{align-items:baseline}
 .sv-wire-field details{background:var(--s1);border:1px solid var(--line);border-radius:var(--wm-badge-radius)}
-.sv-wire-field details>summary{cursor:pointer;padding:var(--wm-space-2) var(--wm-space-3)}
+.sv-wire-field details>summary{cursor:pointer;padding:var(--wm-space-2) var(--wm-space-3);list-style:none}
+.sv-wire-field details>summary::-webkit-details-marker{display:none}
+.sv-wire-field-count{display:inline-flex;align-items:center;gap:var(--wm-space-1);color:var(--mute);font-size:11px}
+.sv-wire-field-count>b{font:800 18px/1 var(--fnum);color:var(--a)}
+.sv-wire-field-count::after{content:"⌄";margin-inline-start:4px;color:var(--mute)}
+.sv-wire-field details[open] .sv-wire-field-count::after{transform:rotate(180deg)}
 .sv-wire-field .sve-entry{overflow-wrap:anywhere}
 .sv-wire-field .sve-entry:first-of-type{border-top:1px solid var(--line)}
+.sv-wire-field .sv-used{grid-column:1/-1}
+.sv-wire-field-search{margin:0}
+.sv-wire-field-search input{width:100%}
+@media(min-width:1080px){
+  body:not(.layout-editing) #surv .svmods:has(>.mod[data-m="entries"]+.mod[data-m="pool"]){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  body:not(.layout-editing) #surv .svmods>.mod[data-m="entries"]:has(+.mod[data-m="pool"]){grid-column:1}
+  body:not(.layout-editing) #surv .svmods>.mod[data-m="entries"]+.mod[data-m="pool"]{grid-column:2}
+  body:not(.layout-editing) #surv .mod[data-m="entries"]+.mod[data-m="pool"] .sv16-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.layout-editing) #surv .svmods>.mod[data-m="exposure"]:has(+.mod[data-m="stand"]){grid-column:1}
+  body:not(.layout-editing) #surv .svmods>.mod[data-m="exposure"]+.mod[data-m="stand"]{grid-column:2}
+  body:not(.layout-editing) #surv .svmods>.mod[data-m="exposure"]+.mod[data-m="stand"] .sv-wire-field{max-height:min(59vh,525px);overflow:auto}
+  #surv .mod[data-m="exposure"] .sv-wire-grid{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+}
 @media(max-width:460px){.sv-wire-body{padding-inline:var(--wm-space-2)}.sv-wire-row{flex-wrap:wrap}.sv-wire-card summary,.sv-wire-field details>summary{min-height:36px}}
 #view .match-hero .crest-name{display:flex;align-items:center;gap:7px;min-width:0;overflow:visible}
 #view .match-hero .crest-name .tnm,#view .match-hero .crest-name .onm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2495,7 +2555,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.8</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.9</span></div>
   </div>
 </header>
 <main>
@@ -2521,7 +2581,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.8";
+const WM_VERSION="2.6.9";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -3281,8 +3341,8 @@ function scoreboardPlay(lg,recent,ta,tb){
   });
   return `<button type="button" class="score-play${side}" data-node="recent-${esc(play.key)}" data-play-until="${until}" data-flt="play-${esc(lg.id)}-${esc(play.key)}" aria-label="${esc(p.name+" · "+label+(pts?" · "+sg(pts)+" fantasy points":"")+" · Play details")}">${avatarHtml(p)}<span class="score-play-copy"><b>${esc(p.name)}</b><small>${esc(label)}${ptsLine}</small></span><span class="tip" aria-hidden="true"><span class="score-play-detail"><b>${esc(play.text)}</b>${game?`<small>${esc(game)}</small>`:""}${results.map(line=>`<span>${esc(line)}</span>`).join("")}</span></span></button>`
 }
-function teamCrest(t){
-  const mark='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 20 6v5c0 4-3 7-8 10-5-3-8-6-8-10V6l8-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/></svg>';
+function teamCrest(t,initials=""){
+  const mark=initials?`<b>${esc(initials)}</b>`:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 20 6v5c0 4-3 7-8 10-5-3-8-6-8-10V6l8-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/></svg>';
   return `<span class="team-crest" aria-hidden="true">${mark}${t?.art?`<img src="${esc(t.art)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>`
 }
 function nextStarter(rows){
@@ -5477,18 +5537,17 @@ function svElimHtml(w,data){
       '</small></span><span class="sve-count">'+entries.length+' '+(entries.length===1?"entry":"entries")+
       '</span><span class="sve-arrow">⌄</span></summary><div class="sve-entries">'+entries.map(entry).join("")+'</div></details>';
   }).join("");
-  const empty=all.length?"No entries match your search or team filter.":"No confirmed eliminations yet. A team trailing during a live game is not eliminated until final.";
+  const empty=all.length?"No entries match your search or team filter.":"No confirmed eliminations yet.";
   const chips=counts.map(([t,n])=>'<button class="sve-filter'+(team===t?' on':'')+'" type="button" data-sve-team="'+esc(t)+'" aria-pressed="'+(team===t)+'">'+(t.startsWith("__")?'⚠':svLogo(w,t))+'<b>'+esc(t==="__missed"?"No pick":t==="__other"?"Other":t)+'</b><span>'+n+'</span></button>').join("");
   const riskHtml=data.risk.length?'<details class="sve-risk" '+(SV.elimRiskOpen?'open':'')+'><summary>⚠ '+data.risk.length+' still trailing (not eliminated)</summary><div class="sve-risk-list">'+data.risk.map(x=>'<div><b>'+esc(x.l.who)+'</b><small>Entry '+esc(x.l.let)+'</small><span>'+x.ps.map(t=>svLogo(w,t)+esc(t)).join(' · ')+'</span></div>').join('')+'</div></details>':'';
   return'<div class="sve-wrap" id="svelim"><div class="sve-intro"><div><strong>'+all.length+
     '</strong><span>confirmed eliminated in Week '+w+'</span></div>'+
-    (data.risk.length?'<span class="sve-at-risk"><strong>'+data.risk.length+'</strong> currently trailing · not yet out</span>':
-    '<span class="sve-at-risk">Only final outcomes count as eliminated</span>')+'</div>'+
+    (data.risk.length?'<span class="sve-at-risk"><strong>'+data.risk.length+'</strong> trailing live</span>':'')+'</div>'+
     (all.length?'<div class="sve-breakdown"><b>Eliminated by</b><div class="sve-filters">'+chips+'</div></div>':'')+
     (all.length?'<label class="sve-search"><span>Find a participant or team</span><input id="svelq" type="search" autocomplete="off" placeholder="Search name, lane, team…" value="'+esc(SV.elimQ||"")+'"></label>':"")+
     (team?'<button type="button" class="rep sve-clear" id="sve-clear">Clear filter ×</button>':'')+
     (ordered.length?'<div class="sve-groups">'+groupsHtml+'</div>':'<div class="sve-empty">'+empty+'</div>')+riskHtml+
-    '<p class="sve-note">One entry counted once, including multi-pick weeks. Every picked team is shown; ✕ marks a losing pick. Missed selections are separate. Live trailing entries are not confirmed losses.</p></div>';
+    (all.some(x=>x.ps.length>1)?'<p class="sve-note">Each entry counts once. ✕ marks a losing pick.</p>':'')+'</div>';
 }
 function svBeforeLock(w){
   const lock=SV.cfg?.lock;
@@ -5519,15 +5578,27 @@ function svGameState(g){
   if(g?.st==="in")return ["Live","live"];
   return g?.oppN?["Upcoming","upcoming"]:["Awaiting result",""]
 }
-function svSideName(t,w){return `<span class="sv-wire-team">${svLogo(w,t)}<b>${esc(t)}</b></span>`}
+function svCrest(t,w){
+  const abbr=svAbbr(w,t)||NFL_NICK[lc(t)];
+  return teamCrest({art:abbr?`https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(abbr.toLowerCase())}.png`:""},abbr||String(t).slice(0,3).toUpperCase())
+}
+function svSideName(t,w,opponent=false){return `<span class="sv-wire-team${opponent?" sv-wire-opponent":""}">${svCrest(t,w)}<b>${esc(t)}</b></span>`}
 function svEntryGame(t,w){
   const g=svRes(w,t),[state,type]=svGameState(g);
-  const score=g?.me!=null&&g?.op!=null&&type!=="upcoming",time=Date.parse(g?.date);
-  const context=score?`${g.me}–${g.op}${type==="live"&&g.detail?` · ${g.detail}`:""}`:type==="upcoming"&&Number.isFinite(time)?kickoffLabel(time):"";
-  return `<div class="sv-wire-game"><div class="sv-wire-row">${svSideName(t,w)}<strong class="${score?"sv-wire-score":""}">${esc(context)}</strong></div><small>${g?.oppN?`${g.home===false?"at":"vs"} ${esc(g.oppN)} · `:""}${state}</small></div>`
+  if(!g?.oppN)return `<div class="sv-wire-game">${svSideName(t,w)}<small>${state}</small></div>`;
+  const score=g.me!=null&&g.op!=null&&(type==="live"||type==="final"),time=Date.parse(g.date);
+  const context=type==="live"?g.detail:type==="upcoming"&&Number.isFinite(time)?kickoffLabel(time):score?"":state;
+  return `<div class="sv-wire-entry-game">${svSideName(t,w)}
+    <div class="sv-wire-entry-center">${score?`<strong class="sv-wire-score"><span class="sv-wire-own">${esc(String(g.me))}</span>–<span class="sv-wire-other">${esc(String(g.op))}</span></strong>`:""}${context?`<small>${esc(context)}</small>`:""}</div>
+    ${svSideName(g.oppN,w,true)}</div>`
 }
 function svEntryHistory(l,w){
-  return [...svUsed(l,w)].map(([t,k])=>`${t} (W${k})`).join(" · ")
+  const used=[...svUsed(l,w)];
+  if(!used.length)return "";
+  return `<div class="sv-used"><span aria-hidden="true">Used</span><ul aria-label="Teams used">${used.map(([t,k])=>{
+    const label=esc(`${t} · Week ${k}`);
+    return `<li><span role="img" aria-label="${label}" title="${label}">${svCrest(t,k)}</span></li>`
+  }).join("")}</ul></div>`
 }
 function svEntryCards(lanes,w,beforeLock){
   if(!lanes.length)return '<p class="none">None of your entries reached this week.</p>';
@@ -5535,10 +5606,10 @@ function svEntryCards(lanes,w,beforeLock){
   return `<div class="sv-wire-grid">${ordered.map(l=>{
     const picks=svPicks(l,w),[label,tone]=svEntryState(l,w,beforeLock),history=svEntryHistory(l,w),pickedBy=SV.d.by[`${w}|${l.let}`];
     return `<article class="sv-wire-card sv-wire-match" data-state="${tone==="live"?"live":label==="Upcoming"?"upcoming":""}">
-      <div class="sv-wire-row"><b>Entry ${esc(l.let)}</b><strong class="sv-wire-${tone}">${label}</strong></div>
+      <div class="sv-wire-row"><span class="sv-wire-entry-label"><span class="sv-wire-entry">Entry <b>${esc(l.let)}</b></span>
+        ${l.def[w]?'<small>Default pick</small>':pickedBy&&picks.length?`<small title="Picked by ${esc(pickedBy)}">${esc(pickedBy)}</small>`:""}</span><strong class="sv-wire-status sv-wire-${tone}">${label}</strong></div>
       ${picks.map(t=>svEntryGame(t,w)).join("")}
-      ${l.def[w]?'<small>Default pick</small>':pickedBy&&picks.length?`<small>Picked by ${esc(pickedBy)}</small>`:""}
-      ${history?`<details data-sv-detail="${esc("entry:"+l.who+":"+l.let)}"${SV.wireOpen?.has("entry:"+l.who+":"+l.let)?" open":""}><summary>Teams used</summary><small>${esc(history)}</small></details>`:""}</article>`
+      ${history}</article>`
   }).join("")}</div>`
 }
 function svAvailableTeams(w,lanes){
@@ -5607,21 +5678,26 @@ function svRender(){
   const missing=stillAlive.filter(l=>!svPicks(l,V).length);
   const nextDeadline=weekDone&&V<18&&(!nflWeek||V>=nflWeek)&&C.deadline;
   const awaitingPicks=SV.lanes.filter(l=>l.alive&&!svPicks(l,V).length).length;
+  const awaitingResults=myUnresolved+fieldUnresolved;
+  const waiting=awaitingPicks+awaitingResults,confirmed=st.pool-waiting,out=pool0-st.pool;
+  const poolProgress=[confirmed,waiting,out].map(n=>pool0?100*n/pool0:0);
   let h=`<div class="svgrid svmods"><!--M:overview--><div class="card hero svhero sv16-hero">
     <div class="sv16-head"><div class="sv16-brand"><a class="svt lnk" href="https://docs.google.com/spreadsheets/d/${esc(SV.d.sheet)}/edit" target="_blank" rel="noopener" title="Open the pool spreadsheet">🛟 ${esc(C.name)} ↗</a>
       <span class="sv16-meta">${hasMe?esc(C.me)+" · ":""}${weekDone?"Week complete":beforeLock?"Before lock":live?"Games live":"Week in progress"}${C.price?` · ${svMoney(C.price)} per entry`:""}</span></div>
       <div class="sv16-tools"><details class="sv16-weekpick"><summary>Week ${V} <span>⌄</span></summary><div class="svwk wm-view-options" role="group" aria-label="Pool week">${Array.from({length:18},(_,i)=>i+1).map(w=>`<button type="button" class="wkb ${w===V?"on":""} ${w>SV.maxPick?"fut":""}" data-w="${w}" aria-label="Week ${w}" aria-pressed="${w===V}">${w}</button>`).join("")}</div></details>
       <span class="sv16-sync" title="NFL results are live; picks sync from your Google Sheet">${SV.fails?"⚠ Sheet unavailable":`● synced ${ago(SV.syncAt)}`}</span></div></div>
-    ${beforeLock?`<div class="sv-wire-deadline"><b>${missing.length?`Pick needed · ${missing.length} ${missing.length===1?"entry":"entries"}`:"Pick deadline"}</b>
-      <p>${C.deadline?`Week ${V} picks due ${esc(C.deadline)}`:"Check your pool sheet for the deadline."}${missing.length?` · Entries ${esc(missing.map(l=>l.let).join(", "))}`:""}</p></div>
-      ${svAvailableTeams(V,missing.length?missing:stillAlive)}`:nextDeadline?`<div class="sv-wire-deadline"><b>Next deadline · Week ${V+1}</b><p>${esc(C.deadline)}</p></div>`:""}
+    ${beforeLock?`<div class="sv-wire-deadline"><span class="sv-wire-deadline-icon" aria-hidden="true">${UI_CLOCK}</span><div><b>${missing.length?`Pick needed · ${missing.length} ${missing.length===1?"entry":"entries"}`:"Pick deadline"}</b>
+      <p>${C.deadline?esc(C.deadline):"See pool sheet for deadline"}${missing.length?` · ${missing.length===1?"Entry":"Entries"} ${esc(missing.map(l=>l.let).join(", "))}`:""}</p></div></div>
+      ${svAvailableTeams(V,missing.length?missing:stillAlive)}`:nextDeadline?`<div class="sv-wire-deadline"><span class="sv-wire-deadline-icon" aria-hidden="true">${UI_CLOCK}</span><div><b>Next deadline · Week ${V+1}</b><p>${esc(C.deadline)}</p></div></div>`:""}
     </div>${nflWeek&&nflWeek!==V?`<div class="sv16-weeknotice"><span>Viewing pool W${V} · current NFL week W${nflWeek}.${SV.maxPick<nflWeek?" Sheet picks only through W"+SV.maxPick+".":""}</span><button type="button" class="rep" id="svtoday">View NFL W${nflWeek}</button></div>`:""}`;
   if(hasMe)h+="<!--M:entries-->"+svSec("entries","Your entries",`${st.our} still in`,`<div class="sv-wire-body">${svEntryCards(eligibleOurs,V,beforeLock)}</div>`);
-  h+="<!--M:pool-->"+svSec("pool","Pool status",`Week ${V}`,`<div class="sv-wire-body"><div class="sv16-nums">
-    <div><small>STARTED THE POOL</small><strong>${pool0}</strong><span>${enter.pool} entered Week ${V}</span></div>
+  h+="<!--M:pool-->"+svSec("pool","Pool status",`Week ${V}`,`<div class="sv-wire-body sv-wire-metrics"><div class="sv16-nums">
     <div><small>STILL IN</small><strong>${st.pool}</strong><span>${aliveParts} ${aliveParts===1?"participant":"participants"}</span></div>
-    <div><small>ELIMINATED THIS WEEK</small><strong class="danger">${elimData.rows.length}</strong><span>${pool0-st.pool} all season · <a class="sv16-elim-jump" href="#svelim">See who &amp; why ↓</a></span></div>
-    <div><small>AWAITING RESULTS</small><strong>${myUnresolved+fieldUnresolved}</strong><span>${awaitingPicks} without a pick recorded</span></div>
+    <div><small>AWAITING RESULTS</small><strong>${awaitingResults}</strong><span>${awaitingPicks} without a pick</span></div>
+    <a class="sv16-elim-jump" href="#svelim"><small>OUT THIS WEEK ↓</small><strong class="danger">${elimData.rows.length}</strong><span>${out} all season</span></a>
+    <div><small>STARTED</small><strong>${pool0}</strong><span>${enter.pool} entered W${V}</span></div>
+    </div><div class="sv-wire-poolbar" role="img" aria-label="${confirmed} confirmed through this week, ${waiting} pending, ${out} eliminated">
+      <i title="${confirmed} confirmed" style="width:${poolProgress[0]}%"></i><i class="waiting" title="${waiting} pending" style="width:${poolProgress[1]}%"></i><i class="eliminated" title="${out} eliminated" style="width:${poolProgress[2]}%"></i>
     </div></div>`);
   h+="<!--M:exposure-->"+svSec("exposure","Games that matter",`Week ${V}`,survivorExposure(V));
   h+="<!--M:elim-->"+svSec("elim",`Who got eliminated · W${V}`,`${elimData.rows.length} confirmed · ${elimData.risk.length} trailing`,svElimHtml(V,elimData));
@@ -5818,15 +5894,15 @@ function svRender(){
   const fieldMatch=l=>[l.who,l.let,...svPicks(l,V)].join(" ").toLowerCase().includes(fieldQuery);
   const fieldRows=parts.filter(p=>p.left&&remaining.get(p.who)?.some(fieldMatch));
   const stand=fieldRows.map(({who,left})=>`<details data-sv-detail="${esc("field:"+who)}"${fieldQuery||SV.wireOpen?.has("field:"+who)?" open":""}>
-    <summary><b>${esc(who)}</b> <span class="sv-wire-meta">· ${left} ${left===1?"entry":"entries"} still in</span></summary>
+    <summary class="sv-wire-row"><b>${esc(who)}</b><span class="sv-wire-field-count"><b>${left}</b> alive</span></summary>
     ${remaining.get(who).filter(fieldMatch).map(l=>{
       const picks=svPicks(l,V),[state,tone]=svEntryState(l,V,beforeLock),history=svEntryHistory(l,V);
-      return `<div class="sve-entry${isOurs(l)?" mine":""}"><div class="sve-person"><b>Entry ${esc(l.let)}</b><small>${history?"Used: "+esc(history):"No prior picks"}</small></div>
+      return `<div class="sve-entry${isOurs(l)?" mine":""}"><div class="sve-person"><span class="sv-wire-entry">Entry <b>${esc(l.let)}</b></span></div>
         <span class="sve-picks">${picks.length?picks.map(t=>svSideName(t,V)).join(""):"No pick recorded"}</span>
-        <strong class="sv-wire-${tone}">${state}</strong></div>`
+        <strong class="sv-wire-status sv-wire-${tone}">${state}</strong>${history}</div>`
     }).join("")}</details>`).join("");
   h+="<!--M:stand-->"+svSec("stand","Remaining field",`${aliveParts} ${aliveParts===1?"participant":"participants"}`,`<div class="sv-wire-body">
-    <label class="sve-search"><span>Find a participant, entry, or team</span><input id="svfieldq" type="search" autocomplete="off" value="${esc(SV.fieldQuery||"")}"></label>
+    <div class="sve-search sv-wire-field-search"><input id="svfieldq" type="search" autocomplete="off" aria-label="Search remaining entries" placeholder="Search name, entry, or team" value="${esc(SV.fieldQuery||"")}"></div>
     <div class="sve-groups sv-wire-field">${stand||'<p class="none">No matching active entries.</p>'}</div></div>`);
   const ovr=(S.conns||getConns()).find(c=>c.p==="survivor"),hasOvr=SV.sheetCfg&&ovr&&ovr.cfg&&Object.keys(ovr.cfg).length;
   h+=PLAN+"<!--M:rules-->"+svSec("rules","📜 Rules & settings",SV.sheetCfg?(hasOvr?"sheet + your changes":"from the sheet's Config tab"):"stored on this device",`<div class="svrules">${svRulesHtml().map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>${svSettingsHtml()}${hasOvr?`<div class="svnote"><button class="rep" id="svcfgreset">↺ Use the sheet's settings</button></div>`:""}`);
@@ -6696,21 +6772,24 @@ function survivorExposure(w){
   const cards=games.map(({key,teams,picks,game})=>{
     const id="game:"+key,[state,type]=svGameState(game),date=Date.parse(game.date);
     const detail=type==="live"?game.detail:type==="upcoming"&&Number.isFinite(date)?kickoffLabel(date):"";
+    const [left,right]=teams.map(t=>picks.get(t).length),total=left+right;
     const sides=teams.map(t=>{
       const g=svRes(w,t),lanes=picks.get(t),mine=lanes.filter(isOurs).length;
       const risk=lanes.filter(l=>l.alive).length;
       const lost=g?.r==="L"||g?.r==="T"&&SV.cfg?.tieOut!==false;
-      const outcome=type==="final"?lost?"Pick lost":g?.r==="T"?"Tie allowed":g?.r==="W"?"Pick won":"Awaiting result":risk?`${risk} ${risk===1?"entry":"entries"} out if ${t} lose`:"";
-      return `<div class="sv-wire-game"><div class="sv-wire-row">${svSideName(t,w)}
-        ${type!=="upcoming"&&g?.me!=null?`<strong class="sv-wire-score">${esc(String(g.me))}</strong>`:""}</div>
-        <small>${lanes.length} ${lanes.length===1?"pick":"picks"} · ${mine} yours${outcome?` · ${esc(outcome)}`:""}</small></div>`
+      const outcome=type==="final"?lost?"Lost":g?.r==="T"?"Tie allowed":g?.r==="W"?"Won":"Awaiting result":risk?`${risk} at risk`:"";
+      return `<div class="sv-wire-tile-side">${svSideName(t,w)}
+        ${type!=="upcoming"&&g?.me!=null?`<strong class="sv-wire-score">${esc(String(g.me))}</strong>`:""}
+        <small>${lanes.length} ${lanes.length===1?"pick":"picks"}${mine?` · ${mine} yours`:""}</small>
+        ${outcome?`<small${risk&&type!=="final"?` title="${esc(`${risk} ${risk===1?"entry":"entries"} would be out if ${t} lose`)}"`:""}>${esc(outcome)}</small>`:""}</div>`
     }).join("");
-    return `<article class="sv-wire-card sv-wire-match" data-state="${type}">
-      <div class="sv-wire-row"><b class="${type==="live"?"sv-wire-live":type==="upcoming"?"sv-wire-wait":""}">${state}</b><small>${esc(detail||"")}</small></div>
-      ${sides}
+    return `<article class="sv-wire-card sv-wire-match sv-wire-tile" data-state="${type}">
+      <div class="sv-wire-row"><b class="sv-wire-status ${type==="live"?"sv-wire-live":type==="upcoming"?"sv-wire-wait":"sv-wire-meta"}">${state}</b><small>${esc(detail||"")}</small></div>
+      <div class="sv-wire-tile-pair">${sides}</div>
+      ${total?`<div class="sv-wire-split" role="img" aria-label="${esc(`${teams[0]} ${left} ${left===1?"pick":"picks"}, ${teams[1]} ${right} ${right===1?"pick":"picks"}`)}"><i style="width:${100*left/total}%"></i></div>`:""}
       <details data-sv-detail="${esc(id)}"${SV.wireOpen?.has(id)?" open":""}>
-        <summary>See who picked each team</summary>
-        ${teams.map(t=>`<div class="sv-wire-game"><b>${esc(t)}</b>${picks.get(t).length?`<ul>${picks.get(t).map(l=>`<li>${esc(l.who)} · Entry ${esc(l.let)}${isOurs(l)?" · Yours":""}</li>`).join("")}</ul>`:"<small>No revealed picks</small>"}</div>`).join("")}
+        <summary>View picks <small>· ${total}</small></summary>
+        ${teams.map(t=>`<div class="sv-wire-game">${svSideName(t,w)}${picks.get(t).length?`<ul class="sv-wire-pick-list">${picks.get(t).map(l=>`<li>${esc(l.who)} · Entry ${esc(l.let)}${isOurs(l)?" · Yours":""}</li>`).join("")}</ul>`:"<small>No revealed picks</small>"}</div>`).join("")}
       </details></article>`
   });
   return `<div class="sv-wire-body"><div class="sv-wire-grid">${cards.join("")}</div></div>`
