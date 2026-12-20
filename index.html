@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.7">
+<meta name="wingman-release" content="2.6.8">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2322,6 +2322,35 @@ body:has(#gameday:not([hidden])) header #layoutb{display:none}
 .sv16-rootscore{border-top-color:var(--line)}
 .sv16-rootflag.live,.sv16-pick.live strong{color:var(--live)}
 .sv16-rootflag.up,.sv16-pick.pre strong{color:var(--up)}
+.sv-wire-body{display:grid;gap:var(--wm-space-2);padding:var(--wm-space-2) var(--wm-space-3)}
+.sv-wire-body h2,.sv-wire-body p{margin:0}
+.sv-wire-body h2{font-size:14px}
+.sv-wire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:var(--wm-space-2)}
+.sv-wire-card{min-width:0;padding:var(--wm-space-3);background:var(--s1);border:1px solid var(--line);border-radius:var(--wm-radius)}
+.sv-wire-match{background:var(--wm-matchup-surface)}
+.sv-wire-card[data-state="live"]{border-inline-start:3px solid var(--live)}
+.sv-wire-card[data-state="upcoming"],.sv-wire-deadline{border-inline-start:3px solid var(--up)}
+.sv-wire-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--wm-space-2);min-width:0}
+.sv-wire-row>*{min-width:0}
+.sv-wire-card small,.sv-wire-meta{color:var(--mute)}
+.sv-wire-body .sv16-nums span{white-space:normal;overflow:visible}
+.sv-wire-live{color:var(--live)}.sv-wire-wait{color:var(--up)}.sv-wire-out{color:var(--neg)}.sv-wire-safe{color:var(--pos)}
+.sv-wire-card details{border-top:1px solid var(--line);margin-top:var(--wm-space-2);padding-top:var(--wm-space-2)}
+.sv-wire-card summary{cursor:pointer;padding-block:3px;color:var(--ink);overflow-wrap:anywhere}
+.sv-wire-card ul{margin:var(--wm-space-1) 0 0;padding-inline-start:20px;overflow-wrap:anywhere}
+.sv-wire-game{display:grid;gap:var(--wm-space-1);padding-block:var(--wm-space-1)}
+.sv-wire-score{font:800 21px/1 var(--fnum);font-variant-numeric:tabular-nums}
+.sv-wire-team{display:flex;align-items:center;gap:var(--wm-space-1);overflow-wrap:anywhere}
+.sv-wire-team .tl{margin:0;flex:none;width:20px;height:20px}
+.sv-wire-deadline{padding:var(--wm-space-2) var(--wm-space-3);background:var(--upbg);border-radius:var(--wm-badge-radius)}
+.sv-wire-deadline p{color:var(--mute);margin-top:3px}
+.sv-wire-options[open] summary{margin-bottom:var(--wm-space-2)}
+.sv-wire-options .sv16-teamcard{align-items:baseline}
+.sv-wire-field details{background:var(--s1);border:1px solid var(--line);border-radius:var(--wm-badge-radius)}
+.sv-wire-field details>summary{cursor:pointer;padding:var(--wm-space-2) var(--wm-space-3)}
+.sv-wire-field .sve-entry{overflow-wrap:anywhere}
+.sv-wire-field .sve-entry:first-of-type{border-top:1px solid var(--line)}
+@media(max-width:460px){.sv-wire-body{padding-inline:var(--wm-space-2)}.sv-wire-row{flex-wrap:wrap}.sv-wire-card summary,.sv-wire-field details>summary{min-height:36px}}
 #view .match-hero .crest-name{display:flex;align-items:center;gap:7px;min-width:0;overflow:visible}
 #view .match-hero .crest-name .tnm,#view .match-hero .crest-name .onm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #view .match-hero .hnB .crest-name{flex-direction:row-reverse}
@@ -2466,7 +2495,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.7</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.8</span></div>
   </div>
 </header>
 <main>
@@ -2492,7 +2521,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.7";
+const WM_VERSION="2.6.8";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -4671,7 +4700,7 @@ function sheetForm(p,f,mine){const M=SHEETMODES[p],c=mine.find(x=>x.sheet)||mine
 /* point each dashboard at its linked sheet; nothing loads for a dashboard that isn't linked.
    Switching or unlinking a sheet clears everything from the previous pool (members, picks, settings view, alerts, my picks). */
 function resetPool(p){
-  if(p==="survivor"){Object.assign(SV,{d:{sheet:"",by:{}},cfg:null,st:"idle",err:"",lanes:null,res:{},week:null,src:"",syncAt:0,syncBackoff:0,fails:0,broken:0,maxPick:0,known:{},late:{},wph:{},q:"",lastHtml:""})}
+  if(p==="survivor"){Object.assign(SV,{d:{sheet:"",by:{}},cfg:null,st:"idle",err:"",lanes:null,res:{},week:null,src:"",syncAt:0,syncBackoff:0,fails:0,broken:0,maxPick:0,known:{},late:{},wph:{},q:"",fieldQuery:"",wireOpen:new Set(),elimFilterWeek:null,lastHtml:""})}
   else{Object.assign(PK,{d:{sheet:"",stand:[],players:[],games:[],picks:[]},cfg:null,st:"idle",err:"",rows:null,games:null,weeks:0,wSheet:0,base:null,apiN:0,gx:null,names:null,tb:null,cov:null,nx:{},nxt:{},fpi:{},sheetCfg:null,layout:null,src:"",syncAt:0,nflAt:0,syncing:false,syncBackoff:0,fails:0,missing:null,mism:null,odds:null,oddsKey:"",lastHtml:""});
     try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(k=>/^lm_pk_mine_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}}}
 function applySheetModes(start){const sv=(S.conns||getConns()).find(c=>c.p==="survivor"),pk=(S.conns||getConns()).find(c=>c.p==="pickem"&&c.sheet),direct=(S.conns||getConns()).some(c=>c.p==="pickem"&&c.source==='sleeper');
@@ -4971,11 +5000,11 @@ document.addEventListener("click",()=>{if(Date.now()-(window._tipAt||0)>400)fltH
    default position without invalidating a saved order. Grips: drag (pointer), tap for ▲/▼, or focus + arrow keys.
    ===================================================================== */
 const MODDEF={m:["hero","lineup","plays","hook","tiles","bench"],f:["reel","stage","timeline","film"],t:["board","trades"],
-  e:["now","adds","stash","alerts","stream","ideal"],s:["overview","exposure","elim","root","watch","rivals","stand","swim","chart","plan","rules"],p:["overview","help","cons","live","ins","board","hist","cfg"]};
-const MODWIDE={f:["reel","stage","timeline","film"],p:["overview","help","board"],e:["now","ideal"],t:["board","trades"],s:["overview","elim","root","watch","rivals","stand","swim","chart","plan","rules"]};
+  e:["now","adds","stash","alerts","stream","ideal"],s:["overview","entries","pool","exposure","stand","elim","root","watch","rivals","swim","chart","plan","rules"],p:["overview","help","cons","live","ins","board","hist","cfg"]};
+const MODWIDE={f:["reel","stage","timeline","film"],p:["overview","help","board"],e:["now","ideal"],t:["board","trades"],s:["overview","entries","pool","exposure","elim","root","watch","rivals","stand","swim","chart","plan","rules"]};
 const MODNAME={hero:"Scoreboard",lineup:"Lineups",plays:"Plays",hook:"Low/high",tiles:"Matchups",bench:"Bench",reel:"Highlight reel",stage:"Replay stage",timeline:"Timeline",film:"Filmroom",log:"All plays",
-  board:"Rankings",trades:"Trades",now:"Do this now",adds:"Pickups",stash:"Watchlist",alerts:"Roster alerts",stream:"Streamers",ideal:"Ideal lineup",overview:"Overview",exposure:"Game exposure",elim:"Eliminated entries",root:"Rooting Guide",watch:"My Teams",
-  rivals:"Rivals",swim:"Swimlanes",stand:"Standings",chart:"Elimination",plan:"Planner",rules:"Rules",help:"Picks helper",cons:"You vs pool",live:"My picks",ins:"Insights",hist:"History",cfg:"Settings"};
+  board:"Rankings",trades:"Trades",now:"Do this now",adds:"Pickups",stash:"Watchlist",alerts:"Roster alerts",stream:"Streamers",ideal:"Ideal lineup",overview:"Overview",entries:"Your entries",pool:"Pool status",exposure:"Games that matter",elim:"Eliminated entries",root:"Rooting Guide",watch:"My Teams",
+  rivals:"Rivals",swim:"Swimlanes",stand:"Remaining field",chart:"Elimination",plan:"Planner",rules:"Rules",help:"Picks helper",cons:"You vs pool",live:"My picks",ins:"Insights",hist:"History",cfg:"Settings"};
 const modBase=sc=>String(sc).split(":")[0];
 const layKey=sc=>sc==="m"?"order":"lay_"+sc;
 /* saved order + every known id: saved ids keep their places; unknown/new ids go right after their default predecessor */
@@ -5211,7 +5240,7 @@ async function connectAll(){
    SURVIVOR TAB — reads the pool's own Google Sheet (linked on the connections page),
    with live ESPN scores, win probabilities and a pick planner. Nothing about any pool is stored in this page.
    ===================================================================== */
-const SV={wph:{},d:{sheet:"",by:{}},cfg:null,st:"idle",err:"",lanes:null,res:{},week:null,src:"",syncAt:0,open:{root:true,watch:true,plan:false,rivals:true,chart:false,swim:false,stand:false,rules:false},q:"",lastHtml:"",known:{},late:{}};
+const SV={wph:{},d:{sheet:"",by:{}},cfg:null,st:"idle",err:"",lanes:null,res:{},week:null,src:"",syncAt:0,open:{root:false,watch:false,plan:false,rivals:false,chart:false,swim:false,rules:false},q:"",lastHtml:"",known:{},late:{}};
 /* pool settings are stored with the linked sheet on this device: nothing about any pool ships in the page */
 const POOLDEF={survivor:{name:"Survivor Pool",me:"",split:1,price:0,reuse:"once",noThu:false,missed:"out"},pickem:{name:"Pick'em",me:"",dues:0,first:0,second:0,weekly:0}};
 function poolCfg(p){const c=(S.conns||getConns()).find(x=>x.p===p),sc=p==="survivor"?(typeof SV!=="undefined"&&SV.sheetCfg):(typeof PK!=="undefined"&&PK.sheetCfg);return Object.assign({},POOLDEF[p],sc||{},c&&c.cfg||{})}
@@ -5297,7 +5326,10 @@ function svCfgFromSheet(C,lanes){const has=k=>C[k]!=null&&C[k]!=="",o={};
   if(Object.keys(days).length){o.days=days;o.noThu=days.thursday==="no"||days.wednesday==="no"}
   if(has("missed_pick_rule")){o.missed=/most[- ]?picked/i.test(C.missed_pick_rule)?"default":"out";o.missedText=C.missed_pick_rule}
   if(has("tie_eliminates"))o.tieOut=tru(C.tie_eliminates);if(has("jackpot_usd"))o.jackpot=+C.jackpot_usd||0;if(has("original_pool_entries"))o.entries0=+C.original_pool_entries||0;
-  if(has("pick_deadline_day"))o.deadline=[C.pick_deadline_day,C.pick_deadline_time_local].filter(Boolean).join(" ")+(C.pick_deadline_timezone?` (${String(C.pick_deadline_timezone).split("/").pop().replace(/_/g," ")})`:"");
+  if(has("pick_deadline_day")){
+    o.deadline=[C.pick_deadline_day,C.pick_deadline_time_local].filter(Boolean).join(" ")+(C.pick_deadline_timezone?` (${String(C.pick_deadline_timezone).split("/").pop().replace(/_/g," ")})`:"");
+    o.lock={day:lc(C.pick_deadline_day),time:C.pick_deadline_time_local,zone:C.pick_deadline_timezone};
+  }
   if(has("current_week"))o.curWeek=+C.current_week||0;return o}
 async function svSyncNormalized(id){
   const[c0,c1]=await Promise.all([gvizCsv(id,"Config").catch(e=>e),gvizCsv(id,"Config",1).catch(()=>null)]);
@@ -5334,7 +5366,7 @@ function svDayRule(R){if(!R||!R.day)return"yes";const d=lc(R.day),D=(SV.cfg||{})
 function svRatings(V){const m={},n={};for(let w=1;w<=Math.min(18,Math.max(V,1));w++){const R=SV.res[w]||{};for(const t in R){const x=R[t];if(!x||typeof x!=="object"||x.st!=="post"||x.me==null||x.op==null)continue;m[t]=(m[t]||0)+(x.me-x.op);n[t]=(n[t]||0)+1}}
   const r={};for(const t in m)r[t]=m[t]/(n[t]+3);return r}
 function svRatedP(rate,w,t){const R=(SV.res[w]||{})[t];if(!R||!R.oppN)return null;const d=(rate[t]||0)-(rate[R.oppN]||0)+(R.home===true?1.5:R.home===false?-1.5:0);return Phi(d/13.5)}
-const svWeek=()=>SV.week||Math.min(18,Math.max(1,(SV.cfg&&SV.cfg.curWeek)||SV.maxPick||1));
+const svWeek=()=>SV.week||Math.min(18,Math.max(1,SV.cfg?.curWeek||Math.max(+S.nflWeek||0,+S.dispWeek||0,SV.maxPick||0)));
 const svDone=w=>{const R=SV.res[w];const g=R?Object.values(R).filter(x=>x&&x.st):[];return g.length>0&&g.every(x=>x.st==="post")};
 const svStarted=w=>{const R=SV.res[w];return !!R&&Object.values(R).some(x=>x&&x.st&&x.st!=="pre")};
 function svMostPicked(w,l){const c={};SV.lanes.forEach(x=>svSplit(x.p[w-1]).forEach(t=>c[t]=(c[t]||0)+1));return Object.keys(c).filter(t=>!l||svCanUse(l,t,w).ok).sort((a,b)=>c[b]-c[a])[0]||""}
@@ -5458,38 +5490,98 @@ function svElimHtml(w,data){
     (ordered.length?'<div class="sve-groups">'+groupsHtml+'</div>':'<div class="sve-empty">'+empty+'</div>')+riskHtml+
     '<p class="sve-note">One entry counted once, including multi-pick weeks. Every picked team is shown; ✕ marks a losing pick. Missed selections are separate. Live trailing entries are not confirmed losses.</p></div>';
 }
+function svBeforeLock(w){
+  const lock=SV.cfg?.lock;
+  if(!lock?.time||!lock.zone)return !svStarted(w);
+  const times=Object.values(SV.res[w]||{}).filter(g=>g?.oppN).map(g=>Date.parse(g.date)).filter(Number.isFinite);
+  const days=["tuesday","wednesday","thursday","friday","saturday","sunday","monday"];
+  const lockDay=days.indexOf(lock.day),time=String(lock.time).match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+  if(!times.length||lockDay<0||!time)return !svStarted(w);
+  try{
+    const formatter=new Intl.DateTimeFormat("en-US",{timeZone:lock.zone,weekday:"long",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const parts=minutes=>Object.fromEntries(formatter.formatToParts(minutes).map(({type,value})=>[type,value]));
+    const start=parts(Math.min(...times)),now=parts(Date.now());
+    const calendar=(p,hour,minute,offset=0)=>Date.UTC(+p.year,+p.month-1,+p.day+offset,+hour,+minute);
+    return calendar(now,now.hour,now.minute)<calendar(start,time[1],time[2],lockDay-days.indexOf(lc(start.weekday)));
+  }catch(e){return !svStarted(w)}
+}
+function svEntryState(l,w,beforeLock){
+  const state=l.s[w],picks=svPicks(l,w);
+  if(l.out===w)return l.flag[w]==="missed"?["Missed pick","out"]:["Eliminated","out"];
+  if(state==="W")return ["Advanced","safe"];
+  if(!picks.length)return beforeLock?["Pick needed","wait"]:["No pick recorded","wait"];
+  if(["winning","losing","tied"].includes(state))return [state==="losing"?"Live · Trailing":state==="winning"?"Live · Leading":"Live · Tied","live"];
+  if(picks.some(t=>svRes(w,t)?.st==="pre"))return ["Upcoming","wait"];
+  return ["Awaiting result","wait"]
+}
+function svGameState(g){
+  if(g?.r||g?.st==="post")return ["Final","final"];
+  if(g?.st==="in")return ["Live","live"];
+  return g?.oppN?["Upcoming","upcoming"]:["Awaiting result",""]
+}
+function svSideName(t,w){return `<span class="sv-wire-team">${svLogo(w,t)}<b>${esc(t)}</b></span>`}
+function svEntryGame(t,w){
+  const g=svRes(w,t),[state,type]=svGameState(g);
+  const score=g?.me!=null&&g?.op!=null&&type!=="upcoming",time=Date.parse(g?.date);
+  const context=score?`${g.me}–${g.op}${type==="live"&&g.detail?` · ${g.detail}`:""}`:type==="upcoming"&&Number.isFinite(time)?kickoffLabel(time):"";
+  return `<div class="sv-wire-game"><div class="sv-wire-row">${svSideName(t,w)}<strong class="${score?"sv-wire-score":""}">${esc(context)}</strong></div><small>${g?.oppN?`${g.home===false?"at":"vs"} ${esc(g.oppN)} · `:""}${state}</small></div>`
+}
+function svEntryHistory(l,w){
+  return [...svUsed(l,w)].map(([t,k])=>`${t} (W${k})`).join(" · ")
+}
+function svEntryCards(lanes,w,beforeLock){
+  if(!lanes.length)return '<p class="none">None of your entries reached this week.</p>';
+  const ordered=[...lanes].sort((a,b)=>Number(!!svPicks(a,w).length)-Number(!!svPicks(b,w).length)||a.let.localeCompare(b.let));
+  return `<div class="sv-wire-grid">${ordered.map(l=>{
+    const picks=svPicks(l,w),[label,tone]=svEntryState(l,w,beforeLock),history=svEntryHistory(l,w),pickedBy=SV.d.by[`${w}|${l.let}`];
+    return `<article class="sv-wire-card sv-wire-match" data-state="${tone==="live"?"live":label==="Upcoming"?"upcoming":""}">
+      <div class="sv-wire-row"><b>Entry ${esc(l.let)}</b><strong class="sv-wire-${tone}">${label}</strong></div>
+      ${picks.map(t=>svEntryGame(t,w)).join("")}
+      ${l.def[w]?'<small>Default pick</small>':pickedBy&&picks.length?`<small>Picked by ${esc(pickedBy)}</small>`:""}
+      ${history?`<details data-sv-detail="${esc("entry:"+l.who+":"+l.let)}"${SV.wireOpen?.has("entry:"+l.who+":"+l.let)?" open":""}><summary>Teams used</summary><small>${esc(history)}</small></details>`:""}</article>`
+  }).join("")}</div>`
+}
+function svAvailableTeams(w,lanes){
+  if(!lanes.length)return "";
+  const teams=Object.entries(SV.res[w]||{}).filter(([,g])=>g?.oppN&&!g.sheet&&g.st==="pre"&&svDayRule(g)!=="no");
+  const choices=teams.sort(([a],[b])=>a.localeCompare(b)).flatMap(([t,g])=>{
+    const eligible=lanes.filter(l=>svCanUse(l,t,w).ok);
+    if(!eligible.length)return [];
+    const time=Date.parse(g.date);
+    return [`<div class="sv16-teamcard">${svSideName(t,w)}<span>${g.home===false?"at":"vs"} ${esc(g.oppN)}${Number.isFinite(time)?` · ${esc(kickoffLabel(time))}`:""}</span><strong title="${esc(eligible.map(l=>l.let).join(", "))}">${eligible.length}/${lanes.length} eligible${svDayRule(g)==="pending"?" · rule pending":""}</strong></div>`]
+  });
+  return `<details class="sv-wire-options" data-sv-detail="available"${SV.wireOpen?.has("available")?" open":""}><summary>Available teams${choices.length?` · ${choices.length}`:""}</summary>${choices.length?`<div class="sv-wire-grid">${choices.join("")}</div>`:'<p class="sv-wire-meta">No eligible upcoming teams are available from the schedule yet.</p>'}</details>`
+}
 function svRender(){
   const el=$("surv");if(!el)return;SV.cfg=SV.cfg||poolCfg("survivor");
   if(!SV.lanes){const s=svStateHtml();if(s!==SV.lastHtml){SV.lastHtml=s;el.innerHTML=s;const b=el.querySelector("#svretry");if(b)b.onclick=()=>{SV.syncBackoff=0;SV.st="loading";svRender();svInit()}}return}
   if(!SV.cfg.me&&!SV.flagged){const s=svSetupHtml();if(s!==SV.lastHtml){SV.lastHtml=s;el.innerHTML=s;el.querySelector("#svmego").onclick=()=>{const v=el.querySelector("#svme").value;if(!v)return;savePoolCfg("survivor",{me:v==="__none"?"__none":v,meSet:1});svRender()}}return}
   const C=SV.cfg,hasMe=C.me&&C.me!=="__none";
   const V=svWeek(),nflWeek=Math.max(+S.nflWeek||0,+S.dispWeek||0);let N=V+1;
-  if(SV.elimFilterWeek!==V){SV.elimFilterWeek=V;SV.elimTeam="";SV.elimQ=""}
+  if(SV.elimFilterWeek!==V){SV.elimFilterWeek=V;SV.elimTeam="";SV.elimQ="";SV.fieldQuery="";SV.wireOpen=new Set()}
+  else SV.wireOpen=new Set([...el.querySelectorAll("details[data-sv-detail][open]")].map(d=>d.dataset.svDetail));
   /* history */
   const prog=[{w:0,our:SV.lanes.filter(isOurs).length,pool:SV.lanes.length}];for(let w=1;w<=V;w++)prog.push({w,...svCount(w,false)});
-  const proj=svCount(V,true);svEval(V,false);
-  const st=prog[V],enter=prog[V-1],start=prog[0],elimData=svEliminationData(V),pool0=SV.lanes.length,jackpot=C.jackpot||pool0*(+C.price||0),F=Math.max(1,+C.split||1);
+  const st=prog[V],enter=prog[V-1],elimData=svEliminationData(V),pool0=SV.lanes.length;
   const ours=SV.lanes.filter(isOurs).sort((a,b)=>a.let.localeCompare(b.let));
   /* this week: lives at stake and expected survivors */
-  const inPlay=SV.lanes.filter(l=>(!l.out||l.out>=V)&&svPicks(l,V).length),teams={};
-  inPlay.forEach(l=>svPicks(l,V).forEach(t=>{const c=teams[t]||(teams[t]={t,our:0,oth:0,lets:[]});if(isOurs(l)){c.our++;c.lets.push(l.let)}else c.oth++}));
+  const inPlay=SV.lanes.filter(l=>(!l.out||l.out>=V)&&svPicks(l,V).length);
   const wpOf=t=>{const R=svRes(V,t);if(!R)return .5;if(R.r)return R.r==="W"?1:R.r==="T"&&(SV.cfg||{}).tieOut===false?1:0;return R.wp!=null?R.wp:.5};
   // An entry may have multiple picks: all must survive, and opposite sides of one game cannot both win.
   const laneProbability=l=>{let pr=1;const games=new Map();for(const t of svPicks(l,V)){const R=svRes(V,t),opp=R&&R.oppN||"",game=opp?[t,opp].sort().join("|"):t;
     if(games.has(game)){if(games.get(game)!==t)return 0;continue}games.set(game,t);pr*=wpOf(t)}return pr};
-  const ePool=inPlay.reduce((n,l)=>n+laneProbability(l),0),eOur=inPlay.filter(isOurs).reduce((n,l)=>n+laneProbability(l),0);
-  const ourIn=inPlay.filter(isOurs).length,share=st.pool?st.our/st.pool:0;
+  const eOur=inPlay.filter(isOurs).reduce((n,l)=>n+laneProbability(l),0);
+  const share=st.pool?st.our/st.pool:0;
   /* participants */
-  const rankTable=w=>{svEval(w,false);const by={};SV.lanes.forEach(l=>{const b=by[l.who]||(by[l.who]={who:l.who,orig:0,left:0});b.orig++;if(l.alive)b.left++});return Object.values(by).sort((a,b)=>b.left-a.left||a.who.localeCompare(b.who))};
-  const rankHist=[];for(let w=1;w<=V;w++){const t=rankTable(w),m=t.find(p=>p.who===C.me);rankHist.push(1+t.filter(p=>p.left>(m?m.left:0)).length)}
-  const parts=rankTable(V),rankOf=n=>1+parts.filter(p=>p.left>n).length,aliveParts=parts.filter(p=>p.left>0).length;
-  const me=parts.find(p=>p.who===C.me)||{left:0},myRank=rankOf(me.left),tie=parts.filter(p=>p.left===me.left).length>1,lead=parts[0];
+  const participants=new Map();
+  for(const l of SV.lanes){
+    if(!participants.has(l.who))participants.set(l.who,{who:l.who,left:0});
+    if(l.alive)participants.get(l.who).left++;
+  }
+  const parts=[...participants.values()].sort((a,b)=>b.left-a.left||a.who.localeCompare(b.who));
+  const rankOf=n=>1+parts.filter(p=>p.left>n).length,aliveParts=parts.filter(p=>p.left>0).length;
+  const me=participants.get(C.me)||{left:0},lead=parts[0];
   const live=Object.values(SV.res[V]||{}).some(x=>x&&x.st==="in");
-  /* ---------- hero ---------- */
-  const tok=ours.map(l=>{const[c,lab]=tokState(l,V),t=svPick(l,V),who=SV.d.by[`${V}|${l.let}`]||"",hist=l.p.filter(Boolean).join(" → ");
-    const R=t?svRes(V,t):null,wp=R&&!R.r&&R.wp!=null?` · ${pctS(R.wp)} to win`:"";
-    return`<div class="tok ${c}" title="Life ${l.let}${who?" · picked by "+esc(who):""}${t&&c!=="out"?" · "+esc(t)+" ("+esc(svGameTxt(V,t))+")":""}${wp}\n${esc(hist)}">${c==="out"?`<span class="tx">✗</span>`:svLogo(V,t,"tokl")}<b>${l.let}</b>${c==="out"?`<small>W${l.out}</small>`:""}</div>`}).join("");
-  const kpi=(lab,big,sub,cls="")=>`<div class="kpi${cls?" "+cls:""}"><div class="kl">${lab}</div><div class="kb">${big}</div><div class="ks">${sub}</div></div>`;
   const weekDone=svDone(V);
   /* ---------- this week's exact survival distribution ----------
      Every entry in play is evaluated per scenario of game outcomes: entries on the same team win or lose together, two sides of
@@ -5499,47 +5591,40 @@ function svRender(){
   const gKey=t=>{const R=svRes(V,t);return R&&R.oppN?[t,R.oppN].sort().join("|"):t};
   const myIn=inPlay.filter(isOurs),GM={};myIn.forEach(l=>svPicks(l,V).forEach(t=>{const k=gKey(t);(GM[k]=GM[k]||{k,ts:new Set()}).ts.add(t)}));
   const GL=Object.values(GM).map(g=>{const a=[...g.ts][0],p=pT(a);return{k:g.k,a,p:p==null?.5:p,unk:p==null}});
-  let dist=null,unk=GL.some(g=>g.unk);
+  let dist=null;
   if(myIn.length&&GL.length<=16){dist=new Array(myIn.length+1).fill(0);const gi={};GL.forEach((g,i)=>gi[g.k]=i);
     for(let m=0;m<1<<GL.length;m++){let pr=1;GL.forEach((g,i)=>{pr*=m>>i&1?g.p:1-g.p});if(pr<1e-12)continue;
       let n=0;myIn.forEach(l=>{if(svPicks(l,V).every(t=>{const g=GL[gi[gKey(t)]],aw=!!(m>>gi[gKey(t)]&1);return t===g.a?aw:!aw}))n++});dist[n]+=pr}}
   const eKeep=dist?dist.reduce((s,p,k)=>s+p*k,0):eOur;
-  const rp=p=>p<.05?"<5%":p>.95?">95%":Math.round(p*20)*5+"%";
-  const distViz=dist&&!weekDone?`<div class="sdist" role="img" aria-label="Chance of keeping each number of lives this week">${dist.map((p,k)=>`<span class="sdb${k===dist.indexOf(Math.max(...dist))?" top":""}" data-tip="${esc(`${k} of ${myIn.length} lives survive W${V}: ${rp(p)}`)}"><i style="height:${Math.max(p>0?4:0,p/Math.max(...dist)*100).toFixed(0)}%"></i><b>${k}</b></span>`).join("")}</div>`:"";
-  // v1.6: the hero reports FINAL vs PENDING lives, never combines a hypothetical expected pool size with confirmed survivors.
   const gameForLife=l=>svPicks(l,V).map(t=>svRes(V,t));
-  const mySecured=myIn.filter(l=>{const a=gameForLife(l);return a.length&&a.every(R=>R&&R.r==="W")}).length;
-  const myUnresolved=myIn.filter(l=>gameForLife(l).some(R=>!R||!R.r)).length;
-  const myTrailing=myIn.filter(l=>gameForLife(l).some(R=>R&&R.st==="in"&&R.me<R.op)).length;
+  const mySecured=myIn.filter(l=>l.s[V]==="W").length;
+  const myUnresolved=myIn.filter(l=>l.alive&&gameForLife(l).some(R=>!R||!R.r)).length;
+  const myTrailing=myIn.filter(l=>l.alive&&l.s[V]==="losing").length;
   const myEliminated=Math.max(0,enter.our-st.our);
-  const myAllLost=myEliminated>0&&st.our===0;
-  const fieldUnresolved=inPlay.filter(l=>!isOurs(l)&&svPicks(l,V).some(t=>{const R=svRes(V,t);return!R||!R.r})).length;
-  const allMySettled=!!myIn.length&&myUnresolved===0;
-  const currentHeadline=!hasMe?"The pool is still in play":myTrailing?`${myTrailing} ${myTrailing===1?"entry is":"entries are"} trailing`:
-    myUnresolved?`${myUnresolved} ${myUnresolved===1?"entry still needs":"entries still need"} to survive`:
-    allMySettled?`${mySecured} of ${myIn.length} survived Week ${V}`:`${st.our} ${st.our===1?"life":"lives"} still standing`;
-  const gameDayHint=!myIn.length?"No picks recorded for this week yet":myUnresolved?"Watch your teams first · every pick has to win":
-    fieldUnresolved?"Your games are settled. Root for rivals to lose.":"Your games are settled. Check who else survived.";
-  const myChoices=Object.entries(myIn.reduce((o,l)=>{svPicks(l,V).forEach(t=>{const x=o[t]||(o[t]={team:t,letters:[]});x.letters.push(l.let)});return o},{}));
-  const chosenLine=myChoices.map(([t,x])=>{const R=svRes(V,t)||{},state=R.r==="W"?"won":R.r?"lost":R.st==="in"?"live":"pre";
-    return`<span class="sv16-pick ${state}" title="${esc(svGameTxt(V,t))}">${svLogo(V,t)}<b>${esc(t)}</b><i>${x.letters.join(", ")}</i><strong>${state==="won"?"✓":state==="lost"?"✕":state==="live"?"●":"○"}</strong></span>`}).join("");
-  const pills=ours.filter(l=>l.out&&l.out<V).length;
+  const fieldUnresolved=inPlay.filter(l=>l.alive&&!isOurs(l)&&svPicks(l,V).some(t=>{const R=svRes(V,t);return!R||!R.r})).length;
+  const beforeLock=!weekDone&&(!nflWeek||V>=nflWeek)&&svBeforeLock(V);
+  const eligibleOurs=ours.filter(l=>!l.out||l.out>=V),stillAlive=eligibleOurs.filter(l=>l.alive);
+  const missing=stillAlive.filter(l=>!svPicks(l,V).length);
+  const nextDeadline=weekDone&&V<18&&(!nflWeek||V>=nflWeek)&&C.deadline;
+  const awaitingPicks=SV.lanes.filter(l=>l.alive&&!svPicks(l,V).length).length;
   let h=`<div class="svgrid svmods"><!--M:overview--><div class="card hero svhero sv16-hero">
     <div class="sv16-head"><div class="sv16-brand"><a class="svt lnk" href="https://docs.google.com/spreadsheets/d/${esc(SV.d.sheet)}/edit" target="_blank" rel="noopener" title="Open the pool spreadsheet">🛟 ${esc(C.name)} ↗</a>
-       <span class="sv16-meta">${esc(C.me||"")} · ${pool0} original entries${C.price?` · ${svMoney(C.price)} per entry`:""}${C.split>1?` · split ${C.split} ways`:""}</span></div>
+      <span class="sv16-meta">${hasMe?esc(C.me)+" · ":""}${weekDone?"Week complete":beforeLock?"Before lock":live?"Games live":"Week in progress"}${C.price?` · ${svMoney(C.price)} per entry`:""}</span></div>
       <div class="sv16-tools"><details class="sv16-weekpick"><summary>Week ${V} <span>⌄</span></summary><div class="svwk wm-view-options" role="group" aria-label="Pool week">${Array.from({length:18},(_,i)=>i+1).map(w=>`<button type="button" class="wkb ${w===V?"on":""} ${w>SV.maxPick?"fut":""}" data-w="${w}" aria-label="Week ${w}" aria-pressed="${w===V}">${w}</button>`).join("")}</div></details>
       <span class="sv16-sync" title="NFL results are live; picks sync from your Google Sheet">${SV.fails?"⚠ Sheet unavailable":`● synced ${ago(SV.syncAt)}`}</span></div></div>
-    ${hasMe?`<div class="sv16-main"><div class="sv16-signal ${myTrailing||myAllLost?"danger":myUnresolved||myEliminated?"watch":"safe"}"><div class="sv16-sigico">${myTrailing||myAllLost?"⚠":myUnresolved||myEliminated?"◉":"✓"}</div><div><b>${esc(currentHeadline)}</b><small>${esc(gameDayHint)}</small></div></div>
-      <div class="sv16-nums"><div><small>YOUR LIVES</small><strong>${st.our}<em> / ${start.our}</em></strong><span>${myEliminated?myEliminated+" lost this week":mySecured+" secured this week"}</span></div>
-      <div><small>STILL IN PLAY</small><strong class="${myTrailing?"danger":""}">${myUnresolved}</strong><span>${myTrailing?myTrailing+" currently behind":"Your entries unresolved"}</span></div>
-      <div><small>POOL STILL IN</small><strong>${st.pool}<em> / ${pool0}</em></strong><span>${elimData.rows.length} eliminated in W${V} · <a class="sv16-elim-jump" href="#svelim">See who &amp; why ↓</a></span></div>
-      <div><small>YOUR POOL RANK</small><strong>${tie?"T-":""}${myRank}<em> / ${aliveParts}</em></strong><span>${lead&&lead.who!==C.me?`Leader: ${esc(lead.who)} · ${lead.left} lives`:"Currently leading"}</span></div></div></div>`:
-      `<div class="sv16-main"><div class="sv16-signal"><div class="sv16-sigico">◎</div><div><b>${currentHeadline}</b><small>${st.pool} of ${pool0} entries are not eliminated</small></div></div></div>`}
-    ${hasMe&&myChoices.length?`<div class="sv16-choices"><span class="sv16-label">YOUR W${V} PICKS</span><div class="sv16-picks">${chosenLine}</div></div>`:""}
-    ${hasMe?`<div class="sv16-foot"><span title="Share of surviving entries, not your probability of winning">Your entry share: <b>${svFmtPct(share)}</b> of entries still in (not win odds)</span><span>${fieldUnresolved} other entries awaiting outcomes</span></div>`:""}
+    ${beforeLock?`<div class="sv-wire-deadline"><b>${missing.length?`Pick needed · ${missing.length} ${missing.length===1?"entry":"entries"}`:"Pick deadline"}</b>
+      <p>${C.deadline?`Week ${V} picks due ${esc(C.deadline)}`:"Check your pool sheet for the deadline."}${missing.length?` · Entries ${esc(missing.map(l=>l.let).join(", "))}`:""}</p></div>
+      ${svAvailableTeams(V,missing.length?missing:stillAlive)}`:nextDeadline?`<div class="sv-wire-deadline"><b>Next deadline · Week ${V+1}</b><p>${esc(C.deadline)}</p></div>`:""}
     </div>${nflWeek&&nflWeek!==V?`<div class="sv16-weeknotice"><span>Viewing pool W${V} · current NFL week W${nflWeek}.${SV.maxPick<nflWeek?" Sheet picks only through W"+SV.maxPick+".":""}</span><button type="button" class="rep" id="svtoday">View NFL W${nflWeek}</button></div>`:""}`;
-  h+="<!--M:exposure-->"+survivorExposure(V);
-  h+="<!--M:elim-->"+svSec("elim",`💀 Who got eliminated · W${V}`,`${elimData.rows.length} confirmed · ${elimData.risk.length} trailing`,svElimHtml(V,elimData));
+  if(hasMe)h+="<!--M:entries-->"+svSec("entries","Your entries",`${st.our} still in`,`<div class="sv-wire-body">${svEntryCards(eligibleOurs,V,beforeLock)}</div>`);
+  h+="<!--M:pool-->"+svSec("pool","Pool status",`Week ${V}`,`<div class="sv-wire-body"><div class="sv16-nums">
+    <div><small>STARTED THE POOL</small><strong>${pool0}</strong><span>${enter.pool} entered Week ${V}</span></div>
+    <div><small>STILL IN</small><strong>${st.pool}</strong><span>${aliveParts} ${aliveParts===1?"participant":"participants"}</span></div>
+    <div><small>ELIMINATED THIS WEEK</small><strong class="danger">${elimData.rows.length}</strong><span>${pool0-st.pool} all season · <a class="sv16-elim-jump" href="#svelim">See who &amp; why ↓</a></span></div>
+    <div><small>AWAITING RESULTS</small><strong>${myUnresolved+fieldUnresolved}</strong><span>${awaitingPicks} without a pick recorded</span></div>
+    </div></div>`);
+  h+="<!--M:exposure-->"+svSec("exposure","Games that matter",`Week ${V}`,survivorExposure(V));
+  h+="<!--M:elim-->"+svSec("elim",`Who got eliminated · W${V}`,`${elimData.rows.length} confirmed · ${elimData.risk.length} trailing`,svElimHtml(V,elimData));
   /* ---------- Survival Watch: one row per game that carries your lives ---------- */
   const fieldOn={};inPlay.filter(l=>!isOurs(l)).forEach(l=>svPicks(l,V).forEach(t=>fieldOn[t]=(fieldOn[t]||0)+1));
   const myOn={};myIn.forEach(l=>svPicks(l,V).forEach(t=>(myOn[t]=myOn[t]||[]).push(l.let)));
@@ -5728,18 +5813,37 @@ function svRender(){
   const reveal=SV.showOut||!!q,swim=grp("🟢 Alive",al,"al")+(ot.length?`<tr class="lgrp ot tog" title="${reveal?"Hide":"Show"} eliminated lanes"><td colspan="${3+WM}">⚫ Out · ${ot.length} ${reveal?"▾":"▸"}</td></tr>${reveal?ot.map(row).join(""):""}`:"");
   svEval(V,false);
   h+="<!--M:swim-->"+svSec("swim","🏊 Swimlanes",q?`${allSwim.length} matching entries${allSwim.length>pool.length?` · showing first ${pool.length}`:""}`:`our lanes: ${al.length} alive · ${ot.length} out`,`<div class="svq"><div class="sv-scope wm-view-options" role="group" aria-label="Entry scope"><button type="button" class="rep ${SV.swimScope==="all"?"on":""}" id="svall" aria-pressed="${SV.swimScope==="all"}">All ${SV.lanes.length} entries</button><button type="button" class="rep ${SV.swimScope!=="all"?"on":""}" id="svmine" aria-pressed="${SV.swimScope!=="all"}">My entries</button></div><input id="svq" placeholder="Find participant, entry, or team…" value="${esc(SV.q)}"></div><div class="tw sws"><table class="svtab swt"><thead><tr><th>Participant</th><th>Lane</th><th>Status</th>${Array.from({length:WM},(_,i)=>`<th class="c">W${i+1}</th>`).join("")}</tr></thead><tbody>${swim}</tbody></table></div>${allSwim.length>pool.length?`<div class="sv-more"><span>Showing ${pool.length} of ${allSwim.length} matching entries</span><button class="rep" id="svmore">Show 150 more</button></div>`:""}`);
-  const stand=parts.map(p=>`<tr class="${p.who===C.me?"me":""} ${p.left?"":"dim"}"><td class="n">${p.left?(parts.filter(x=>x.left===p.left).length>1?"T-":"")+rankOf(p.left):"—"}</td><td>${esc(p.who)}</td><td class="n">${p.orig}</td><td class="n">${p.left}</td><td><div class="wpb"><i style="width:${(p.left/Math.max(1,lead.left))*100}%"></i></div></td><td class="n">${p.left?svFmtPct(p.left/st.pool):"OUT"}</td></tr>`).join("");
-  h+="<!--M:stand-->"+svSec("stand","🏆 Pool standings",`${parts.length} participants`,`<div class="tw sws"><table class="svtab"><colgroup><col style="width:60px"><col><col style="width:64px"><col style="width:64px"><col style="width:16%"><col style="width:80px"></colgroup><thead><tr><th class="n">#</th><th>Participant</th><th class="n">Orig</th><th class="n">Left</th><th></th><th class="n">Win %</th></tr></thead><tbody>${stand}</tbody></table></div>`);
+  const remaining=new Map(),fieldQuery=String(SV.fieldQuery||"").trim().toLowerCase();
+  SV.lanes.filter(l=>l.alive).forEach(l=>{if(!remaining.has(l.who))remaining.set(l.who,[]);remaining.get(l.who).push(l)});
+  const fieldMatch=l=>[l.who,l.let,...svPicks(l,V)].join(" ").toLowerCase().includes(fieldQuery);
+  const fieldRows=parts.filter(p=>p.left&&remaining.get(p.who)?.some(fieldMatch));
+  const stand=fieldRows.map(({who,left})=>`<details data-sv-detail="${esc("field:"+who)}"${fieldQuery||SV.wireOpen?.has("field:"+who)?" open":""}>
+    <summary><b>${esc(who)}</b> <span class="sv-wire-meta">· ${left} ${left===1?"entry":"entries"} still in</span></summary>
+    ${remaining.get(who).filter(fieldMatch).map(l=>{
+      const picks=svPicks(l,V),[state,tone]=svEntryState(l,V,beforeLock),history=svEntryHistory(l,V);
+      return `<div class="sve-entry${isOurs(l)?" mine":""}"><div class="sve-person"><b>Entry ${esc(l.let)}</b><small>${history?"Used: "+esc(history):"No prior picks"}</small></div>
+        <span class="sve-picks">${picks.length?picks.map(t=>svSideName(t,V)).join(""):"No pick recorded"}</span>
+        <strong class="sv-wire-${tone}">${state}</strong></div>`
+    }).join("")}</details>`).join("");
+  h+="<!--M:stand-->"+svSec("stand","Remaining field",`${aliveParts} ${aliveParts===1?"participant":"participants"}`,`<div class="sv-wire-body">
+    <label class="sve-search"><span>Find a participant, entry, or team</span><input id="svfieldq" type="search" autocomplete="off" value="${esc(SV.fieldQuery||"")}"></label>
+    <div class="sve-groups sv-wire-field">${stand||'<p class="none">No matching active entries.</p>'}</div></div>`);
   const ovr=(S.conns||getConns()).find(c=>c.p==="survivor"),hasOvr=SV.sheetCfg&&ovr&&ovr.cfg&&Object.keys(ovr.cfg).length;
   h+=PLAN+"<!--M:rules-->"+svSec("rules","📜 Rules & settings",SV.sheetCfg?(hasOvr?"sheet + your changes":"from the sheet's Config tab"):"stored on this device",`<div class="svrules">${svRulesHtml().map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>${svSettingsHtml()}${hasOvr?`<div class="svnote"><button class="rep" id="svcfgreset">↺ Use the sheet's settings</button></div>`:""}`);
   // Adapt default placement to own stakes; custom saved order remains authoritative.
   const survivorDefault=MODDEF.s;
-  MODDEF.s=["overview","elim",...(myUnresolved?["watch","root"]:["root","watch"]),"rivals","stand","swim","chart","plan","rules"];
+  MODDEF.s=["overview","entries","pool",...(weekDone?["stand","elim","exposure"]:["exposure","stand","elim"]),"root","watch","rivals","swim","chart","plan","rules"];
   try{h=modWrap(h+"<!--M:/--></div>","s:"+hash32(SV.d.sheet||"").toString(36))}finally{MODDEF.s=survivorDefault}
   if(S.dragging||h===SV.lastHtml)return;SV.lastHtml=h;
   const qf=document.activeElement&&document.activeElement.id==="svq",pos=qf?document.activeElement.selectionStart:0;
   const ef=document.activeElement&&document.activeElement.id==="svelq",epos=ef?document.activeElement.selectionStart:0;
+  const fieldFocus=document.activeElement?.id==="svfieldq",fieldCaret=fieldFocus?document.activeElement.selectionStart:null;
   el.innerHTML=h;bindMods(el);
+  const fieldSearch=el.querySelector("#svfieldq");
+  if(fieldSearch){
+    fieldSearch.oninput=()=>{SV.fieldQuery=fieldSearch.value;svRender()};
+    if(fieldFocus){fieldSearch.focus({preventScroll:true});fieldSearch.setSelectionRange(fieldCaret,fieldCaret)}
+  }
   const jump=el.querySelector(".sv16-elim-jump");
   if(jump)jump.onclick=e=>{e.preventDefault();SV.open.elim=true;save("svopen2",JSON.stringify(SV.open));SV.lastHtml="";svRender();
     const target=el.querySelector("#svelim");if(target){target.scrollIntoView({behavior:"smooth",block:"start"});const search=target.querySelector("#svelq");if(search)search.focus({preventScroll:true})}};
@@ -5780,7 +5884,7 @@ async function svTick(force){
   if(S.tab==="s")svRender();
 }
 async function svInit(synced){
-  /* v44: new section set and defaults (planner, elimination and rules start collapsed); later toggles are remembered */
+  /* Keep the user's section toggles when the pool data refreshes. */
   try{SV.open=Object.assign(SV.open,JSON.parse(load("svopen2")||"{}"))}catch(e){}
   if(!SV.d.sheet)return;SV.cfg=poolCfg("survivor");
   if(!synced){if(S.tab==="s")svRender();await svSync()}
@@ -6572,36 +6676,44 @@ function edgeDeadline(lg){
   if(!swap)return "";
   return `<section class="edge-deadline"><button type="button" data-peek="${esc(swap.player.id)}"><span>${avatarHtml(swap.player)}<span><b>Start ${esc(swap.player.name)}</b><small>${swap.current?"Over "+esc(swap.current.name)+" · ":""}${esc(swap.slot)} · Before ${esc(kickoffLabel(swap.ts))}</small></span></span><strong title="Projected points gained">${sg(swap.gain)}</strong></button></section>`
 }
-function survivorExposure(V){
-  const nick=t=>NFL_NICK[String(t).toLowerCase()]||t;
+function survivorExposure(w){
   const by=new Map();
-  for(const l of SV.lanes){
-    if(l.out&&l.out<V)continue;
-    for(const t of new Set(svPicks(l,V))){
-      const g=svRes(V,t);
+  for(const lane of SV.lanes){
+    if(lane.out&&lane.out<w)continue;
+    for(const t of new Set(svPicks(lane,w))){
+      const g=svRes(w,t);
       if(!g?.oppN)continue;
-      const key=[t,g.oppN].sort().join("|");
-      if(!by.has(key))by.set(key,new Map());
-      const group=by.get(key);
-      if(!group.has(t))group.set(t,{t,g,ours:new Set(),rivals:new Set(),people:[]});
-      const x=group.get(t);(isOurs(l)?x.ours:x.rivals).add(l);
-      x.people.push({name:l.who,mine:isOurs(l)})
+      const teams=(g.home===false?[t,g.oppN]:[g.oppN,t]);
+      const key=[...teams].sort().join("|");
+      if(!by.has(key))by.set(key,{key,teams,picks:new Map(teams.map(name=>[name,[]])),game:g});
+      by.get(key).picks.get(t).push(lane)
     }
   }
-  const cards=[...by].sort((a,b)=>{
-    const live=x=>Number([...x[1].values()].some(t=>t.g.st==="in"));
-    const mine=x=>[...x[1].values()].reduce((n,t)=>n+t.ours.size,0);
-    return live(b)-live(a)||mine(b)-mine(a)
+  const phase=g=>g.st==="in"?0:g.st==="pre"?1:2;
+  const count=(x,filter)=>[...x.picks.values()].flat().filter(filter).length;
+  const games=[...by.values()].sort((a,b)=>phase(a.game)-phase(b.game)||count(b,isOurs)-count(a,isOurs)||count(b,()=>true)-count(a,()=>true));
+  if(!games.length)return '<p class="none">No games with revealed picks for this week yet.</p>';
+  const cards=games.map(({key,teams,picks,game})=>{
+    const id="game:"+key,[state,type]=svGameState(game),date=Date.parse(game.date);
+    const detail=type==="live"?game.detail:type==="upcoming"&&Number.isFinite(date)?kickoffLabel(date):"";
+    const sides=teams.map(t=>{
+      const g=svRes(w,t),lanes=picks.get(t),mine=lanes.filter(isOurs).length;
+      const risk=lanes.filter(l=>l.alive).length;
+      const lost=g?.r==="L"||g?.r==="T"&&SV.cfg?.tieOut!==false;
+      const outcome=type==="final"?lost?"Pick lost":g?.r==="T"?"Tie allowed":g?.r==="W"?"Pick won":"Awaiting result":risk?`${risk} ${risk===1?"entry":"entries"} out if ${t} lose`:"";
+      return `<div class="sv-wire-game"><div class="sv-wire-row">${svSideName(t,w)}
+        ${type!=="upcoming"&&g?.me!=null?`<strong class="sv-wire-score">${esc(String(g.me))}</strong>`:""}</div>
+        <small>${lanes.length} ${lanes.length===1?"pick":"picks"} · ${mine} yours${outcome?` · ${esc(outcome)}`:""}</small></div>`
+    }).join("");
+    return `<article class="sv-wire-card sv-wire-match" data-state="${type}">
+      <div class="sv-wire-row"><b class="${type==="live"?"sv-wire-live":type==="upcoming"?"sv-wire-wait":""}">${state}</b><small>${esc(detail||"")}</small></div>
+      ${sides}
+      <details data-sv-detail="${esc(id)}"${SV.wireOpen?.has(id)?" open":""}>
+        <summary>See who picked each team</summary>
+        ${teams.map(t=>`<div class="sv-wire-game"><b>${esc(t)}</b>${picks.get(t).length?`<ul>${picks.get(t).map(l=>`<li>${esc(l.who)} · Entry ${esc(l.let)}${isOurs(l)?" · Yours":""}</li>`).join("")}</ul>`:"<small>No revealed picks</small>"}</div>`).join("")}
+      </details></article>`
   });
-  const list=cards.map(([key,teams])=>{
-    const grouped=[...teams.values()],game=grouped[0].g;
-    const canOut=x=>x.g.st==="post"&&(x.g.r==="L"||x.g.r==="T"),canRisk=x=>x.g.st!=="post";
-    const relevant=grouped.filter(x=>canRisk(x)||canOut(x));
-    const ours=new Set(relevant.flatMap(x=>[...x.ours])),rivals=new Set(relevant.flatMap(x=>[...x.rivals]));
-    const opp=grouped[0].g.oppN,tm=grouped[0].t;
-    return `<details class="sv-exposure-item"><summary><span>${svLogo(V,tm)}<b>${esc(nick(tm)+" · "+nick(opp))}</b>${svLogo(V,opp)}</span><span class="sv-exp-count" title="${game.st==="post"?"Eliminated on final results":"Entries at risk if their pick loses"}"><b>${ours.size}</b> yours <b>${rivals.size}</b> rivals</span><small>${game.st==="post"?"Final":game.st==="in"?"Live":"Upcoming"}</small></summary><div class="sv-exp-body">${grouped.map(x=>`<div><b>${esc(nick(x.t))} · ${canOut(x)?"out":canRisk(x)?"at risk":"survived"}</b><small>${esc([...new Set(x.people.map(y=>y.name))].join(", "))}</small></div>`).join("")}</div></details>`
-  });
-  return list.length?`<section class="sv-exposure"><div class="gd-section-head"><h2>Game exposure</h2><small>${V===S.nflWeek?"This week":"W"+V}</small></div>${list.join("")}</section>`:""
+  return `<div class="sv-wire-body"><div class="sv-wire-grid">${cards.join("")}</div></div>`
 }
 
 function mvRender(){
