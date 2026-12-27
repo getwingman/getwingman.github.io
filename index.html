@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wingman | Never fantasy alone.">
 <meta name="twitter:description" content="A live fantasy football companion for your leagues, built for game day.">
-<meta name="wingman-release" content="2.6.9">
+<meta name="wingman-release" content="2.6.10">
 <link rel="canonical" href="https://getwingman.github.io/">
 <link rel="icon" type="image/svg+xml" href="wingman-icon-transparent.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
@@ -2555,7 +2555,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
     <div class="nkw"><textarea id="nicks" rows="4" spellcheck="false" placeholder="username = Name (one per line)" aria-label="Nicknames"></textarea><div class="labc"><button id="nicksave" class="labp">Save</button><small class="pm" id="nickh">League names are built in; lines here override them on this device (leave a name blank to hide one).</small></div></div>
     <div class="sph">Layout</div>
     <div class="labc"><button id="layr" class="labp" title="Put this page's sections back in their default order">↺ Reset this page</button><button id="layra" class="labp" title="Reset the section order on every page">Reset all pages</button></div>
-    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.9</span></div>
+    <div class="about"><b>Wingman</b> · Never fantasy alone. <span class="ver">v2.6.10</span></div>
   </div>
 </header>
 <main>
@@ -2581,7 +2581,7 @@ body.wm-tv-buffering :is(#view,#gameday,#mobile-score,#surv,#moves,#gd-alert,#to
 <div id="gd-alert" hidden><div id="gd-announcement" class="gd-sr" role="status"></div><div id="gd-alert-content"></div></div>
 <script>
 /* Wingman v1.5: Replay follow-live, kick paths, fixed Plays, trade status, projections, starter exposure. */
-const WM_VERSION="2.6.9";
+const WM_VERSION="2.6.10";
 try{const el=document.querySelector(".about .ver");if(el)el.textContent="v"+WM_VERSION}catch(e){}
 const SLP="https://api.sleeper.app/v1",SLP2="https://api.sleeper.com";
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
@@ -2589,7 +2589,7 @@ const $=id=>document.getElementById(id);
 const quiet=()=>Date.now()<(S.quietUntil||0);
 const S={fx:{},drv:{},msq:{},eff:{},box:{},fl:{},fltxt:{},reg:{},liveInj:{},effPrimed:false,okFast:false,e2s:null,pc:{},dirty:true,gsig:"",stxt:"",nflWeek:1,L:[],players:null,games:{},okGames:false,stats:{},statsHave:false,statsVol:0,statsRej:0,statsAt:0,okStats:false,desc:{},raw:null,rawAt:0,rawWeek:0,okProj:false,
   base:{},baseWeek:0,userId:null,season:null,week:1,timer:null,updated:0,busy:false,err:false,rz:{},rzAt:{},fired:{},cel:{},sound:true};
-const GD_TTL=150000,GD_HISTORY=40,GD_SESSION=Date.now();
+const GD_TTL=150000,GD_FEED_TTL=300000,GD_HISTORY=40,GD_SESSION=Date.now();
 const GD={key:"",from:0,resume:GD_SESSION,away:false,log:[],known:new Set(),games:new Map(),snap:{},queue:[],active:null,until:0,timer:0,catchup:[],couch:false};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const UI_CLOCK='<svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>';
@@ -2629,7 +2629,8 @@ function confetti(){
     ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});
     if(++f<190)requestAnimationFrame(step);else ctx.clearRect(0,0,cv.width,cv.height)})();
 }
-let AC=null, audioErr="";
+let AC=null,audioErr="",audioResume=null,audioNext=0;
+const AUDIO_CUE_TTL=60000,audioQueue=[],audioVoices=new Set();
 /* Browsers block Web Audio until a genuine click/key interaction. Keeping a lock state
    separate from Mute is essential: clicking Enable must not accidentally turn audio off. */
 function soundReady(){return !!(AC&&AC.state==="running")}
@@ -2638,40 +2639,78 @@ function updSnd(){
   if(b){b.textContent=!S.sound?"🔕 Muted":locked?"🔓 Enable":"🔔 On";
     b.classList.toggle("lock",locked);b.setAttribute("aria-pressed",String(S.sound));
     b.title=!S.sound?"Enable scoring notifications":locked?"Click to unlock browser audio":"Mute scoring notifications"}
-  if(info)info.textContent=!S.sound?"Alerts muted. Click Enable to turn them on.":
-    audioErr?`Audio couldn't start: ${audioErr}. Check browser sound permissions.`:
-    locked?"Audio locked by the browser. Click Enable, then Test sound once.":
-    "Audio ready. You'll hear touchdowns, big plays and meaningful scoring changes.";
+  const message=!S.sound?"Alerts muted. Click to turn them on.":
+    locked&&audioErr?`Audio couldn't start: ${audioErr}. Check browser sound permissions.`:
+    locked?"Audio paused or locked. Click Enable to resume alerts.":
+    "Audio ready. Your browser may delay alerts in the background.";
+  if(info&&info.textContent!==message)info.textContent=message;
 }
-async function unlock(){
+async function unlock(gesture=false,retry=false){
   if(!S.sound){updSnd();return false}
   try{
     if(!AC||AC.state==="closed"){
+      if(!gesture&&!AC)return false;
       const Cls=window.AudioContext||window.webkitAudioContext;
       if(!Cls)throw new Error("Web Audio is unavailable");
       AC=new Cls();
-      if(typeof AC.addEventListener==="function")AC.addEventListener("statechange",updSnd);
+      audioResume=null;audioNext=0;
+      AC.addEventListener("statechange",()=>{updSnd();drainAudio()});
     }
-    if(AC.state==="suspended")await AC.resume();
-    audioErr="";
+    if(!soundReady()){
+      if(!audioResume||gesture||retry){
+        const context=AC,attempt=Promise.resolve(context.resume());
+        audioResume=attempt;
+        const done=()=>{if(audioResume===attempt)audioResume=null};
+        void attempt.then(done,done);
+      }
+      await audioResume;
+    }
+    if(soundReady()){audioErr="";drainAudio()}
   }catch(e){audioErr=String(e&&e.message||e).slice(0,90)}
   updSnd();return soundReady();
 }
 /* A click or meaningful key press unlocks the sound engine, not a passive page load.
    The enable button is handled separately so it cannot toggle itself to Mute. */
-addEventListener("click",e=>{if(!e.target.closest("#snd")&&S.sound&&!soundReady())void unlock()},true);
-addEventListener("keydown",e=>{if(e.key!=="Tab"&&S.sound&&!soundReady())void unlock()});
+addEventListener("click",e=>{if(!e.target.closest("#snd")&&S.sound&&!soundReady())void unlock(true)},true);
+addEventListener("keydown",e=>{if(e.key!=="Tab"&&S.sound&&!soundReady())void unlock(true)});
+function alertSound(kind,expires=Date.now()+AUDIO_CUE_TTL){
+  if(!S.sound||expires<=Date.now())return;
+  audioQueue.push({kind,expires});
+  if(audioQueue.length>8){
+    let lowest=0;
+    for(let i=1;i<audioQueue.length;i++)if((TPRI[audioQueue[i].kind]||0)<(TPRI[audioQueue[lowest].kind]||0))lowest=i;
+    audioQueue.splice(lowest,1)
+  }
+  if(soundReady())drainAudio();else if(AC)void unlock();
+}
+function drainAudio(){
+  if(!S.sound||!soundReady())return;
+  const now=Date.now();
+  audioQueue.splice(0).forEach(({kind,expires})=>{
+    const delay=Math.max(0,audioNext-AC.currentTime)*1000;
+    if(expires>now+delay)(sounds[kind]||sounds.info)()
+  });
+}
 function notes(list,type,gain,len){
-  if(!S.sound||!AC)return;
-  if(!soundReady()){if(AC.state==="suspended")AC.resume().then(()=>{if(soundReady())notes(list,type,gain,len)},()=>updSnd());return}
-  const t0=AC.currentTime+.025;
+  if(!S.sound||!soundReady())return;
+  const t0=Math.max(AC.currentTime+.025,audioNext);
   try{list.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
     g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(gain,t0+d+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d+len);
-    o.connect(g);g.connect(AC.destination);o.start(t0+d);o.stop(t0+d+len+.05)})}
+    o.connect(g);g.connect(AC.destination);audioVoices.add(o);
+    o.addEventListener("ended",()=>{audioVoices.delete(o);o.disconnect();g.disconnect()},{once:true});
+    o.start(t0+d);o.stop(t0+d+len+.05)});
+    audioNext=t0+Math.max(...list.map(([,delay])=>delay))+len+.08;
+  }
   catch(e){audioErr=String(e&&e.message||e).slice(0,90);updSnd()}
+}
+function cancelAudio(){
+  audioQueue.length=0;audioNext=0;
+  for(const voice of audioVoices)try{voice.stop()}catch(e){}
+  audioVoices.clear();
 }
 function soundSwitch(on){
   S.sound=!!on;save("sound",S.sound?"on":"off");
+  if(!S.sound)cancelAudio();
   updSnd();
 }
 const sounds={score:()=>notes([[660,0],[880,.09]],"sine",.16,.12),big:()=>notes([[523,0],[784,.05],[1047,.1],[1568,.16]],"sine",.32,.14),ms:()=>notes([[1047,0],[1319,.1],[1568,.2],[2093,.32]],"sine",.28,.22),boom:()=>notes([[147,0],[294,.08],[440,.16]],"triangle",.45,.25),win:()=>notes([[523,0],[659,.12],[784,.24],[1047,.4]],"triangle",.45,.3),loss:()=>notes([[294,0],[247,.2],[196,.4]],"triangle",.4,.35),td:()=>notes([[523,0],[659,.12],[784,.24],[1047,.36],[784,.54],[1047,.66]],"triangle",.5,.2),rz:()=>notes([[880,0],[1175,.14]],"sine",.4,.25),
@@ -2697,10 +2736,10 @@ function toast(kind,html,ms=4500,o){
     d.innerHTML=`<i class="ti" aria-hidden="true">${icon||"●"}</i><div class="tb"><div class="tt"><b>${title}</b>${val?`<em>${val}</em>`:""}</div>${sub?`<div class="ts">${sub}</div>`:""}</div>`;
   }
   box.prepend(d);const kids=[...box.children].filter(x=>!x.classList.contains("game-toast"));if(kids.length>3){const v=kids.slice(1).sort((a,b)=>(+a.dataset.pri)-(+b.dataset.pri)||kids.indexOf(b)-kids.indexOf(a))[0];if(v)v.remove()}
-  setTimeout(()=>{d.classList.add("out");setTimeout(()=>{if(d.remove)d.remove();if(o&&o.done)o.done()},260)},ms);(sounds[kind]||sounds.info)();return d;
+  setTimeout(()=>{d.classList.add("out");setTimeout(()=>{if(d.remove)d.remove();if(o&&o.done)o.done()},260)},ms);if(!o?.silent)alertSound(kind);return d;
 }
 /* Game alerts get a full five seconds after the entrance animation.
-   Never evict a live scoring card. Overflow waits for a free slot; audio plays when its card appears. */
+   Never evict a live scoring card. Overflow waits for a free visual slot. */
 const GAME_TOAST_MIN_MS=5300,gameToastQueue=[];
 let gameToastActive=0;
 function pumpGameToasts(){
@@ -2709,17 +2748,15 @@ function pumpGameToasts(){
     const q=gameToastQueue.shift();if(quiet())continue;
     gameToastActive++;
     const done=()=>{gameToastActive=Math.max(0,gameToastActive-1);pumpGameToasts()};
-    try{if(!toast(q.kind,q.html,q.ms,{game:true,done}))done()}catch(e){done();console.warn("Wingman game notification failed",e)}
+    try{if(!toast(q.kind,q.html,q.ms,{game:true,done,silent:true}))done()}catch(e){done();console.warn("Wingman game notification failed",e)}
   }
 }
 function gameToast(kind,html,ms=4500,targets){
-  if(quiet()||GD.active&&["score","big","rz","info"].includes(kind)||S.tab==="g"&&GD.pin&&GD.audio==="pin"&&Object.values(S.games).some(g=>g.eid===GD.pin&&g.state!=="post"))return;
-  if(targets&&!isPhone()){
-    let shown=false;
-    targets.forEach(({lg,matchup})=>{if(showScoreAlert(lg,matchup,kind,html,ms))shown=true});
-    if(shown)(sounds[kind]||sounds.info)();
-    return
-  }
+  if(quiet()||gameDayPinAudio())return;
+  if(targets&&!targets.length)return;
+  alertSound(kind);
+  if(document.hidden||GD.active&&["score","big","rz","info"].includes(kind))return;
+  if(targets&&!isPhone()){targets.forEach(({lg,matchup})=>showScoreAlert(lg,matchup,kind,html,ms));return}
   gameToastQueue.push({kind,html,ms:Math.max(GAME_TOAST_MIN_MS,ms)});
   pumpGameToasts();
 }
@@ -2748,8 +2785,8 @@ function celebrate(pid,name,d,wpt){
 (()=>{const b=$("swb"),p=$("swp");b.onclick=e=>{e.stopPropagation();$("setp").classList.remove("open");renderSweat();p.classList.toggle("open")};document.addEventListener("click",e=>{if(p.classList.contains("open")&&!p.contains(e.target)&&e.target!==b&&!b.contains(e.target))p.classList.remove("open")})})();
 (()=>{const b=$("setb"),p=$("setp");b.onclick=e=>{e.stopPropagation();const o=p.classList.toggle("open");b.setAttribute("aria-expanded",o);if(o)labInit();else labStop()};document.addEventListener("click",e=>{if(p.classList.contains("open")&&!p.contains(e.target)&&e.target!==b&&!e.target.closest(".toast")){p.classList.remove("open");b.setAttribute("aria-expanded","false");labStop()}})})();
 $("snd").onclick=async e=>{e.stopPropagation();
-  if(!S.sound){soundSwitch(true);await unlock()}
-  else if(!soundReady())await unlock();     /* locked: ENABLE, don't mistakenly mute */
+  if(!S.sound){soundSwitch(true);await unlock(true)}
+  else if(!soundReady())await unlock(true);     /* locked: ENABLE, don't mistakenly mute */
   else soundSwitch(false)
 };
 S.sound=load("sound")!=="off";updSnd();setInterval(updSnd,1500);
@@ -2916,12 +2953,14 @@ async function fastLane(now){
   });
   const evs=new Map();teams.forEach(t=>{
     const g=S.games[t],f=g&&S.fl[g.eid];
-    if(g&&g.eid&&(g.state==="in"||(g.state==="post"&&!f?.final&&(f||S.tab==="g"||gameDayCanCatchUp()))))evs.set(g.eid,g)
+    if(g&&g.eid&&(g.state==="in"||(g.state==="post"&&(f||S.tab==="g"||gameDayCanCatchUp()))))evs.set(g.eid,g)
   });
   const jobs=[];evs.forEach((g,eid)=>{
     const f=S.fl[eid]||(S.fl[eid]={sig:"",at:0});
-    if(g.state==="post"||(f.sig!==g.sig&&now-f.at>2500)||now-f.at>20000){
-      f.sig=g.sig;f.at=now;f.final=g.state==="post";jobs.push(fetchBox(eid))
+    const final=g.state==="post";
+    const due=final?(!f.finalAt||now-f.finalAt<=120000&&now-f.at>=15000):(f.sig!==g.sig&&now-f.at>2500)||now-f.at>20000;
+    if(due){
+      f.finalAt=final?f.finalAt||now:0;f.sig=g.sig;f.at=now;jobs.push(fetchBox(eid))
     }
   });
   if(jobs.length)await Promise.all(jobs.map(j=>Promise.race([j,new Promise(r=>setTimeout(r,1800))])));
@@ -3977,11 +4016,13 @@ function tickStatus(){
 /* live games: the chosen cadence. Otherwise: every 15s in the last 15 min before a kickoff, once a minute before kickoff / after games end */
 function refreshDue(){if(tvActive())return true;const now=Date.now(),G=Object.values(S.games||{});if(!S.updated||!S.okGames||G.some(g=>g.state==="in"))return true;
   const next=G.filter(g=>g.state==="pre"&&g.date).map(g=>+new Date(g.date)).sort((a,b)=>a-b)[0];return now-S.updated>=(next&&next-now<15*60e3?15e3:60e3)}
-function schedule(){clearInterval(S.timer);const s=+$("every").value;if(s)S.timer=setInterval(()=>{
+const backgroundAudio=()=>S.sound&&!!AC;
+function schedule(){clearInterval(S.timer);const s=+$("every").value;let backgroundAt=0;if(s)S.timer=setInterval(()=>{
   if(!document.hidden){if(refreshDue())refresh();return}
-  /* Desktop companion: keep checking slowly in a background tab if audio was enabled.
-     Browsers may throttle hidden tabs; this is best-effort, not a push notification. */
-  if(window.innerWidth>760&&S.sound&&soundReady()&&Date.now()-(S.updated||0)>=20000&&refreshDue())refresh();
+  const now=Date.now();
+  if(backgroundAudio()&&now-Math.max(backgroundAt,S.updated||0)>=20000&&refreshDue()){
+    backgroundAt=now;void refresh()
+  }
 },s*1000)}
 
 /* ---------- season context: power rankings, playoff odds, season records ---------- */
@@ -4217,7 +4258,7 @@ function labRun(k){
   const targets=labTargets(k).filter(target=>target.getClientRects().length);
   const tg=targets.length?targets:[$("labplay").parentElement];
   clearTimeout(LAB.fxTimer);LAB.fxTimer=setTimeout(()=>{tg.forEach(t=>{if(!t.isConnected)return;let kk=k;if((k==="td"||k==="otd")&&t.tagName==="TD")kk=t.classList.contains("r")?"otd":"td";playEventAnimation(kk,t,{age:FX_DELAY,side:t.classList.contains("r")?"L":"R",rm:prefersRM()})})},FX_DELAY);
-  const m=labMsg(k);if(m){if(S.sound)void unlock();$("toasts").querySelectorAll(".game-preview").forEach(x=>x.remove());toast(m[0],m[1],GAME_TOAST_MIN_MS,{force:true,game:true,preview:true})}
+  const m=labMsg(k);if(m){if(S.sound)void unlock(true);$("toasts").querySelectorAll(".game-preview").forEach(x=>x.remove());toast(m[0],m[1],GAME_TOAST_MIN_MS,{force:true,game:true,preview:true})}
   if((k==="td"||k==="dtd"||k==="win"||k==="upwin")&&!prefersRM())confetti();
 }
 function labStop(){clearTimeout(LAB.fxTimer)}
@@ -7304,7 +7345,7 @@ try{RP.lastSeen=+load("rp_seen")||null}catch(e){}
 const RPCORE="https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/";
 const rpRM=prefersRM;
 /* athlete ids per play from ESPN's core feed (stable attribution). Live games refresh at most every 30s. */
-async function rpCore(eid,live){const at=RP.coreAt[eid]||0;if(RP.core[eid]===false&&Date.now()-at<600000)return;if(RP.core[eid]&&(!live||Date.now()-at<30000))return;RP.coreAt[eid]=Date.now();
+async function rpCore(eid,live){const at=RP.coreAt[eid]||0;if(at&&Date.now()-at<30000||RP.core[eid]&&!live)return;RP.coreAt[eid]=Date.now();
   try{const r=await tfetch(`${RPCORE}${eid}/competitions/${eid}/plays?limit=400`,{cache:"no-store"},12000);if(!r.ok){RP.core[eid]=false;return}const j=await r.json(),m={};
     (j.items||[]).forEach(it=>{const ps=(it.participants||[]).map(x=>{const ref=x.athlete&&(x.athlete.$ref||x.athlete.href)||"",mm=String(ref).match(/athletes\/(\d+)/);return mm?{aid:mm[1],type:String(x.type||"").toLowerCase()}:null}).filter(Boolean);
       m[String(it.id)]={ps,t:it.wallclock?Date.parse(it.wallclock):null}});
@@ -7570,19 +7611,22 @@ function gameDayEvents(matches,now){
   }
   const entries=[];
   for(const [eid,ids] of games){
-    const prev=GD.games.get(eid),seen=new Set();
+    const prev=GD.games.get(eid),seen=new Set(),pending=new Map();
     const plays=rpParse(eid,ids).slice().sort((a,b)=>a.seq-b.seq);
     for(const p of plays){
       seen.add(p.key);
-      if(prev?.keys.has(p.key)||GD.known.has(p.key))continue;
+      const firstSeen=prev?.pending?.get(p.key);
+      if(GD.known.has(p.key)||(prev?.keys.has(p.key)&&firstSeen==null))continue;
       const timed=Number.isFinite(p.t)&&!p.tApprox&&p.t<=now+2000;
-      const recent=timed&&now-p.t<=GD_TTL&&p.t>=GD_SESSION-10000;
+      const observed=p.observedAt>=GD_SESSION-10000&&now-p.observedAt<=GD_FEED_TTL;
+      const detected=firstSeen??(observed?p.observedAt:now);
+      const live=timed?now-p.t<=GD_FEED_TTL&&p.t>=GD_SESSION-10000:
+        now-detected<=GD_FEED_TTL&&(observed||firstSeen!=null||(prev&&p.seq>prev.seq));
       const missed=timed&&gameDayCanCatchUp()&&p.t>=GD.from&&(!GD.resume||p.t<=GD.resume);
-      if(!recent&&!missed&&(!prev||p.seq<=prev.seq))continue;
-      if(timed&&!recent&&!missed&&now-p.t>GD_TTL)continue;
+      if(!live&&!missed)continue;
       const pulse=p.td?"td":p.int||p.fumLost||p.saf?"turnover":p.fgOk?"fg":null;
       const late=p.per>=4&&clockSec(p.clk)<=300,yd=Math.abs(p.yd||0);
-      if(!pulse&&!(yd>=30||late&&yd>=15))continue;
+      if(!pulse&&!(yd>=30||late&&yd>=15)){if(live)pending.set(p.key,detected);continue}
       const participants=p.players.filter(x=>ids.has(x.id));
       const touchdown=p.td?{mine:false,opp:false,net:0}:null;
       const impacts=matches.flatMap(m=>{
@@ -7605,13 +7649,19 @@ function gameDayEvents(matches,now){
         if(!pulse&&yd<30&&(!S.okProj||m.wp<.2||m.wp>.8||Math.abs(wpPair(m.a,m.b,me,op)-m.wp)<.07))return [];
         return [gameDayImpact(m,me,op)]
       });
-      if(!impacts.length)continue;
+      if(!impacts.length){
+        if(live){
+          pending.set(p.key,detected);
+          if(!participants.length&&(pulse==="td"||pulse==="fg"))void rpCore(eid,true)
+        }
+        continue
+      }
       const scorer=participants.find(x=>p.td&&/^(rec|run|dint|dfr)$/.test(x.role))||participants.find(x=>x.role!=="tgt")||participants[0];
       const name=scorer?pinfo(scorer.id).name:"",kind=pulse||"big";
-      entries.push({id:p.key,kind,t:timed?p.t:now,live:recent||!timed&&!!prev,label:kind==="td"?"Touchdown":kind==="turnover"?p.int?"Interception":p.fumLost?"Fumble recovery":"Safety":kind==="fg"?"Field goal":"Big play",
+      entries.push({id:p.key,kind,t:timed?p.t:detected,live:!!live,label:kind==="td"?"Touchdown":kind==="turnover"?p.int?"Interception":p.fumLost?"Fumble recovery":"Safety":kind==="fg"?"Field goal":"Big play",
         name,eid,detail:p.text,impacts,touchdown,missed:!!missed})
     }
-    GD.games.set(eid,{keys:seen,seq:plays.at(-1)?.seq??prev?.seq??-1})
+    GD.games.set(eid,{keys:seen,pending,seq:plays.at(-1)?.seq??prev?.seq??-1})
   }
   return entries
 }
@@ -7624,7 +7674,7 @@ function gameDayResults(matches,now){
     if(!previous)continue;
     const impact=gameDayImpact(m,0,0);
     if(final&&!previous.final&&(previous.live||gameDayCanCatchUp())){
-      entries.push({id:key+":final",kind:"final",t:now,live:!gameDayCanCatchUp(),missed:!!gameDayCanCatchUp(),label:"Final",name:lead>0?"You won":lead<0?"You lost":"Tie",detail:f2(a.total)+" – "+f2(b.total),impacts:[impact]})
+      entries.push({id:key+":final",kind:"final",t:now,live:true,missed:!!gameDayCanCatchUp(),label:"Final",name:lead>0?"You won":lead<0?"You lost":"Tie",detail:f2(a.total)+" – "+f2(b.total),impacts:[impact]})
     }else if(live&&previous.live&&lead&&previous.lead&&lead!==previous.lead){
       entries.push({id:key+":lead:"+now,kind:"lead",t:now,live:true,missed:document.hidden,label:"Lead change",name:lead>0?"You took the lead":team(lg,m.B.roster_id).name+" took the lead",detail:f2(a.total)+" – "+f2(b.total),impacts:[impact]})
     }
@@ -7635,12 +7685,15 @@ const GD_PRIORITY={td:5,final:4,lead:4,turnover:3,fg:2,big:1};
 function syncGameDay(now){
   if(!gameDayScope()||!S.okGames)return;
   const matches=gameDayMatchups(),entries=[...gameDayEvents(matches,now),...gameDayResults(matches,now)];
-  entries.sort((a,b)=>b.t-a.t);
+  entries.sort((a,b)=>GD_PRIORITY[b.kind]-GD_PRIORITY[a.kind]||a.t-b.t);
   for(const entry of entries){
     if(GD.known.has(entry.id))continue;
     GD.known.add(entry.id);GD.log.push(entry);
-    if(entry.live&&!entry.missed&&!document.hidden&&(!quiet()||entry.t>=GD_SESSION+2500))
-      GD.queue.push(entry)
+    if(entry.live&&(!quiet()||entry.t>=GD_SESSION+2500)){
+      const sound=gameDayAlertSound(entry);
+      if(sound&&(!gameDayPinAudio()||!entry.eid||entry.eid===GD.pin))alertSound(sound,Math.min(now+AUDIO_CUE_TTL,entry.t+GD_FEED_TTL));
+      if(!entry.missed&&!document.hidden&&now-entry.t<=GD_TTL)GD.queue.push(entry)
+    }
   }
   GD.log.sort((a,b)=>b.t-a.t);GD.log=GD.log.slice(0,GD_HISTORY);
   GD.queue.sort((a,b)=>GD_PRIORITY[b.kind]-GD_PRIORITY[a.kind]||a.t-b.t);
@@ -7675,6 +7728,9 @@ function gameDayAlertSound(entry){
   }
   return {final:entry.name==="You won"?"win":"info",lead:"big",turnover:"bad",fg:"good",big:"big"}[entry.kind]
 }
+function gameDayPinAudio(){
+  return S.tab==="g"&&GD.audio==="pin"&&GD.pin&&Object.values(S.games).some(g=>g.eid===GD.pin&&g.state!=="post")
+}
 function advanceGameDayAlert(now,dismiss=false){
   if(GD.active&&!dismiss&&GD.until>now&&S.week===S.nflWeek)return;
   const changed=!!GD.active;
@@ -7689,8 +7745,6 @@ function advanceGameDayAlert(now,dismiss=false){
     GD.until=now+(GD.active.kind==="td"?6200:4800);
     clearTimeout(GD.timer);GD.timer=setTimeout(()=>advanceGameDayAlert(Date.now()),GD.until-now+30);
     S.dirty=true;
-    const sound=gameDayAlertSound(GD.active);
-    if(sound&&(S.tab!=="g"||!GD.pin||GD.audio!=="pin"||!Object.values(S.games).some(g=>g.eid===GD.pin&&g.state!=="post")||GD.active.eid===GD.pin))(sounds[sound]||sounds.info)()
   }
   if(changed||GD.active){
     renderGameDayAlert();
@@ -7961,7 +8015,7 @@ function resetTvBoard(){
 function beginTvEpoch(){
   TV.generation++;TV.queue=[];TV.games.clear();TV.last=0;TV.busy=false;
   resetTvBoard();tvWarm(true);
-  $("toasts").replaceChildren();gameToastQueue.length=0
+  $("toasts").replaceChildren();gameToastQueue.length=0;cancelAudio()
 }
 function changeTvDelay(seconds){
   const value=Math.max(0,Math.min(180,Math.round(+seconds||0)));
@@ -8097,7 +8151,7 @@ function setTab(t){
 }
 document.querySelectorAll("header .tb[data-t]").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 
-SV.lastTick=0;setInterval(async()=>{if(document.hidden)return;const n=Date.now(),secs=+$("every").value;if(!secs)return;const every=secs*1000;if(n-SV.lastTick>=(S.tab==="s"?every:60000)){SV.lastTick=n;if(hasMode("survivor"))await svTick();if(hasMode("pickem"))await pkTick();try{renderSweat()}catch(e){}}},1000);
+SV.lastTick=0;setInterval(async()=>{const hidden=document.hidden;if(hidden&&!backgroundAudio())return;const n=Date.now(),secs=+$("every").value;if(!secs)return;const every=Math.max(hidden?20000:0,secs*1000);if(n-SV.lastTick>=(S.tab==="s"?every:60000)){SV.lastTick=n;if(hasMode("survivor"))await svTick();if(!hidden){if(hasMode("pickem"))await pkTick();try{renderSweat()}catch(e){}}}},1000);
 setInterval(()=>{if((S.tab==="t"||S.tab==="e")&&!document.hidden)mvTick()},30000);
 pkLoad();applySheetModes(false);updateNav();
 if(hasMode("survivor"))svInit().then(()=>{if(S.tab!=="m")setTab(S.tab)});else if(S.tab!=="m"&&S.tab!=="s")setTab(S.tab);
@@ -8111,7 +8165,7 @@ $("go").onclick=openApp;
 if(S.nickToast)setTimeout(()=>{try{toast("good",`✓ ${S.nickToast} nicknames saved on this device`,3000)}catch(e){}},2500);
 $("wshare").onclick=async()=>{const ok=await copyText(setupLink());const b=$("wshare");b.textContent=ok?"✓ Link copied":"Couldn't copy";setTimeout(()=>{b.textContent="⧉ Copy setup link"},2200)};
 
-$("week").onchange=()=>{if(TV.seconds){beginTvEpoch();if(!tvActive())tvWarm(false)}S.L.forEach(l=>{l.rf={}});S.raw=null;S.baseWeek=0;S.stats={};S.statsHave=false;S.statsVol=0;S.desc={};S.stxt="";S.eff={};S.box={};S.fl={};S.fltxt={};S.reg={};S.effPrimed=false;S.okFast=false;S.dirty=true;S.L.forEach(l=>Object.assign(l,{mu:null,prev:{},delta:{},acc:{},off:{},offi:{},cmp:{},log:[],hist:{},focus:null,scoreAlerts:null,leadSign:0,lastHtml:"",primed:false}));refresh()};
+$("week").onchange=()=>{cancelAudio();if(TV.seconds){beginTvEpoch();if(!tvActive())tvWarm(false)}S.L.forEach(l=>{l.rf={}});S.raw=null;S.baseWeek=0;S.stats={};S.statsHave=false;S.statsVol=0;S.desc={};S.stxt="";S.eff={};S.box={};S.fl={};S.fltxt={};S.reg={};S.effPrimed=false;S.okFast=false;S.dirty=true;S.L.forEach(l=>Object.assign(l,{mu:null,prev:{},delta:{},acc:{},off:{},offi:{},cmp:{},log:[],hist:{},focus:null,scoreAlerts:null,leadSign:0,lastHtml:"",primed:false}));refresh()};
 /* A mobile Sunday defaults to 10s instead of the desktop's 3s.
    Saved user preference always wins, including Refresh = off. */
 (()=>{const saved=load("refresh"),sel=$("every");
@@ -8119,7 +8173,14 @@ $("week").onchange=()=>{if(TV.seconds){beginTvEpoch();if(!tvActive())tvWarm(fals
   else if(isPhone())sel.value="10";
 })();
 $("every").onchange=()=>{save("refresh",$("every").value);schedule()};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){tickStatus();refresh()}});
+function resumeLiveAlerts(){
+  if(document.hidden)return;
+  if(backgroundAudio()&&!soundReady())void unlock(false,true);else drainAudio();
+  tickStatus();if(+$('every').value)void refresh();
+}
+document.addEventListener("visibilitychange",resumeLiveAlerts);
+document.addEventListener("resume",resumeLiveAlerts);
+addEventListener("pageshow",e=>{if(e.persisted)resumeLiveAlerts()});
 addEventListener("online",()=>refresh());addEventListener("offline",()=>document.body.classList.add("offline"));
 if(window.matchMedia)matchMedia("(max-width:760px)").addEventListener("change",()=>{if(S.L.length)applyVis()});
 let leagueBp=desktopPageSize();window.addEventListener("resize",()=>{const next=desktopPageSize();if(next!==leagueBp){leagueBp=next;if(S.L.length)applyVis()}});
